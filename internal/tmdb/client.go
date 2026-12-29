@@ -38,7 +38,12 @@ func (c *Client) GetMovie(tmdbID int) (*Movie, error) {
 
 	resp, err := c.httpClient.Get(endpoint)
 	if err != nil {
-		return nil, fmt.Errorf("appel tmdb: %w", err)
+		// *url.Error affiche l'URL complète, donc la clé API : on ne garde que la cause.
+		var urlErr *url.Error
+		if errors.As(err, &urlErr) {
+			err = urlErr.Err
+		}
+		return nil, fmt.Errorf("appel tmdb (film %d): %w", tmdbID, err)
 	}
 	defer resp.Body.Close()
 
