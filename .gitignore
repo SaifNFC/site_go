@@ -6,3 +6,4 @@
 .claude/
 deployments/kubernetes/secret.yaml
 ansible/semaphore/
+/vendor/

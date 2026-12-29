@@ -7,8 +7,10 @@ import (
 	"k8s.io/apimachinery/pkg/api/meta"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	ctrl "sigs.k8s.io/controller-runtime"
+	"sigs.k8s.io/controller-runtime/pkg/builder"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/log"
+	"sigs.k8s.io/controller-runtime/pkg/predicate"
 
 	syncv1alpha1 "demo/internal/operator/api/v1alpha1"
 	"demo/internal/tmdbsync"
@@ -30,8 +32,9 @@ func (r *FilmSyncReconciler) Reconcile(ctx context.Context, req ctrl.Request) (c
 		return ctrl.Result{}, client.IgnoreNotFound(err)
 	}
 
-	// Rien à refaire si le spec n'a pas changé depuis le dernier reconcile réussi.
-	if fs.Status.ObservedGeneration == fs.Generation && fs.Status.Phase != "" {
+	// Rien à refaire si ce spec a déjà été synchronisé avec succès.
+	// Un échec (PhaseFailed) doit repasser ici, sinon le requeue ne sert à rien.
+	if fs.Status.ObservedGeneration == fs.Generation && fs.Status.Phase == syncv1alpha1.PhaseSynced {
 		return ctrl.Result{}, nil
 	}
 
@@ -75,6 +78,7 @@ func (r *FilmSyncReconciler) Reconcile(ctx context.Context, req ctrl.Request) (c
 
 func (r *FilmSyncReconciler) SetupWithManager(mgr ctrl.Manager) error {
 	return ctrl.NewControllerManagedBy(mgr).
-		For(&syncv1alpha1.FilmSync{}).
+		// Ignore les événements dus à nos propres écritures de status, qui court-circuiteraient le backoff.
+		For(&syncv1alpha1.FilmSync{}, builder.WithPredicates(predicate.GenerationChangedPredicate{})).
 		Complete(r)
 }
