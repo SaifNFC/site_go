@@ -7,4 +7,6 @@ type Film struct {
 	Annee     int
 	PosterURL string
 	Synopsis  string
+	// GenrePrincipal est le premier genre renvoyé par TMDB, rempli par la sync.
+	GenrePrincipal string
 }

@@ -26,11 +26,25 @@ func NewClient(apiKey string) *Client {
 }
 
 type Movie struct {
-	ID          int    `json:"id"`
-	Title       string `json:"title"`
-	ReleaseDate string `json:"release_date"`
-	PosterPath  string `json:"poster_path"`
-	Overview    string `json:"overview"`
+	ID          int     `json:"id"`
+	Title       string  `json:"title"`
+	ReleaseDate string  `json:"release_date"`
+	PosterPath  string  `json:"poster_path"`
+	Overview    string  `json:"overview"`
+	Genres      []Genre `json:"genres"`
+}
+
+type Genre struct {
+	ID   int    `json:"id"`
+	Name string `json:"name"`
+}
+
+// GenrePrincipal renvoie le premier genre listé : TMDB n'en désigne pas de principal.
+func (m *Movie) GenrePrincipal() string {
+	if len(m.Genres) == 0 {
+		return ""
+	}
+	return m.Genres[0].Name
 }
 
 func (c *Client) GetMovie(tmdbID int) (*Movie, error) {

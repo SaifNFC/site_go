@@ -5,7 +5,8 @@ WORKDIR /app
 
 COPY go.mod go.sum ./
 RUN go mod download
-RUN go install github.com/a-h/templ/cmd/templ@latest
+# Même version que le runtime templ de go.mod, sinon le code généré peut ne pas compiler.
+RUN go install github.com/a-h/templ/cmd/templ@$(go list -m -f '{{.Version}}' github.com/a-h/templ)
 
 COPY . .
 

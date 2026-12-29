@@ -21,14 +21,20 @@ func NewPageHandler(filmService *services.FilmService) *PageHandler {
 }
 
 func (h *PageHandler) Films(c *gin.Context) {
-	films, _, err := h.filmService.List(1, 50)
+	films, err := h.filmService.Catalogue()
 	if err != nil {
 		c.String(http.StatusInternalServerError, "erreur interne")
 		return
 	}
 
+	parDecennie := c.Query("par") == "decennie"
+	groupes := services.GroupByGenre(films)
+	if parDecennie {
+		groupes = services.GroupByDecennie(films)
+	}
+
 	c.Header("Content-Type", "text/html; charset=utf-8")
-	_ = views.FilmsPage(films).Render(c.Request.Context(), c.Writer)
+	_ = views.FilmsPage(groupes, parDecennie).Render(c.Request.Context(), c.Writer)
 }
 
 func (h *PageHandler) FilmDetail(c *gin.Context) {

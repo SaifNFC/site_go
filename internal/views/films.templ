@@ -4,6 +4,7 @@ import (
 	"strconv"
 
 	"demo/internal/models"
+	"demo/internal/services"
 )
 
 func filmURL(id uint) string {
@@ -18,27 +19,45 @@ func posterURL(path string) string {
 	return tmdbImageBaseURL + path
 }
 
-templ FilmsPage(films []models.Film) {
+templ FilmsPage(groupes []services.FilmGroup, parDecennie bool) {
 	@Layout("Films") {
 		<h1>Films</h1>
-		if len(films) == 0 {
+		<nav aria-label="Regroupement des films">
+			<ul>
+				<li>
+					<a href="/?par=genre" if !parDecennie { aria-current="page" }>Genre</a>
+				</li>
+				<li>
+					<a href="/?par=decennie" if parDecennie { aria-current="page" }>Décennie</a>
+				</li>
+			</ul>
+		</nav>
+		if len(groupes) == 0 {
 			<p class="empty">Aucun film pour l'instant.</p>
-		} else {
-			<div class="film-grid">
-				for _, film := range films {
-					<article>
-						<a href={ templ.URL(filmURL(film.ID)) }>
-							if film.PosterURL != "" {
-								<img src={ posterURL(film.PosterURL) } alt={ film.Titre }/>
-							}
-							<h2>{ film.Titre }</h2>
-							if film.Annee > 0 {
-								<p class="film-year">{ strconv.Itoa(film.Annee) }</p>
-							}
-						</a>
-					</article>
-				}
-			</div>
+		}
+		for _, groupe := range groupes {
+			<section>
+				<h2>{ groupe.Titre } <small class="film-count">({ strconv.Itoa(len(groupe.Films)) })</small></h2>
+				<div class="film-grid">
+					for _, film := range groupe.Films {
+						@filmCard(film)
+					}
+				</div>
+			</section>
 		}
 	}
+}
+
+templ filmCard(film models.Film) {
+	<article>
+		<a href={ templ.URL(filmURL(film.ID)) }>
+			if film.PosterURL != "" {
+				<img src={ posterURL(film.PosterURL) } alt={ film.Titre } loading="lazy"/>
+			}
+			<h3>{ film.Titre }</h3>
+			if film.Annee > 0 {
+				<p class="film-year">{ strconv.Itoa(film.Annee) }</p>
+			}
+		</a>
+	</article>
 }

@@ -36,11 +36,12 @@ func (s *SyncService) SyncFilm(tmdbID int) (*models.Film, error) {
 
 	if existing == nil {
 		film := &models.Film{
-			TMDBID:    tmdbID,
-			Titre:     movie.Title,
-			Annee:     annee,
-			PosterURL: movie.PosterPath,
-			Synopsis:  movie.Overview,
+			TMDBID:         tmdbID,
+			Titre:          movie.Title,
+			Annee:          annee,
+			PosterURL:      movie.PosterPath,
+			Synopsis:       movie.Overview,
+			GenrePrincipal: movie.GenrePrincipal(),
 		}
 		if err := s.filmRepo.Create(film); err != nil {
 			return nil, err
@@ -52,6 +53,7 @@ func (s *SyncService) SyncFilm(tmdbID int) (*models.Film, error) {
 	existing.Annee = annee
 	existing.PosterURL = movie.PosterPath
 	existing.Synopsis = movie.Overview
+	existing.GenrePrincipal = movie.GenrePrincipal()
 	if err := s.filmRepo.Update(existing); err != nil {
 		return nil, err
 	}

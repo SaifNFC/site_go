@@ -1,0 +1,69 @@
+package services
+
+import (
+	"reflect"
+	"testing"
+
+	"demo/internal/models"
+)
+
+func resume(groupes []FilmGroup) map[string][]string {
+	res := make(map[string][]string)
+	for _, g := range groupes {
+		for _, f := range g.Films {
+			res[g.Titre] = append(res[g.Titre], f.Titre)
+		}
+	}
+	return res
+}
+
+func titres(groupes []FilmGroup) []string {
+	var res []string
+	for _, g := range groupes {
+		res = append(res, g.Titre)
+	}
+	return res
+}
+
+func TestGroupByGenre(t *testing.T) {
+	groupes := GroupByGenre([]models.Film{
+		{Titre: "A"},
+		{Titre: "B"},
+		{Titre: "C", GenrePrincipal: "Horreur"},
+		{Titre: "D", GenrePrincipal: "Drame"},
+		{Titre: "E", GenrePrincipal: "Science-Fiction"},
+		{Titre: "F", GenrePrincipal: "Science-Fiction"},
+	})
+
+	if got, want := titres(groupes), []string{"Science-Fiction", "Drame", "Horreur", genreInconnu}; !reflect.DeepEqual(got, want) {
+		t.Errorf("ordre des groupes = %v, attendu %v", got, want)
+	}
+	if got, want := resume(groupes)["Science-Fiction"], []string{"E", "F"}; !reflect.DeepEqual(got, want) {
+		t.Errorf("films = %v, attendu %v", got, want)
+	}
+}
+
+func TestGroupByDecennie(t *testing.T) {
+	groupes := GroupByDecennie([]models.Film{
+		{Titre: "Sans année"},
+		{Titre: "Matrix", Annee: 1999},
+		{Titre: "Akira", Annee: 1988},
+		{Titre: "Total Recall", Annee: 1990},
+	})
+
+	if got, want := titres(groupes), []string{"Années 1980", "Années 1990", anneeInconnu}; !reflect.DeepEqual(got, want) {
+		t.Errorf("ordre des groupes = %v, attendu %v", got, want)
+	}
+	if got, want := resume(groupes)["Années 1990"], []string{"Matrix", "Total Recall"}; !reflect.DeepEqual(got, want) {
+		t.Errorf("films = %v, attendu %v", got, want)
+	}
+}
+
+func TestGroupFilms_Vide(t *testing.T) {
+	if g := GroupByGenre(nil); len(g) != 0 {
+		t.Errorf("groupes = %v, attendu aucun", g)
+	}
+	if g := GroupByDecennie(nil); len(g) != 0 {
+		t.Errorf("groupes = %v, attendu aucun", g)
+	}
+}

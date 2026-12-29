@@ -63,6 +63,15 @@ func (r *FilmRepository) FindAll(limit, offset int) ([]models.Film, int64, error
 	return films, total, nil
 }
 
+// FindAllSorted renvoie tout le catalogue, sans pagination.
+func (r *FilmRepository) FindAllSorted() ([]models.Film, error) {
+	var films []models.Film
+	if err := r.db.Order("annee, titre").Find(&films).Error; err != nil {
+		return nil, fmt.Errorf("catalogue films: %w", err)
+	}
+	return films, nil
+}
+
 func (r *FilmRepository) Update(film *models.Film) error {
 	if err := r.db.Save(film).Error; err != nil {
 		return fmt.Errorf("mise à jour film: %w", err)

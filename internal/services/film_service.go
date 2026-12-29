@@ -48,9 +48,19 @@ func (s *FilmService) List(page, limit int) ([]models.Film, int64, error) {
 	return s.filmRepo.FindAll(limit, offset)
 }
 
+// Catalogue renvoie tous les films, triés par année puis par titre.
+func (s *FilmService) Catalogue() ([]models.Film, error) {
+	return s.filmRepo.FindAllSorted()
+}
+
 func (s *FilmService) Update(film *models.Film) error {
-	if _, err := s.filmRepo.FindByID(film.ID); err != nil {
+	current, err := s.filmRepo.FindByID(film.ID)
+	if err != nil {
 		return err
+	}
+	// Le genre vient de la sync TMDB, pas de l'API : sans ça, un PUT l'effacerait.
+	if film.GenrePrincipal == "" {
+		film.GenrePrincipal = current.GenrePrincipal
 	}
 
 	existing, err := s.filmRepo.FindByTMDBID(film.TMDBID)

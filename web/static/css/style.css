@@ -18,7 +18,12 @@
 	display: block;
 }
 
-.film-grid h2 {
+.film-count {
+	color: var(--pico-muted-color);
+	font-weight: normal;
+}
+
+.film-grid h3 {
 	font-size: 0.95rem;
 	margin: var(--pico-spacing) var(--pico-spacing) 0;
 }
