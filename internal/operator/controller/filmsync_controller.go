@@ -2,6 +2,7 @@ package controller
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
 	"k8s.io/apimachinery/pkg/api/meta"
@@ -11,6 +12,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/log"
 	"sigs.k8s.io/controller-runtime/pkg/predicate"
+	"sigs.k8s.io/controller-runtime/pkg/reconcile"
 
 	syncv1alpha1 "demo/internal/operator/api/v1alpha1"
 	"demo/internal/tmdbsync"
@@ -40,20 +42,33 @@ func (r *FilmSyncReconciler) Reconcile(ctx context.Context, req ctrl.Request) (c
 
 	film, err := r.SyncClient.Sync(fs.Spec.TMDBID)
 	if err != nil {
+		notFound := errors.Is(err, tmdbsync.ErrFilmNotFound)
+		reason := "SyncFailed"
+		if notFound {
+			reason = "FilmNotFound"
+		}
+
 		fs.Status.Phase = syncv1alpha1.PhaseFailed
 		fs.Status.ObservedGeneration = fs.Generation
 		meta.SetStatusCondition(&fs.Status.Conditions, metav1.Condition{
 			Type:               syncv1alpha1.ConditionTypeSynced,
 			Status:             metav1.ConditionFalse,
-			Reason:             "SyncFailed",
+			Reason:             reason,
 			Message:            err.Error(),
 			ObservedGeneration: fs.Generation,
 		})
+
+		syncErr := fmt.Errorf("sync film tmdb_id=%d: %w", fs.Spec.TMDBID, err)
 		if statusErr := r.Status().Update(ctx, &fs); statusErr != nil {
-			logger.Error(statusErr, "échec de la mise à jour du status après un échec de sync")
+			// Status non écrit : on réessaie même sur un 404, sinon l'échec resterait invisible.
+			return ctrl.Result{}, errors.Join(syncErr, fmt.Errorf("mise à jour status: %w", statusErr))
+		}
+		if notFound {
+			// Réessayer ne changera rien : on attend une modification du spec.
+			return ctrl.Result{}, reconcile.TerminalError(syncErr)
 		}
 		// Erreur retournée => controller-runtime requeue automatiquement avec backoff exponentiel.
-		return ctrl.Result{}, fmt.Errorf("sync film tmdb_id=%d: %w", fs.Spec.TMDBID, err)
+		return ctrl.Result{}, syncErr
 	}
 
 	fs.Status.Phase = syncv1alpha1.PhaseSynced
