@@ -33,6 +33,7 @@ Objectifs pédagogiques du projet (à garder en tête pour les suggestions) :
 **Fait :**
 - API Gin complète : auth JWT, CRUD films, notes, watchlist (couches repository/services/handlers)
 - Front HTML server-side (`templ` + Pico.css) : liste des films (`/`) et détail (`/films/:id/view`)
+- Accueil regroupé par genre (`/?par=genre`, défaut) ou par décennie (`/?par=decennie`), sans pagination : regroupement dans `internal/services/film_groups.go` (testé). `genre_principal` = premier genre renvoyé par TMDB (qui n'en désigne pas de principal), rempli par la sync et préservé par `PUT /films/:id`
 - Docker multi-stage (build `templ generate` + binaire + assets statiques dans l'image finale)
 - Manifests Kubernetes (`deployments/kubernetes/`) testés sur Minikube : Deployment (probes, resources, securityContext non-root avec `runAsUser: 65532`), Service ClusterIP, ConfigMap, Secret (pattern `secret.example.yaml` committé / `secret.yaml` gitignoré, comme `.env`/`.env.example`)
 - Microservice `tmdb-sync` (`cmd/tmdb-sync`) : extraction du sync TMDB en second service Go/Gin autonome (`internal/services/sync_service.go`, upsert TMDB→DB), déployé indépendamment (Dockerfile dédié, ConfigMap/Deployment/Service K8s dédiés, réutilise le Secret existant), appelé depuis l'API principale (`POST /admin/films/:tmdb_id/sync`, protégé JWT) via un client HTTP interne (`internal/tmdbsync`) pointant sur `TMDB_SYNC_URL` — testé en local (binaires natifs), via docker-compose (service `tmdb-sync` dédié, DNS interne du réseau compose) et **sur Minikube** (DNS interne K8s `http://tmdb-sync`, confirmé par les logs des deux pods)
@@ -42,15 +43,19 @@ Objectifs pédagogiques du projet (à garder en tête pour les suggestions) :
 - Repo poussé sur GitHub (`SaifNFC/site_go`, compte perso — identité git configurée en local au repo uniquement, cf. machine pro avec config GitLab globale)
 - **Operator Kubernetes `filmsync-operator`** (`cmd/filmsync-operator`, `internal/operator/{api/v1alpha1,controller}`) : CRD `FilmSync` (`sync.letterboxd.dev/v1alpha1`) + reconciler `sigs.k8s.io/controller-runtime`, écrits à la main (pas de kubebuilder/operator-sdk installés — types, `DeepCopyObject`, scheme enregistrés manuellement pour bien comprendre le mécanisme) — rend déclaratif ce qui était l'appel impératif `POST /admin/films/:tmdb_id/sync` : `kubectl apply -f filmsync-sample.yaml` (`spec.tmdbID`) déclenche la réconciliation, qui appelle `tmdb-sync` via le client `internal/tmdbsync` réutilisé tel quel, et écrit `status.phase/filmID/titre/observedGeneration` (pattern idempotent : ne resync que si `metadata.generation` a changé ou si le dernier sync a échoué, sauf 404 TMDB : `TerminalError`, pas de retry). Manifests dédiés `deployments/kubernetes/filmsync-crd.yaml`, `operator-rbac.yaml` (ServiceAccount + ClusterRole minimal get/list/watch/update/patch sur `filmsyncs`/`filmsyncs/status` + ClusterRoleBinding), `filmsync-operator-deployment.yaml` (réutilise `letterboxd-api-config` pour `TMDB_SYNC_URL`, pas de Secret nécessaire). Testé bout en bout sur Minikube : `kubectl get filmsyncs` → `Synced`, film retrouvable via `GET /films/:id` sur l'API principale. **Pas encore branché dans `ansible/deploy.yml`** (cf. "Pas fait").
 - **Fix CoreDNS sur Minikube (driver Docker)** : le forward DNS par défaut (`forward . /etc/resolv.conf`, donc vers le proxy Docker `192.168.49.1` puis les DNS de la VPN pro de la machine) timeoutait spécifiquement sur les requêtes émises par CoreDNS (probable rate-limiting/conntrack sur ce proxy sous la charge parallèle A+AAAA+health-checks de CoreDNS — un pod normal interrogeant `192.168.49.1` directement fonctionnait, `force_tcp` seul n'a pas suffi), ce qui mettait `letterboxd-api`/`tmdb-sync` en CrashLoopBackOff (connexion à Neon impossible). Corrigé en pointant CoreDNS directement sur des résolveurs publics (`forward . 8.8.8.8 1.1.1.1`). **Versionné** dans `deployments/kubernetes/coredns-patch.yaml` (ConfigMap `coredns`/`kube-system`) — à réappliquer via `make k8s-fix-coredns` après un `minikube delete` (recrée le cluster avec la ConfigMap CoreDNS par défaut).
+- **Pooler Neon et migrations** : `DATABASE_URL` passe par le pooler de Neon, qui garde les requêtes préparées entre connexions, même après un redémarrage des pods. Ajouter une colonne faisait échouer les `SELECT *` en 500 (`cached plan must not change result type`). Corrigé avec `PreferSimpleProtocol: true` dans `internal/database/database.go`.
+- **Version de `templ` dans le Dockerfile** : alignée sur `go.mod` (et non `@latest`), sinon le code généré peut appeler des fonctions absentes du runtime.
 
 **Pas fait :**
 - Résilience de l'appel API principale → `tmdb-sync` : pas de retry/timeout configurable ni de circuit breaker (une panne de `tmdb-sync` remonte en 500 sèche)
 - NetworkPolicy restreignant l'accès à `tmdb-sync` (aujourd'hui joignable par n'importe quel pod du cluster)
-- Tests unitaires sur la couche services (seulement un test sur le client TMDB, rien sur `SyncService`) ; reconciler `filmsync-operator` : reprise après échec et film introuvable (404) testés (`client/fake` + `httptest.Server` simulant `tmdb-sync`)
+- Tests unitaires sur la couche services (seulement le regroupement des films et le client TMDB, rien sur `SyncService`) ; reconciler `filmsync-operator` : reprise après échec et film introuvable (404) testés (`client/fake` + `httptest.Server` simulant `tmdb-sync`)
 - Pages HTML login/register (JSON endpoints déjà là, pas de vue)
 - CI (lint/test/build automatisés)
 - Ansible : build d'image et démarrage Minikube restent hors playbook (manuel via `make k8s-image*`), pas de rôle dédié pour templater `secret.yaml` ; les manifests `filmsync-operator` (CRD/RBAC/Deployment) ne sont pas encore dans la liste `loop` de `ansible/deploy.yml`
 - Prometheus/Grafana (le manager `filmsync-operator` a ses métriques désactivées pour l'instant — `Metrics.BindAddress: "0"` dans `cmd/filmsync-operator/main.go` — à rebrancher quand Prometheus sera en place)
+- Logs de `filmsync-operator` : `log.SetLogger(...)` jamais appelé dans `cmd/filmsync-operator/main.go`, donc les logs de controller-runtime sont masqués
+- Resync en masse : l'operator ignore les `FilmSync` déjà `Synced` ; après l'ajout d'un champ venant de TMDB, il faut rappeler `POST /sync/:tmdb_id` sur `tmdb-sync` pour chaque film
 - Finalizer sur `FilmSync` : supprimer une CR ne supprime pas le film en DB (sync additif à sens unique, volontaire en v1)
 
 ## Structure du repo
@@ -98,7 +103,7 @@ Objectifs pédagogiques du projet (à garder en tête pour les suggestions) :
 │   │   ├── operator-rbac.yaml           # ServiceAccount + ClusterRole + ClusterRoleBinding
 │   │   ├── filmsync-operator-deployment.yaml
 │   │   └── filmsync-sample.yaml         # CR d'exemple pour tester (pas appliquée par make k8s-apply)
-│   └── docker-compose.yml   # service api uniquement ; tmdb-sync se lance en local (host.docker.internal)
+│   └── docker-compose.yml   # services api + tmdb-sync
 ├── ansible/
 │   ├── requirements.yml   # dépendance collection galaxy kubernetes.core
 │   ├── deploy.yml         # playbook : applique les manifests K8s (équivalent make k8s-apply)
@@ -112,7 +117,7 @@ Objectifs pédagogiques du projet (à garder en tête pour les suggestions) :
 
 ## Modèle de données (v1)
 - **users** : id, email, password_hash, created_at
-- **films** : id, tmdb_id, titre, annee, poster_url, synopsis
+- **films** : id, tmdb_id, titre, annee, poster_url, synopsis, genre_principal
 - **notes** : user_id, film_id, note, commentaire, created_at (many-to-many enrichi)
 - **watchlists** : user_id, film_id, added_at
 
@@ -149,6 +154,11 @@ make k8s-logs-sync       # logs du pod tmdb-sync
 make k8s-logs-operator   # logs du pod filmsync-operator
 make k8s-port-forward    # expose le service API sur http://localhost:8081
 make k8s-fix-coredns     # corrige le forward DNS de CoreDNS (proxy Docker/VPN qui timeout) — à relancer après un minikube delete
+
+# Pièges :
+# - make k8s-image* peut finir sans erreur alors que le build a échoué : lire la fin de la sortie
+# - image rebuildée sous le même tag => kubectl rollout restart deployment/<nom> (API avant tmdb-sync : elle seule migre la DB)
+# - docker-compose et k8s-port-forward utilisent tous deux le port 8081 : faire make down avant le port-forward
 
 # Tester le pattern operator une fois déployé
 kubectl apply -f deployments/kubernetes/filmsync-sample.yaml
