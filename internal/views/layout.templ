@@ -2,7 +2,7 @@ package views
 
 templ Layout(title string) {
 	<!DOCTYPE html>
-	<html lang="fr">
+	<html lang="fr" data-theme="dark">
 		<head>
 			<meta charset="UTF-8"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -11,12 +11,9 @@ templ Layout(title string) {
 			<link rel="stylesheet" href="/static/css/style.css"/>
 		</head>
 		<body>
-			<header class="container">
-				<nav>
-					<ul>
-						<li><a href="/"><strong>Films cultes</strong></a></li>
-					</ul>
-				</nav>
+			<header class="container site-header">
+				<a href="/" class="ticket">Films cultes</a>
+				<p>Le ciné-club des films qu'on découvre ou qu'on revoit sans se lasser.</p>
 			</header>
 			<main class="container">
 				{ children... }

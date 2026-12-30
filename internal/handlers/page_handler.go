@@ -4,6 +4,7 @@ import (
 	"errors"
 	"net/http"
 	"strconv"
+	"time"
 
 	"github.com/gin-gonic/gin"
 
@@ -11,6 +12,9 @@ import (
 	"demo/internal/services"
 	"demo/internal/views"
 )
+
+// maxMemeGenre limite les suggestions en bas d'une fiche film.
+const maxMemeGenre = 4
 
 type PageHandler struct {
 	filmService *services.FilmService
@@ -35,6 +39,8 @@ func (h *PageHandler) Films(c *gin.Context) {
 	}
 	if page.Genre != "" {
 		films = services.FilterByGenre(films, page.Genre)
+	} else {
+		page.Seance = services.SeanceDuJour(films, time.Now())
 	}
 	if page.ParDecennie {
 		page.Groupes = services.GroupByDecennie(films)
@@ -65,6 +71,12 @@ func (h *PageHandler) FilmDetail(c *gin.Context) {
 		return
 	}
 
+	films, err := h.filmService.Catalogue()
+	if err != nil {
+		c.String(http.StatusInternalServerError, "erreur interne")
+		return
+	}
+
 	c.Header("Content-Type", "text/html; charset=utf-8")
-	_ = views.FilmDetailPage(film).Render(c.Request.Context(), c.Writer)
+	_ = views.FilmDetailPage(film, services.MemeGenre(films, *film, maxMemeGenre)).Render(c.Request.Context(), c.Writer)
 }

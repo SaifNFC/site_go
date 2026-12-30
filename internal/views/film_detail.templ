@@ -6,28 +6,49 @@ import (
 	"demo/internal/models"
 )
 
-templ FilmDetailPage(film *models.Film) {
+templ FilmDetailPage(film *models.Film, memeGenre []models.Film) {
 	@Layout(film.Titre) {
 		<article class="film-detail">
 			if film.PosterURL != "" {
-				<img src={ posterURL(film.PosterURL) } alt={ film.Titre }/>
+				<img src={ posterURL(film.PosterURL) } alt={ "Affiche de " + film.Titre }/>
 			}
 			<div>
 				<h1>{ film.Titre }</h1>
-				if film.Annee > 0 {
-					<p class="film-year">{ strconv.Itoa(film.Annee) }</p>
-				}
+				@filmMeta(film)
 				if film.Synopsis != "" {
 					<p>{ film.Synopsis }</p>
 				}
+				<p><a href="/">← Retour au catalogue</a></p>
 			</div>
 		</article>
+		if len(memeGenre) > 0 {
+			<section>
+				<h2>Dans le même genre</h2>
+				<div class="film-grid">
+					for _, f := range memeGenre {
+						@filmCard(f)
+					}
+				</div>
+			</section>
+		}
 	}
+}
+
+// filmMeta affiche l'année et le genre, avec un lien vers les films du genre.
+templ filmMeta(film *models.Film) {
+	<p class="film-meta">
+		if film.Annee > 0 {
+			<span>{ strconv.Itoa(film.Annee) }</span>
+		}
+		if film.GenrePrincipal != "" {
+			<a href={ catalogueURL(film.GenrePrincipal, false) }>{ film.GenrePrincipal }</a>
+		}
+	</p>
 }
 
 templ FilmNotFoundPage() {
 	@Layout("Film introuvable") {
 		<h1>Film introuvable</h1>
-		<p><a href="/">← Retour à la liste</a></p>
+		<p><a href="/">← Retour au catalogue</a></p>
 	}
 }

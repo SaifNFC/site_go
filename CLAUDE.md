@@ -2,7 +2,7 @@
 Ce fichier fournit du contexte à Claude Code pour travailler efficacement sur ce projet.
 
 ## Vue d'ensemble du projet
-Clone de Letterboxd (films uniquement) : catalogue de films, notes, watchlist, listes personnalisées. 
+Films cultes : ciné-club en ligne consacré aux films cultes (catalogue par genre et décennie, séance du jour, notes, watchlist, listes personnalisées). À l'origine un clone de Letterboxd, d'où les noms techniques (`letterboxd-api`, `sync.letterboxd.dev`), conservés volontairement.
 Projet personnel dans une optique de montée en compétences Go.
 
 Objectifs pédagogiques du projet (à garder en tête pour les suggestions) :
@@ -34,6 +34,7 @@ Objectifs pédagogiques du projet (à garder en tête pour les suggestions) :
 - API Gin complète : auth JWT, CRUD films, notes, watchlist (couches repository/services/handlers)
 - Front HTML server-side (`templ` + Pico.css) : liste des films (`/`) et détail (`/films/:id/view`)
 - Accueil regroupé par genre (`/?par=genre`, défaut) ou par décennie (`/?par=decennie`), sans pagination, avec une colonne de genres à gauche qui filtre (`/?genre=Action`, combinable avec `par`) : regroupement et filtre dans `internal/services/film_groups.go` (testé). `genre_principal` = premier genre renvoyé par TMDB (qui n'en désigne pas de principal), rempli par la sync et préservé par `PUT /films/:id`
+- Thème "salle obscure" : surcharge des variables de Pico.css dans `web/static/css/style.css` (thème sombre forcé via `data-theme="dark"`). Séance du jour sur l'accueil et suggestions du même genre sur les fiches : `internal/services/film_selection.go` (testé), rien en base
 - Docker multi-stage (build `templ generate` + binaire + assets statiques dans l'image finale)
 - Manifests Kubernetes (`deployments/kubernetes/`) testés sur Minikube : Deployment (probes, resources, securityContext non-root avec `runAsUser: 65532`), Service ClusterIP, ConfigMap, Secret (pattern `secret.example.yaml` committé / `secret.yaml` gitignoré, comme `.env`/`.env.example`)
 - Microservice `tmdb-sync` (`cmd/tmdb-sync`) : extraction du sync TMDB en second service Go/Gin autonome (`internal/services/sync_service.go`, upsert TMDB→DB), déployé indépendamment (Dockerfile dédié, ConfigMap/Deployment/Service K8s dédiés, réutilise le Secret existant), appelé depuis l'API principale (`POST /admin/films/:tmdb_id/sync`, protégé JWT) via un client HTTP interne (`internal/tmdbsync`) pointant sur `TMDB_SYNC_URL` — testé en local (binaires natifs), via docker-compose (service `tmdb-sync` dédié, DNS interne du réseau compose) et **sur Minikube** (DNS interne K8s `http://tmdb-sync`, confirmé par les logs des deux pods)

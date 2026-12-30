@@ -27,6 +27,7 @@ type Catalogue struct {
 	Groupes     []services.FilmGroup // films affichés, après filtre
 	Genre       string               // genre sélectionné, vide pour tous
 	ParDecennie bool
+	Seance      *models.Film // film du jour, nil si un genre est sélectionné
 }
 
 // catalogueURL construit un lien vers l'accueil en conservant filtre et regroupement.
@@ -45,7 +46,10 @@ func catalogueURL(genre string, parDecennie bool) templ.SafeURL {
 }
 
 templ FilmsPage(page Catalogue) {
-	@Layout("Films") {
+	@Layout("Le catalogue") {
+		if page.Seance != nil {
+			@seanceDuJour(page.Seance)
+		}
 		<div class="catalogue">
 			<aside>
 				<nav aria-label="Genres">
@@ -59,7 +63,7 @@ templ FilmsPage(page Catalogue) {
 				</nav>
 			</aside>
 			<div>
-				<h1>Films</h1>
+				<h1>Le catalogue</h1>
 				<nav aria-label="Regroupement des films">
 					<ul>
 						<li>
@@ -96,6 +100,23 @@ templ FilmsPage(page Catalogue) {
 			</div>
 		</div>
 	}
+}
+
+templ seanceDuJour(film *models.Film) {
+	<section class="seance" aria-labelledby="seance-titre">
+		if film.PosterURL != "" {
+			<img src={ posterURL(film.PosterURL) } alt={ "Affiche de " + film.Titre }/>
+		}
+		<div>
+			<p class="seance-label">La séance du jour</p>
+			<h2 id="seance-titre">{ film.Titre }</h2>
+			@filmMeta(film)
+			if film.Synopsis != "" {
+				<p class="seance-synopsis">{ film.Synopsis }</p>
+			}
+			<a href={ templ.URL(filmURL(film.ID)) } role="button">Voir la fiche</a>
+		</div>
+	</section>
 }
 
 templ genreLink(libelle, genre string, nb int, page Catalogue) {
