@@ -1,6 +1,7 @@
 package views
 
 import (
+	"net/url"
 	"strconv"
 
 	"demo/internal/models"
@@ -19,33 +20,95 @@ func posterURL(path string) string {
 	return tmdbImageBaseURL + path
 }
 
-templ FilmsPage(groupes []services.FilmGroup, parDecennie bool) {
-	@Layout("Films") {
-		<h1>Films</h1>
-		<nav aria-label="Regroupement des films">
-			<ul>
-				<li>
-					<a href="/?par=genre" if !parDecennie { aria-current="page" }>Genre</a>
-				</li>
-				<li>
-					<a href="/?par=decennie" if parDecennie { aria-current="page" }>Décennie</a>
-				</li>
-			</ul>
-		</nav>
-		if len(groupes) == 0 {
-			<p class="empty">Aucun film pour l'instant.</p>
-		}
-		for _, groupe := range groupes {
-			<section>
-				<h2>{ groupe.Titre } <small class="film-count">({ strconv.Itoa(len(groupe.Films)) })</small></h2>
-				<div class="film-grid">
-					for _, film := range groupe.Films {
-						@filmCard(film)
-					}
-				</div>
-			</section>
-		}
+// Catalogue contient les données de la page d'accueil.
+type Catalogue struct {
+	Genres      []services.FilmGroup // tous les genres en base, pour la colonne de gauche
+	Total       int
+	Groupes     []services.FilmGroup // films affichés, après filtre
+	Genre       string               // genre sélectionné, vide pour tous
+	ParDecennie bool
+}
+
+// catalogueURL construit un lien vers l'accueil en conservant filtre et regroupement.
+func catalogueURL(genre string, parDecennie bool) templ.SafeURL {
+	q := url.Values{}
+	if genre != "" {
+		q.Set("genre", genre)
 	}
+	if parDecennie {
+		q.Set("par", "decennie")
+	}
+	if len(q) == 0 {
+		return "/"
+	}
+	return templ.URL("/?" + q.Encode())
+}
+
+templ FilmsPage(page Catalogue) {
+	@Layout("Films") {
+		<div class="catalogue">
+			<aside>
+				<nav aria-label="Genres">
+					<h2>Genres</h2>
+					<ul>
+						@genreLink("Tous", "", page.Total, page)
+						for _, g := range page.Genres {
+							@genreLink(g.Titre, g.Titre, len(g.Films), page)
+						}
+					</ul>
+				</nav>
+			</aside>
+			<div>
+				<h1>Films</h1>
+				<nav aria-label="Regroupement des films">
+					<ul>
+						<li>
+							<a
+								href={ catalogueURL(page.Genre, false) }
+								if !page.ParDecennie {
+									aria-current="page"
+								}
+							>Genre</a>
+						</li>
+						<li>
+							<a
+								href={ catalogueURL(page.Genre, true) }
+								if page.ParDecennie {
+									aria-current="page"
+								}
+							>Décennie</a>
+						</li>
+					</ul>
+				</nav>
+				if len(page.Groupes) == 0 {
+					<p class="empty">Aucun film pour l'instant.</p>
+				}
+				for _, groupe := range page.Groupes {
+					<section>
+						<h2>{ groupe.Titre } <small class="film-count">({ strconv.Itoa(len(groupe.Films)) })</small></h2>
+						<div class="film-grid">
+							for _, film := range groupe.Films {
+								@filmCard(film)
+							}
+						</div>
+					</section>
+				}
+			</div>
+		</div>
+	}
+}
+
+templ genreLink(libelle, genre string, nb int, page Catalogue) {
+	<li>
+		<a
+			href={ catalogueURL(genre, page.ParDecennie) }
+			if genre == page.Genre {
+				aria-current="true"
+			}
+		>
+			{ libelle } <small class="film-count">({ strconv.Itoa(nb) })</small>
+		</a>
+	</li>
 }
 
 templ filmCard(film models.Film) {

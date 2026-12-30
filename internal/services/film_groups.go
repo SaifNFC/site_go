@@ -21,12 +21,7 @@ type FilmGroup struct {
 // GroupByGenre regroupe par genre principal, du genre le plus fourni au moins
 // fourni. Les films sans genre sont placés à la fin.
 func GroupByGenre(films []models.Film) []FilmGroup {
-	groupes := groupFilms(films, func(f models.Film) string {
-		if f.GenrePrincipal == "" {
-			return genreInconnu
-		}
-		return f.GenrePrincipal
-	})
+	groupes := groupFilms(films, libelleGenre)
 	sort.SliceStable(groupes, func(i, j int) bool {
 		a, b := groupes[i], groupes[j]
 		if (a.Titre == genreInconnu) != (b.Titre == genreInconnu) {
@@ -38,6 +33,25 @@ func GroupByGenre(films []models.Film) []FilmGroup {
 		return a.Titre < b.Titre
 	})
 	return groupes
+}
+
+// FilterByGenre ne garde que les films du genre donné, tel qu'affiché par
+// GroupByGenre ("Genre inconnu" compris).
+func FilterByGenre(films []models.Film, genre string) []models.Film {
+	var res []models.Film
+	for _, f := range films {
+		if libelleGenre(f) == genre {
+			res = append(res, f)
+		}
+	}
+	return res
+}
+
+func libelleGenre(f models.Film) string {
+	if f.GenrePrincipal == "" {
+		return genreInconnu
+	}
+	return f.GenrePrincipal
 }
 
 // GroupByDecennie regroupe par décennie, dans l'ordre chronologique. Les films

@@ -27,14 +27,23 @@ func (h *PageHandler) Films(c *gin.Context) {
 		return
 	}
 
-	parDecennie := c.Query("par") == "decennie"
-	groupes := services.GroupByGenre(films)
-	if parDecennie {
-		groupes = services.GroupByDecennie(films)
+	page := views.Catalogue{
+		Genres:      services.GroupByGenre(films), // avant le filtre : la colonne reste complète
+		Total:       len(films),
+		Genre:       c.Query("genre"),
+		ParDecennie: c.Query("par") == "decennie",
+	}
+	if page.Genre != "" {
+		films = services.FilterByGenre(films, page.Genre)
+	}
+	if page.ParDecennie {
+		page.Groupes = services.GroupByDecennie(films)
+	} else {
+		page.Groupes = services.GroupByGenre(films)
 	}
 
 	c.Header("Content-Type", "text/html; charset=utf-8")
-	_ = views.FilmsPage(groupes, parDecennie).Render(c.Request.Context(), c.Writer)
+	_ = views.FilmsPage(page).Render(c.Request.Context(), c.Writer)
 }
 
 func (h *PageHandler) FilmDetail(c *gin.Context) {

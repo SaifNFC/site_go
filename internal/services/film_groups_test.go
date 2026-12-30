@@ -43,6 +43,30 @@ func TestGroupByGenre(t *testing.T) {
 	}
 }
 
+func TestFilterByGenre(t *testing.T) {
+	films := []models.Film{
+		{Titre: "Alien", GenrePrincipal: "Horreur"},
+		{Titre: "Matrix", GenrePrincipal: "Action"},
+		{Titre: "Sans genre"},
+		{Titre: "La Mouche", GenrePrincipal: "Horreur"},
+	}
+
+	cas := map[string][]string{
+		"Horreur":    {"Alien", "La Mouche"},
+		genreInconnu: {"Sans genre"},
+		"Western":    nil,
+	}
+	for genre, want := range cas {
+		var got []string
+		for _, f := range FilterByGenre(films, genre) {
+			got = append(got, f.Titre)
+		}
+		if !reflect.DeepEqual(got, want) {
+			t.Errorf("FilterByGenre(%q) = %v, attendu %v", genre, got, want)
+		}
+	}
+}
+
 func TestGroupByDecennie(t *testing.T) {
 	groupes := GroupByDecennie([]models.Film{
 		{Titre: "Sans année"},

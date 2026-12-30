@@ -1,5 +1,26 @@
 /* Surcharges minimales par-dessus Pico.css */
 
+.catalogue {
+	display: grid;
+	grid-template-columns: 200px minmax(0, 1fr);
+	gap: calc(var(--pico-spacing) * 2);
+}
+
+.catalogue aside h2 {
+	font-size: 1.1rem;
+}
+
+.catalogue nav a[aria-current] {
+	font-weight: bold;
+	text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+	.catalogue {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
 .film-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
