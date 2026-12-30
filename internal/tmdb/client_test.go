@@ -4,6 +4,7 @@ import (
 	"errors"
 	"net/http"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 
@@ -46,6 +47,34 @@ func TestClient_GetMovie_NotFound(t *testing.T) {
 	_, err := client.GetMovie(0)
 	if err != ErrMovieNotFound {
 		t.Errorf("erreur attendue ErrMovieNotFound, obtenu %v", err)
+	}
+}
+
+func TestMovie_Genres(t *testing.T) {
+	g := func(noms ...string) *Movie {
+		m := &Movie{}
+		for _, n := range noms {
+			m.Genres = append(m.Genres, Genre{Name: n})
+		}
+		return m
+	}
+	cas := []struct {
+		movie       *Movie
+		principal   string
+		secondaires []string
+	}{
+		{g(), "", nil},
+		{g("Drame"), "Drame", nil},
+		{g("Action", "Science-Fiction"), "Action", []string{"Science-Fiction"}},
+		{g("Action", "Aventure", "Drame", "Horreur"), "Action", []string{"Aventure", "Drame"}},
+	}
+	for _, c := range cas {
+		if got := c.movie.GenrePrincipal(); got != c.principal {
+			t.Errorf("principal = %q, attendu %q", got, c.principal)
+		}
+		if got := c.movie.GenresSecondaires(); !slices.Equal(got, c.secondaires) {
+			t.Errorf("secondaires = %v, attendu %v", got, c.secondaires)
+		}
 	}
 }
 

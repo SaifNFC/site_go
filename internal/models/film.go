@@ -9,4 +9,15 @@ type Film struct {
 	Synopsis  string
 	// GenrePrincipal est le premier genre renvoyé par TMDB, rempli par la sync.
 	GenrePrincipal string
+	// GenresSecondaires contient les genres suivants (2 au maximum). jsonb évite une
+	// table de liaison pour si peu de valeurs.
+	GenresSecondaires []string `gorm:"type:jsonb;serializer:json"`
+}
+
+// Genres renvoie le genre principal suivi des secondaires.
+func (f Film) Genres() []string {
+	if f.GenrePrincipal == "" {
+		return nil
+	}
+	return append([]string{f.GenrePrincipal}, f.GenresSecondaires...)
 }

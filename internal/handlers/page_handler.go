@@ -32,7 +32,7 @@ func (h *PageHandler) Films(c *gin.Context) {
 	}
 
 	page := views.Catalogue{
-		Genres:      services.GroupByGenre(films), // avant le filtre : la colonne reste complète
+		Genres:      services.CountGenres(films), // avant le filtre : la colonne reste complète
 		Total:       len(films),
 		Genre:       c.Query("genre"),
 		ParDecennie: c.Query("par") == "decennie",
@@ -42,10 +42,14 @@ func (h *PageHandler) Films(c *gin.Context) {
 	} else {
 		page.Seance = services.SeanceDuJour(films, time.Now())
 	}
-	if page.ParDecennie {
+	switch {
+	case page.ParDecennie:
 		page.Groupes = services.GroupByDecennie(films)
-	} else {
+	case page.Genre == "":
 		page.Groupes = services.GroupByGenre(films)
+	case len(films) > 0:
+		// Un seul groupe : sinon les films trouvés par genre secondaire iraient sous un autre titre.
+		page.Groupes = []services.FilmGroup{{Titre: page.Genre, Films: films}}
 	}
 
 	c.Header("Content-Type", "text/html; charset=utf-8")

@@ -1,6 +1,7 @@
 package services
 
 import (
+	"slices"
 	"time"
 
 	"demo/internal/models"
@@ -15,19 +16,23 @@ func SeanceDuJour(films []models.Film, jour time.Time) *models.Film {
 	return &films[jour.YearDay()%len(films)]
 }
 
-// MemeGenre renvoie jusqu'à max films du même genre que film, sans film lui-même.
+// MemeGenre renvoie jusqu'à max suggestions, sans film lui-même : d'abord les films
+// du même genre principal, puis ceux qui partagent un autre genre.
 func MemeGenre(films []models.Film, film models.Film, max int) []models.Film {
 	if film.GenrePrincipal == "" {
 		return nil
 	}
-	var res []models.Film
+	genres := film.Genres()
+	var memePrincipal, genreCommun []models.Film
 	for _, f := range films {
-		if len(res) >= max {
-			break
-		}
-		if f.ID != film.ID && f.GenrePrincipal == film.GenrePrincipal {
-			res = append(res, f)
+		switch {
+		case f.ID == film.ID:
+		case f.GenrePrincipal == film.GenrePrincipal:
+			memePrincipal = append(memePrincipal, f)
+		case slices.ContainsFunc(f.Genres(), func(g string) bool { return slices.Contains(genres, g) }):
+			genreCommun = append(genreCommun, f)
 		}
 	}
-	return res
+	res := append(memePrincipal, genreCommun...)
+	return res[:min(max, len(res))]
 }

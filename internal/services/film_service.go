@@ -58,9 +58,10 @@ func (s *FilmService) Update(film *models.Film) error {
 	if err != nil {
 		return err
 	}
-	// Le genre vient de la sync TMDB, pas de l'API : sans ça, un PUT l'effacerait.
+	// Les genres viennent de la sync TMDB, pas de l'API : sans ça, un PUT les effacerait.
 	if film.GenrePrincipal == "" {
 		film.GenrePrincipal = current.GenrePrincipal
+		film.GenresSecondaires = current.GenresSecondaires
 	}
 
 	existing, err := s.filmRepo.FindByTMDBID(film.TMDBID)

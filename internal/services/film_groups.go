@@ -2,6 +2,7 @@ package services
 
 import (
 	"fmt"
+	"slices"
 	"sort"
 
 	"demo/internal/models"
@@ -35,16 +36,53 @@ func GroupByGenre(films []models.Film) []FilmGroup {
 	return groupes
 }
 
-// FilterByGenre ne garde que les films du genre donné, tel qu'affiché par
-// GroupByGenre ("Genre inconnu" compris).
-func FilterByGenre(films []models.Film, genre string) []models.Film {
-	var res []models.Film
+// GenreCount est le nombre de films d'un genre, principal ou secondaire.
+type GenreCount struct {
+	Nom   string
+	Total int
+}
+
+// CountGenres compte chaque film dans tous ses genres, du genre le plus fourni au
+// moins fourni. "Genre inconnu" est placé à la fin.
+func CountGenres(films []models.Film) []GenreCount {
+	totaux := make(map[string]int)
 	for _, f := range films {
-		if libelleGenre(f) == genre {
-			res = append(res, f)
+		if f.GenrePrincipal == "" {
+			totaux[genreInconnu]++
+		}
+		for _, g := range f.Genres() {
+			totaux[g]++
 		}
 	}
+	res := make([]GenreCount, 0, len(totaux))
+	for nom, total := range totaux {
+		res = append(res, GenreCount{Nom: nom, Total: total})
+	}
+	sort.Slice(res, func(i, j int) bool {
+		a, b := res[i], res[j]
+		if (a.Nom == genreInconnu) != (b.Nom == genreInconnu) {
+			return b.Nom == genreInconnu
+		}
+		if a.Total != b.Total {
+			return a.Total > b.Total
+		}
+		return a.Nom < b.Nom
+	})
 	return res
+}
+
+// FilterByGenre garde les films du genre donné ("Genre inconnu" compris) : d'abord
+// ceux dont c'est le genre principal, puis ceux dont c'est un genre secondaire.
+func FilterByGenre(films []models.Film, genre string) []models.Film {
+	var principal, secondaire []models.Film
+	for _, f := range films {
+		if libelleGenre(f) == genre {
+			principal = append(principal, f)
+		} else if slices.Contains(f.GenresSecondaires, genre) {
+			secondaire = append(secondaire, f)
+		}
+	}
+	return append(principal, secondaire...)
 }
 
 func libelleGenre(f models.Film) string {
@@ -54,8 +92,8 @@ func libelleGenre(f models.Film) string {
 	return f.GenrePrincipal
 }
 
-// GroupByDecennie regroupe par décennie, dans l'ordre chronologique. Les films
-// sans année sont placés à la fin.
+// GroupByDecennie regroupe par décennie. Groupes et films sont dans l'ordre
+// chronologique, les films sans année à la fin.
 func GroupByDecennie(films []models.Film) []FilmGroup {
 	groupes := groupFilms(films, func(f models.Film) string {
 		if f.Annee <= 0 {
@@ -63,6 +101,9 @@ func GroupByDecennie(films []models.Film) []FilmGroup {
 		}
 		return fmt.Sprintf("Années %d", f.Annee/10*10)
 	})
+	for _, g := range groupes {
+		sort.SliceStable(g.Films, func(i, j int) bool { return g.Films[i].Annee < g.Films[j].Annee })
+	}
 	sort.SliceStable(groupes, func(i, j int) bool {
 		a, b := groupes[i].Films[0].Annee, groupes[j].Films[0].Annee
 		if (a <= 0) != (b <= 0) {

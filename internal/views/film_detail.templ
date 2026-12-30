@@ -34,7 +34,7 @@ templ FilmDetailPage(film *models.Film, memeGenre []models.Film) {
 	}
 }
 
-// filmMeta affiche l'année et le genre, avec un lien vers les films du genre.
+// filmMeta affiche l'année et les genres, avec un lien vers les films de chaque genre.
 templ filmMeta(film *models.Film) {
 	<p class="film-meta">
 		if film.Annee > 0 {
@@ -42,6 +42,9 @@ templ filmMeta(film *models.Film) {
 		}
 		if film.GenrePrincipal != "" {
 			<a href={ catalogueURL(film.GenrePrincipal, false) }>{ film.GenrePrincipal }</a>
+		}
+		for _, genre := range film.GenresSecondaires {
+			<a href={ catalogueURL(genre, false) } class="genre-secondaire">{ genre }</a>
 		}
 	</p>
 }

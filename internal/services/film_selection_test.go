@@ -28,15 +28,15 @@ func TestMemeGenre(t *testing.T) {
 	alien := models.Film{ID: 1, GenrePrincipal: "Horreur"}
 	films := []models.Film{
 		alien,
-		{ID: 2, GenrePrincipal: "Action"},
+		{ID: 2, GenrePrincipal: "Action", GenresSecondaires: []string{"Horreur"}},
 		{ID: 3, GenrePrincipal: "Horreur"},
 		{ID: 4, GenrePrincipal: "Horreur"},
 		{ID: 5},
 	}
 
 	got := MemeGenre(films, alien, 4)
-	if len(got) != 2 || got[0].ID != 3 || got[1].ID != 4 {
-		t.Errorf("films = %v, attendu 3 et 4", got)
+	if len(got) != 3 || got[0].ID != 3 || got[1].ID != 4 || got[2].ID != 2 {
+		t.Errorf("films = %v, attendu 3 et 4 (même principal) puis 2 (secondaire)", got)
 	}
 	if got := MemeGenre(films, alien, 1); len(got) != 1 {
 		t.Errorf("%d films, attendu 1 au maximum", len(got))

@@ -9,7 +9,10 @@ import (
 	"time"
 )
 
-const baseURL = "https://api.themoviedb.org/3"
+const (
+	baseURL              = "https://api.themoviedb.org/3"
+	maxGenresSecondaires = 2
+)
 
 var ErrMovieNotFound = errors.New("film introuvable sur tmdb")
 
@@ -45,6 +48,15 @@ func (m *Movie) GenrePrincipal() string {
 		return ""
 	}
 	return m.Genres[0].Name
+}
+
+// GenresSecondaires renvoie les genres listés après le principal, 2 au maximum.
+func (m *Movie) GenresSecondaires() []string {
+	var noms []string
+	for i := 1; i < len(m.Genres) && i <= maxGenresSecondaires; i++ {
+		noms = append(noms, m.Genres[i].Name)
+	}
+	return noms
 }
 
 func (c *Client) GetMovie(tmdbID int) (*Movie, error) {

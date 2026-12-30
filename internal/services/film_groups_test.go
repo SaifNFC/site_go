@@ -46,13 +46,13 @@ func TestGroupByGenre(t *testing.T) {
 func TestFilterByGenre(t *testing.T) {
 	films := []models.Film{
 		{Titre: "Alien", GenrePrincipal: "Horreur"},
-		{Titre: "Matrix", GenrePrincipal: "Action"},
+		{Titre: "Matrix", GenrePrincipal: "Action", GenresSecondaires: []string{"Science-Fiction", "Horreur"}},
 		{Titre: "Sans genre"},
 		{Titre: "La Mouche", GenrePrincipal: "Horreur"},
 	}
 
 	cas := map[string][]string{
-		"Horreur":    {"Alien", "La Mouche"},
+		"Horreur":    {"Alien", "La Mouche", "Matrix"}, // principal d'abord
 		genreInconnu: {"Sans genre"},
 		"Western":    nil,
 	}
@@ -67,6 +67,20 @@ func TestFilterByGenre(t *testing.T) {
 	}
 }
 
+func TestCountGenres(t *testing.T) {
+	got := CountGenres([]models.Film{
+		{Titre: "Sans genre 1"},
+		{Titre: "Sans genre 2"},
+		{Titre: "Sans genre 3"},
+		{GenrePrincipal: "Action", GenresSecondaires: []string{"Science-Fiction"}},
+		{GenrePrincipal: "Science-Fiction", GenresSecondaires: []string{"Drame"}},
+	})
+	want := []GenreCount{{"Science-Fiction", 2}, {"Action", 1}, {"Drame", 1}, {genreInconnu, 3}}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("genres = %v, attendu %v", got, want)
+	}
+}
+
 func TestGroupByDecennie(t *testing.T) {
 	groupes := GroupByDecennie([]models.Film{
 		{Titre: "Sans année"},
@@ -78,7 +92,7 @@ func TestGroupByDecennie(t *testing.T) {
 	if got, want := titres(groupes), []string{"Années 1980", "Années 1990", anneeInconnu}; !reflect.DeepEqual(got, want) {
 		t.Errorf("ordre des groupes = %v, attendu %v", got, want)
 	}
-	if got, want := resume(groupes)["Années 1990"], []string{"Matrix", "Total Recall"}; !reflect.DeepEqual(got, want) {
+	if got, want := resume(groupes)["Années 1990"], []string{"Total Recall", "Matrix"}; !reflect.DeepEqual(got, want) {
 		t.Errorf("films = %v, attendu %v", got, want)
 	}
 }

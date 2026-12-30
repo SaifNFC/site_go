@@ -182,8 +182,17 @@ h2 {
 
 .film-meta {
 	display: flex;
-	gap: 1rem;
+	flex-wrap: wrap;
+	gap: 0.25rem 1rem;
 	color: var(--pico-muted-color);
+}
+
+.film-meta .genre-secondaire {
+	color: var(--pico-muted-color);
+}
+
+.film-meta .genre-secondaire:hover {
+	color: var(--pico-primary-hover);
 }
 
 .film-detail {

@@ -22,7 +22,7 @@ func posterURL(path string) string {
 
 // Catalogue contient les données de la page d'accueil.
 type Catalogue struct {
-	Genres      []services.FilmGroup // tous les genres en base, pour la colonne de gauche
+	Genres      []services.GenreCount // tous les genres en base, pour la colonne de gauche
 	Total       int
 	Groupes     []services.FilmGroup // films affichés, après filtre
 	Genre       string               // genre sélectionné, vide pour tous
@@ -57,7 +57,7 @@ templ FilmsPage(page Catalogue) {
 					<ul>
 						@genreLink("Tous", "", page.Total, page)
 						for _, g := range page.Genres {
-							@genreLink(g.Titre, g.Titre, len(g.Films), page)
+							@genreLink(g.Nom, g.Nom, g.Total, page)
 						}
 					</ul>
 				</nav>
