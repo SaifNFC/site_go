@@ -58,6 +58,20 @@ func TestMemeEsprit(t *testing.T) {
 	}
 }
 
+func TestMemeEsprit_GenresProchesAvantThemeRare(t *testing.T) {
+	parrain := models.Film{ID: 1, GenrePrincipal: "Drame", GenresSecondaires: []string{"Crime"}, Themes: []string{"love at first sight"}}
+	films := []models.Film{
+		parrain,
+		{ID: 2, GenrePrincipal: "Fantastique", GenresSecondaires: []string{"Drame", "Romance"}, Themes: []string{"love at first sight"}},
+		{ID: 3, GenrePrincipal: "Drame", GenresSecondaires: []string{"Crime"}},
+		{ID: 4, GenrePrincipal: "Crime"},
+		{ID: 5, GenrePrincipal: "Comédie"},
+	}
+	if got := ids(MemeEsprit(films, parrain, 1)); !slices.Equal(got, []uint{3}) {
+		t.Errorf("films = %v, attendu [3] : mêmes genres avant un thème rare", got)
+	}
+}
+
 func TestMemeEsprit_TraitPresentPartout(t *testing.T) {
 	films := []models.Film{
 		{ID: 1, GenrePrincipal: "Science-Fiction"},

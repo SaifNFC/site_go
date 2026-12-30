@@ -34,6 +34,7 @@ var themesIgnores = map[string]bool{
 	"mysterious":             true,
 	"remake":                 true,
 	"suspenseful":            true,
+	"symbolism":              true,
 }
 
 // trait est un genre ou un thème, distingués pour ne pas confondre deux homonymes.
@@ -61,8 +62,8 @@ func traits(f models.Film) map[trait]bool {
 // un trait rare rapproche beaucoup, un trait présent partout ne compte pas. Les films
 // sans point commun utile ne sont pas proposés.
 //
-// Un genre commun est obligatoire, sauf si film n'a pas de genre : un thème rare
-// suffirait sinon à rapprocher Shining de Forrest Gump.
+// Le total est multiplié par proximiteGenres : un thème rare suffirait sinon à
+// rapprocher Le Parrain d'Edward aux mains d'argent.
 func MemeEsprit(films []models.Film, film models.Film, max int) []models.Film {
 	frequence := make(map[trait]int)
 	traitsParFilm := make([]map[trait]bool, len(films))
@@ -79,9 +80,9 @@ func MemeEsprit(films []models.Film, film models.Film, max int) []models.Film {
 	}
 	var candidats []candidat
 	reference := traits(film)
-	genres := film.Genres()
 	for i, f := range films {
-		if f.ID == film.ID || (len(genres) > 0 && !genreCommun(genres, f.Genres())) {
+		proximite := proximiteGenres(film.Genres(), f.Genres())
+		if f.ID == film.ID || proximite == 0 {
 			continue
 		}
 		score := 0.0
@@ -90,6 +91,7 @@ func MemeEsprit(films []models.Film, film models.Film, max int) []models.Film {
 				score += math.Log(float64(len(films)) / float64(frequence[t]))
 			}
 		}
+		score *= proximite
 		if score > 0 {
 			candidats = append(candidats, candidat{f, score})
 		}
@@ -109,6 +111,17 @@ func MemeEsprit(films []models.Film, film models.Film, max int) []models.Film {
 	return res
 }
 
-func genreCommun(a, b []string) bool {
-	return slices.ContainsFunc(a, func(g string) bool { return slices.Contains(b, g) })
+// proximiteGenres va de 0 (aucun genre commun) à 1 (mêmes genres). Un film sans genre
+// n'est comparé que sur ses thèmes.
+func proximiteGenres(film, autre []string) float64 {
+	if len(film) == 0 {
+		return 1
+	}
+	communs := 0
+	for _, g := range film {
+		if slices.Contains(autre, g) {
+			communs++
+		}
+	}
+	return 2 * float64(communs) / float64(len(film)+len(autre))
 }
