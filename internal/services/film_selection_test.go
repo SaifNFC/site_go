@@ -41,18 +41,18 @@ func TestMemeEsprit(t *testing.T) {
 		{ID: 3, GenrePrincipal: "Drame", Themes: []string{"messiah"}},                       // thème rare, mais aucun genre commun
 		{ID: 4, GenrePrincipal: "Action", Themes: []string{"dystopia"}},                     // égalité avec 2
 		{ID: 5, GenrePrincipal: "Drame", Themes: []string{"intense"}},                       // thème ignoré
-		{ID: 6, GenrePrincipal: "Comédie", GenresSecondaires: []string{"Action"}},           // genre secondaire commun
+		{ID: 6, GenrePrincipal: "Comédie", GenresSecondaires: []string{"Action"}},           // un seul point commun
 		{ID: 7, GenrePrincipal: "Romance", Themes: []string{"dystopia", "Action", "ville"}}, // "Action" en thème, pas en genre
 	}
 
-	if got, want := ids(MemeEsprit(films, matrix, 10)), []uint{2, 4, 6}; !slices.Equal(got, want) {
+	if got, want := ids(MemeEsprit(films, matrix, 10)), []uint{2, 4}; !slices.Equal(got, want) {
 		t.Errorf("films = %v, attendu %v", got, want)
 	}
 	if got, want := ids(MemeEsprit(films, matrix, 1)), []uint{2}; !slices.Equal(got, want) {
 		t.Errorf("films = %v, attendu %v", got, want)
 	}
 
-	sansGenre := models.Film{ID: 8, Themes: []string{"messiah"}}
+	sansGenre := models.Film{ID: 8, Themes: []string{"messiah", "dystopia"}}
 	if got, want := ids(MemeEsprit(append(films, sansGenre), sansGenre, 1)), []uint{1}; !slices.Equal(got, want) {
 		t.Errorf("film sans genre : films = %v, attendu %v", got, want)
 	}
@@ -72,10 +72,25 @@ func TestMemeEsprit_GenresProchesAvantThemeRare(t *testing.T) {
 	}
 }
 
+func TestMemeEsprit_NombreDePointsCommuns(t *testing.T) {
+	film := models.Film{ID: 1, GenrePrincipal: "Drame", Themes: []string{"boxe", "deuil", "amitié"}}
+	films := []models.Film{
+		film,
+		{ID: 2, GenrePrincipal: "Drame", Themes: []string{"boxe"}}, // un seul thème, mais rare
+		{ID: 3, GenrePrincipal: "Drame", Themes: []string{"deuil", "amitié"}},
+		{ID: 4, GenrePrincipal: "Drame"}, // "Drame" seul ne suffit pas
+		{ID: 5, GenrePrincipal: "Comédie", Themes: []string{"deuil", "amitié"}},
+		{ID: 6, GenrePrincipal: "Comédie", Themes: []string{"deuil", "amitié"}},
+	}
+	if got, want := ids(MemeEsprit(films, film, 10)), []uint{3, 2}; !slices.Equal(got, want) {
+		t.Errorf("films = %v, attendu %v", got, want)
+	}
+}
+
 func TestMemeEsprit_TraitPresentPartout(t *testing.T) {
 	films := []models.Film{
-		{ID: 1, GenrePrincipal: "Science-Fiction"},
-		{ID: 2, GenrePrincipal: "Science-Fiction"},
+		{ID: 1, GenrePrincipal: "Science-Fiction", Themes: []string{"dystopia"}},
+		{ID: 2, GenrePrincipal: "Science-Fiction", Themes: []string{"dystopia"}},
 	}
 	if got := MemeEsprit(films, films[0], 4); got != nil {
 		t.Errorf("films = %v, attendu aucun : un trait partagé par tous ne rapproche rien", got)

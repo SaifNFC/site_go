@@ -56,14 +56,18 @@ func traits(f models.Film) map[trait]bool {
 	return res
 }
 
+// minCommuns évite de rapprocher deux films sur un seul genre répandu, comme "Drame".
+const minCommuns = 2
+
 // MemeEsprit renvoie jusqu'à max films proches de film, du plus proche au moins proche.
 //
 // Chaque genre ou thème partagé rapporte log(nb de films / nb de films qui l'ont) :
 // un trait rare rapproche beaucoup, un trait présent partout ne compte pas. Les films
 // sans point commun utile ne sont pas proposés.
 //
-// Le total est multiplié par proximiteGenres : un thème rare suffirait sinon à
-// rapprocher Le Parrain d'Edward aux mains d'argent.
+// Le total est multiplié par le nombre de points communs (minCommuns au moins), puis
+// par proximiteGenres : un thème rare suffirait sinon à rapprocher Le Parrain
+// d'Edward aux mains d'argent.
 func MemeEsprit(films []models.Film, film models.Film, max int) []models.Film {
 	frequence := make(map[trait]int)
 	traitsParFilm := make([]map[trait]bool, len(films))
@@ -85,14 +89,15 @@ func MemeEsprit(films []models.Film, film models.Film, max int) []models.Film {
 		if f.ID == film.ID || proximite == 0 {
 			continue
 		}
-		score := 0.0
+		score, communs := 0.0, 0
 		for t := range traitsParFilm[i] {
 			if reference[t] {
 				score += math.Log(float64(len(films)) / float64(frequence[t]))
+				communs++
 			}
 		}
-		score *= proximite
-		if score > 0 {
+		score *= proximite * float64(communs)
+		if communs >= minCommuns && score > 0 {
 			candidats = append(candidats, candidat{f, score})
 		}
 	}
