@@ -47,9 +47,6 @@ func catalogueURL(genre string, parDecennie bool) templ.SafeURL {
 
 templ FilmsPage(page Catalogue) {
 	@Layout("Le catalogue") {
-		if page.Seance != nil {
-			@seanceDuJour(page.Seance)
-		}
 		<div class="catalogue">
 			<aside>
 				<nav aria-label="Genres">
@@ -62,7 +59,10 @@ templ FilmsPage(page Catalogue) {
 					</ul>
 				</nav>
 			</aside>
-			<div>
+			<div class="contenu">
+				if page.Seance != nil {
+					@seanceDuJour(page.Seance)
+				}
 				<h1>Le catalogue</h1>
 				<nav aria-label="Regroupement des films">
 					<ul>

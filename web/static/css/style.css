@@ -29,6 +29,12 @@ h2 {
 	letter-spacing: -0.02em;
 }
 
+/* Plus large que Pico, pour compenser la place prise par le menu des genres */
+.container {
+	max-width: 1500px;
+	padding-inline: calc(var(--pico-spacing) * 1.5);
+}
+
 /* En-tête : le nom du site imprimé sur un ticket, encoches comprises */
 
 .site-header {
@@ -66,7 +72,7 @@ h2 {
 
 .seance {
 	display: grid;
-	grid-template-columns: minmax(160px, 260px) minmax(0, 60ch);
+	grid-template-columns: minmax(120px, 260px) minmax(0, 60ch);
 	align-items: start;
 	gap: calc(var(--pico-spacing) * 2.5);
 	padding-bottom: calc(var(--pico-spacing) * 3);
@@ -105,12 +111,30 @@ h2 {
 
 .catalogue {
 	display: grid;
-	grid-template-columns: 200px minmax(0, 1fr);
-	gap: calc(var(--pico-spacing) * 2);
+	grid-template-columns: 210px minmax(0, 1fr);
+}
+
+/* Menu des genres : reste visible pendant le défilement */
+.catalogue aside {
+	position: sticky;
+	top: var(--pico-spacing);
+	align-self: start;
+	max-height: calc(100vh - 2 * var(--pico-spacing));
+	overflow-y: auto;
 }
 
 .catalogue aside h2 {
+	margin-bottom: 0.5rem;
 	font-size: 1.1rem;
+}
+
+.catalogue aside li {
+	padding-block: 0.3rem;
+}
+
+.contenu {
+	padding-left: calc(var(--pico-spacing) * 2);
+	border-left: 1px solid var(--pico-muted-border-color);
 }
 
 /* Pico redéfinit --pico-color à l'intérieur des liens, d'où inherit */
@@ -207,9 +231,33 @@ h2 {
 	width: 100%;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
+	.catalogue {
+		grid-template-columns: 170px minmax(0, 1fr);
+	}
+
+	.contenu {
+		padding-left: var(--pico-spacing);
+	}
+
+	.seance {
+		gap: var(--pico-spacing);
+	}
+
+	.film-grid {
+		grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+	}
+}
+
+@media (max-width: 600px) {
 	.catalogue {
 		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.catalogue aside {
+		position: static;
+		max-height: none;
+		margin-bottom: calc(var(--pico-spacing) * 1.5);
 	}
 
 	.catalogue aside ul {
@@ -217,9 +265,12 @@ h2 {
 		flex-wrap: wrap;
 		column-gap: 1.25rem;
 	}
-}
 
-@media (max-width: 600px) {
+	.contenu {
+		padding-left: 0;
+		border-left: 0;
+	}
+
 	.film-detail {
 		grid-template-columns: minmax(0, 1fr);
 	}
