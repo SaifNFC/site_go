@@ -38,18 +38,23 @@ func TestMemeEsprit(t *testing.T) {
 	films := []models.Film{
 		matrix,
 		{ID: 2, GenrePrincipal: "Action", Themes: []string{"dystopia"}},                     // genre et thème répandus
-		{ID: 3, GenrePrincipal: "Drame", Themes: []string{"messiah"}},                       // thème rare
+		{ID: 3, GenrePrincipal: "Drame", Themes: []string{"messiah"}},                       // thème rare, mais aucun genre commun
 		{ID: 4, GenrePrincipal: "Action", Themes: []string{"dystopia"}},                     // égalité avec 2
 		{ID: 5, GenrePrincipal: "Drame", Themes: []string{"intense"}},                       // thème ignoré
 		{ID: 6, GenrePrincipal: "Comédie", GenresSecondaires: []string{"Action"}},           // genre secondaire commun
 		{ID: 7, GenrePrincipal: "Romance", Themes: []string{"dystopia", "Action", "ville"}}, // "Action" en thème, pas en genre
 	}
 
-	if got, want := ids(MemeEsprit(films, matrix, 10)), []uint{3, 2, 4, 6, 7}; !slices.Equal(got, want) {
+	if got, want := ids(MemeEsprit(films, matrix, 10)), []uint{2, 4, 6}; !slices.Equal(got, want) {
 		t.Errorf("films = %v, attendu %v", got, want)
 	}
-	if got, want := ids(MemeEsprit(films, matrix, 1)), []uint{3}; !slices.Equal(got, want) {
+	if got, want := ids(MemeEsprit(films, matrix, 1)), []uint{2}; !slices.Equal(got, want) {
 		t.Errorf("films = %v, attendu %v", got, want)
+	}
+
+	sansGenre := models.Film{ID: 8, Themes: []string{"messiah"}}
+	if got, want := ids(MemeEsprit(append(films, sansGenre), sansGenre, 1)), []uint{1}; !slices.Equal(got, want) {
+		t.Errorf("film sans genre : films = %v, attendu %v", got, want)
 	}
 }
 

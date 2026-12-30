@@ -60,6 +60,9 @@ func traits(f models.Film) map[trait]bool {
 // Chaque genre ou thème partagé rapporte log(nb de films / nb de films qui l'ont) :
 // un trait rare rapproche beaucoup, un trait présent partout ne compte pas. Les films
 // sans point commun utile ne sont pas proposés.
+//
+// Un genre commun est obligatoire, sauf si film n'a pas de genre : un thème rare
+// suffirait sinon à rapprocher Shining de Forrest Gump.
 func MemeEsprit(films []models.Film, film models.Film, max int) []models.Film {
 	frequence := make(map[trait]int)
 	traitsParFilm := make([]map[trait]bool, len(films))
@@ -76,8 +79,9 @@ func MemeEsprit(films []models.Film, film models.Film, max int) []models.Film {
 	}
 	var candidats []candidat
 	reference := traits(film)
+	genres := film.Genres()
 	for i, f := range films {
-		if f.ID == film.ID {
+		if f.ID == film.ID || (len(genres) > 0 && !genreCommun(genres, f.Genres())) {
 			continue
 		}
 		score := 0.0
@@ -103,4 +107,8 @@ func MemeEsprit(films []models.Film, film models.Film, max int) []models.Film {
 		res = append(res, c.film)
 	}
 	return res
+}
+
+func genreCommun(a, b []string) bool {
+	return slices.ContainsFunc(a, func(g string) bool { return slices.Contains(b, g) })
 }
