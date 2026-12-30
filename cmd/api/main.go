@@ -101,5 +101,7 @@ func main() {
 
 	protected.POST("/admin/films/:tmdb_id/sync", syncHandler.SyncFilm)
 
-	router.Run(":" + cfg.Port)
+	if err := router.Run(":" + cfg.Port); err != nil {
+		log.Fatalf("serveur HTTP: %v", err)
+	}
 }

@@ -59,7 +59,7 @@ func (c *Client) GetMovie(tmdbID int) (*Movie, error) {
 		}
 		return nil, fmt.Errorf("appel tmdb (film %d): %w", tmdbID, err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	if resp.StatusCode == http.StatusNotFound {
 		return nil, ErrMovieNotFound

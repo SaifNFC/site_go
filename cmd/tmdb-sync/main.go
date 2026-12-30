@@ -66,5 +66,7 @@ func main() {
 		c.JSON(http.StatusOK, film)
 	})
 
-	router.Run(":" + cfg.Port)
+	if err := router.Run(":" + cfg.Port); err != nil {
+		log.Fatalf("serveur HTTP: %v", err)
+	}
 }

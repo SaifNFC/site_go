@@ -4,18 +4,21 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/apimachinery/pkg/runtime/schema"
-	"sigs.k8s.io/controller-runtime/pkg/scheme"
 )
 
 // GroupVersion identifie le groupe/version de l'API : sync.letterboxd.dev/v1alpha1.
 var (
 	GroupVersion  = schema.GroupVersion{Group: "sync.letterboxd.dev", Version: "v1alpha1"}
-	SchemeBuilder = &scheme.Builder{GroupVersion: GroupVersion}
+	SchemeBuilder = runtime.NewSchemeBuilder(addKnownTypes)
 	AddToScheme   = SchemeBuilder.AddToScheme
 )
 
-func init() {
-	SchemeBuilder.Register(&FilmSync{}, &FilmSyncList{})
+// addKnownTypes associe les types Go au groupe/version, pour que le client K8s sache
+// (dé)sérialiser un FilmSync. AddToGroupVersion ajoute les types communs (ListOptions, etc.).
+func addKnownTypes(s *runtime.Scheme) error {
+	s.AddKnownTypes(GroupVersion, &FilmSync{}, &FilmSyncList{})
+	metav1.AddToGroupVersion(s, GroupVersion)
+	return nil
 }
 
 // FilmSyncSpec décrit l'état désiré : quel film TMDB doit être synchronisé.
@@ -97,7 +100,7 @@ func (in *FilmSyncList) DeepCopyObject() runtime.Object {
 	}
 	out := new(FilmSyncList)
 	out.TypeMeta = in.TypeMeta
-	in.ListMeta.DeepCopyInto(&out.ListMeta)
+	in.DeepCopyInto(&out.ListMeta) // méthode de ListMeta, embarqué
 	if in.Items != nil {
 		out.Items = make([]FilmSync, len(in.Items))
 		for i := range in.Items {

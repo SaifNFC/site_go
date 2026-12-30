@@ -31,7 +31,7 @@ func (c *Client) Sync(tmdbID int) (*models.Film, error) {
 	if err != nil {
 		return nil, fmt.Errorf("appel tmdb-sync: %w", err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	if resp.StatusCode == http.StatusNotFound {
 		return nil, ErrFilmNotFound
