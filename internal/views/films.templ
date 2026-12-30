@@ -26,8 +26,9 @@ type Catalogue struct {
 	Total       int
 	Groupes     []services.FilmGroup // films affichés, après filtre
 	Genre       string               // genre sélectionné, vide pour tous
+	Recherche   string               // titre cherché, vide hors recherche
 	ParDecennie bool
-	Seance      *models.Film // film du jour, nil si un genre est sélectionné
+	Seance      *models.Film // film du jour, nil si un genre est sélectionné ou pendant une recherche
 }
 
 // catalogueURL construit un lien vers l'accueil en conservant filtre et regroupement.
@@ -63,29 +64,39 @@ templ FilmsPage(page Catalogue) {
 				if page.Seance != nil {
 					@seanceDuJour(page.Seance)
 				}
-				<h1>Le catalogue</h1>
-				<nav aria-label="Regroupement des films">
-					<ul>
-						<li>
-							<a
-								href={ catalogueURL(page.Genre, false) }
-								if !page.ParDecennie {
-									aria-current="page"
-								}
-							>Genre</a>
-						</li>
-						<li>
-							<a
-								href={ catalogueURL(page.Genre, true) }
-								if page.ParDecennie {
-									aria-current="page"
-								}
-							>Décennie</a>
-						</li>
-					</ul>
-				</nav>
+				if page.Recherche != "" {
+					<h1>Résultats pour "{ page.Recherche }"</h1>
+				} else {
+					<h1>Le catalogue</h1>
+					<nav aria-label="Regroupement des films">
+						<ul>
+							<li>
+								<a
+									href={ catalogueURL(page.Genre, false) }
+									if !page.ParDecennie {
+										aria-current="page"
+									}
+								>Genre</a>
+							</li>
+							<li>
+								<a
+									href={ catalogueURL(page.Genre, true) }
+									if page.ParDecennie {
+										aria-current="page"
+									}
+								>Décennie</a>
+							</li>
+						</ul>
+					</nav>
+				}
 				if len(page.Groupes) == 0 {
-					<p class="empty">Aucun film pour l'instant.</p>
+					<p class="empty">
+						if page.Recherche != "" {
+							Aucun film ne correspond à ce titre.
+						} else {
+							Aucun film pour l'instant.
+						}
+					</p>
 				}
 				for _, groupe := range page.Groupes {
 					<section>
@@ -123,7 +134,7 @@ templ genreLink(libelle, genre string, nb int, page Catalogue) {
 	<li>
 		<a
 			href={ catalogueURL(genre, page.ParDecennie) }
-			if genre == page.Genre {
+			if genre == page.Genre && page.Recherche == "" {
 				aria-current="true"
 			}
 		>

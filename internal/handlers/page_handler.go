@@ -4,6 +4,7 @@ import (
 	"errors"
 	"net/http"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -34,22 +35,29 @@ func (h *PageHandler) Films(c *gin.Context) {
 	page := views.Catalogue{
 		Genres:      services.CountGenres(films), // avant le filtre : la colonne reste complète
 		Total:       len(films),
-		Genre:       c.Query("genre"),
+		Recherche:   strings.TrimSpace(c.Query("q")),
 		ParDecennie: c.Query("par") == "decennie",
 	}
-	if page.Genre != "" {
-		films = services.FilterByGenre(films, page.Genre)
+	if page.Recherche != "" {
+		if films = services.SearchByTitre(films, page.Recherche); len(films) > 0 {
+			page.Groupes = []services.FilmGroup{{Titre: "Films trouvés", Films: films}}
+		}
 	} else {
-		page.Seance = services.SeanceDuJour(films, time.Now())
-	}
-	switch {
-	case page.ParDecennie:
-		page.Groupes = services.GroupByDecennie(films)
-	case page.Genre == "":
-		page.Groupes = services.GroupByGenre(films)
-	case len(films) > 0:
-		// Un seul groupe : sinon les films trouvés par genre secondaire iraient sous un autre titre.
-		page.Groupes = []services.FilmGroup{{Titre: page.Genre, Films: films}}
+		page.Genre = c.Query("genre")
+		if page.Genre != "" {
+			films = services.FilterByGenre(films, page.Genre)
+		} else {
+			page.Seance = services.SeanceDuJour(films, time.Now())
+		}
+		switch {
+		case page.ParDecennie:
+			page.Groupes = services.GroupByDecennie(films)
+		case page.Genre == "":
+			page.Groupes = services.GroupByGenre(films)
+		case len(films) > 0:
+			// Un seul groupe : sinon les films trouvés par genre secondaire iraient sous un autre titre.
+			page.Groupes = []services.FilmGroup{{Titre: page.Genre, Films: films}}
+		}
 	}
 
 	c.Header("Content-Type", "text/html; charset=utf-8")

@@ -49,6 +49,15 @@ h2 {
 	color: var(--pico-muted-color);
 }
 
+.site-header form {
+	flex: 0 1 18rem;
+	margin: 0 0 0 auto;
+}
+
+.site-header input {
+	margin: 0;
+}
+
 .ticket {
 	--encoche: radial-gradient(circle at 0 50%, transparent 0.4rem, #000 0.43rem);
 	padding: 0.5rem 1.5rem;
@@ -250,6 +259,10 @@ h2 {
 }
 
 @media (max-width: 600px) {
+	.site-header form {
+		flex-basis: 100%;
+	}
+
 	.catalogue {
 		grid-template-columns: minmax(0, 1fr);
 	}

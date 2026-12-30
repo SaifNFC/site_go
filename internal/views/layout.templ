@@ -14,6 +14,9 @@ templ Layout(title string) {
 			<header class="container site-header">
 				<a href="/" class="ticket">Films cultes</a>
 				<p>Le ciné-club des films qu'on découvre ou qu'on revoit sans se lasser.</p>
+				<form action="/" role="search">
+					<input type="search" name="q" placeholder="Chercher un film" aria-label="Chercher un film par titre" required/>
+				</form>
 			</header>
 			<main class="container">
 				{ children... }
