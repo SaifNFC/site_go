@@ -1,6 +1,7 @@
 package services
 
 import (
+	"slices"
 	"testing"
 	"time"
 
@@ -24,24 +25,40 @@ func TestSeanceDuJour(t *testing.T) {
 	}
 }
 
-func TestMemeGenre(t *testing.T) {
-	alien := models.Film{ID: 1, GenrePrincipal: "Horreur"}
+func ids(films []models.Film) []uint {
+	var res []uint
+	for _, f := range films {
+		res = append(res, f.ID)
+	}
+	return res
+}
+
+func TestMemeEsprit(t *testing.T) {
+	matrix := models.Film{ID: 1, GenrePrincipal: "Action", Themes: []string{"dystopia", "messiah", "intense"}}
 	films := []models.Film{
-		alien,
-		{ID: 2, GenrePrincipal: "Action", GenresSecondaires: []string{"Horreur"}},
-		{ID: 3, GenrePrincipal: "Horreur"},
-		{ID: 4, GenrePrincipal: "Horreur"},
-		{ID: 5},
+		matrix,
+		{ID: 2, GenrePrincipal: "Action", Themes: []string{"dystopia"}},                     // genre et thème répandus
+		{ID: 3, GenrePrincipal: "Drame", Themes: []string{"messiah"}},                       // thème rare
+		{ID: 4, GenrePrincipal: "Action", Themes: []string{"dystopia"}},                     // égalité avec 2
+		{ID: 5, GenrePrincipal: "Drame", Themes: []string{"intense"}},                       // thème ignoré
+		{ID: 6, GenrePrincipal: "Comédie", GenresSecondaires: []string{"Action"}},           // genre secondaire commun
+		{ID: 7, GenrePrincipal: "Romance", Themes: []string{"dystopia", "Action", "ville"}}, // "Action" en thème, pas en genre
 	}
 
-	got := MemeGenre(films, alien, 4)
-	if len(got) != 3 || got[0].ID != 3 || got[1].ID != 4 || got[2].ID != 2 {
-		t.Errorf("films = %v, attendu 3 et 4 (même principal) puis 2 (secondaire)", got)
+	if got, want := ids(MemeEsprit(films, matrix, 10)), []uint{3, 2, 4, 6, 7}; !slices.Equal(got, want) {
+		t.Errorf("films = %v, attendu %v", got, want)
 	}
-	if got := MemeGenre(films, alien, 1); len(got) != 1 {
-		t.Errorf("%d films, attendu 1 au maximum", len(got))
+	if got, want := ids(MemeEsprit(films, matrix, 1)), []uint{3}; !slices.Equal(got, want) {
+		t.Errorf("films = %v, attendu %v", got, want)
 	}
-	if got := MemeGenre(films, models.Film{ID: 5}, 4); got != nil {
-		t.Errorf("films = %v, attendu aucun pour un film sans genre", got)
+}
+
+func TestMemeEsprit_TraitPresentPartout(t *testing.T) {
+	films := []models.Film{
+		{ID: 1, GenrePrincipal: "Science-Fiction"},
+		{ID: 2, GenrePrincipal: "Science-Fiction"},
+	}
+	if got := MemeEsprit(films, films[0], 4); got != nil {
+		t.Errorf("films = %v, attendu aucun : un trait partagé par tous ne rapproche rien", got)
 	}
 }

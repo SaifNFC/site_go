@@ -6,7 +6,7 @@ import (
 	"demo/internal/models"
 )
 
-templ FilmDetailPage(film *models.Film, memeGenre []models.Film) {
+templ FilmDetailPage(film *models.Film, memeEsprit []models.Film) {
 	@Layout(film.Titre) {
 		<article class="film-detail">
 			if film.PosterURL != "" {
@@ -21,11 +21,11 @@ templ FilmDetailPage(film *models.Film, memeGenre []models.Film) {
 				<p><a href="/">← Retour au catalogue</a></p>
 			</div>
 		</article>
-		if len(memeGenre) > 0 {
+		if len(memeEsprit) > 0 {
 			<section>
-				<h2>Dans le même genre</h2>
+				<h2>Dans le même esprit</h2>
 				<div class="film-grid">
-					for _, f := range memeGenre {
+					for _, f := range memeEsprit {
 						@filmCard(f)
 					}
 				</div>

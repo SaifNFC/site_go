@@ -12,6 +12,9 @@ type Film struct {
 	// GenresSecondaires contient les genres suivants (2 au maximum). jsonb évite une
 	// table de liaison pour si peu de valeurs.
 	GenresSecondaires []string `gorm:"type:jsonb;serializer:json"`
+	// Themes contient les mots-clés TMDB. Ils servent seulement à rapprocher les films
+	// entre eux : jamais affichés, ni exposés par l'API (json:"-").
+	Themes []string `gorm:"type:jsonb;serializer:json" json:"-"`
 }
 
 // Genres renvoie le genre principal suivi des secondaires.

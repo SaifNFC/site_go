@@ -13,8 +13,8 @@ import (
 	"demo/internal/views"
 )
 
-// maxMemeGenre limite les suggestions en bas d'une fiche film.
-const maxMemeGenre = 4
+// maxMemeEsprit limite les suggestions en bas d'une fiche film.
+const maxMemeEsprit = 4
 
 type PageHandler struct {
 	filmService *services.FilmService
@@ -82,5 +82,5 @@ func (h *PageHandler) FilmDetail(c *gin.Context) {
 	}
 
 	c.Header("Content-Type", "text/html; charset=utf-8")
-	_ = views.FilmDetailPage(film, services.MemeGenre(films, *film, maxMemeGenre)).Render(c.Request.Context(), c.Writer)
+	_ = views.FilmDetailPage(film, services.MemeEsprit(films, *film, maxMemeEsprit)).Render(c.Request.Context(), c.Writer)
 }

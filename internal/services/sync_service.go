@@ -43,6 +43,7 @@ func (s *SyncService) SyncFilm(tmdbID int) (*models.Film, error) {
 			Synopsis:          movie.Overview,
 			GenrePrincipal:    movie.GenrePrincipal(),
 			GenresSecondaires: movie.GenresSecondaires(),
+			Themes:            movie.Themes(),
 		}
 		if err := s.filmRepo.Create(film); err != nil {
 			return nil, err
@@ -56,6 +57,7 @@ func (s *SyncService) SyncFilm(tmdbID int) (*models.Film, error) {
 	existing.Synopsis = movie.Overview
 	existing.GenrePrincipal = movie.GenrePrincipal()
 	existing.GenresSecondaires = movie.GenresSecondaires()
+	existing.Themes = movie.Themes()
 	if err := s.filmRepo.Update(existing); err != nil {
 		return nil, err
 	}

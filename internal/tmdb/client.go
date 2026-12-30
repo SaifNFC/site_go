@@ -35,6 +35,15 @@ type Movie struct {
 	PosterPath  string  `json:"poster_path"`
 	Overview    string  `json:"overview"`
 	Genres      []Genre `json:"genres"`
+	// Keywords est rempli grâce à append_to_response=keywords.
+	Keywords struct {
+		Keywords []Keyword `json:"keywords"`
+	} `json:"keywords"`
+}
+
+type Keyword struct {
+	ID   int    `json:"id"`
+	Name string `json:"name"`
 }
 
 type Genre struct {
@@ -59,8 +68,17 @@ func (m *Movie) GenresSecondaires() []string {
 	return noms
 }
 
+// Themes renvoie les mots-clés du film (en anglais, TMDB ne les traduit pas).
+func (m *Movie) Themes() []string {
+	var noms []string
+	for _, k := range m.Keywords.Keywords {
+		noms = append(noms, k.Name)
+	}
+	return noms
+}
+
 func (c *Client) GetMovie(tmdbID int) (*Movie, error) {
-	endpoint := fmt.Sprintf("%s/movie/%d?api_key=%s&language=fr-FR", baseURL, tmdbID, url.QueryEscape(c.apiKey))
+	endpoint := fmt.Sprintf("%s/movie/%d?api_key=%s&language=fr-FR&append_to_response=keywords", baseURL, tmdbID, url.QueryEscape(c.apiKey))
 
 	resp, err := c.httpClient.Get(endpoint)
 	if err != nil {

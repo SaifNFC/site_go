@@ -34,7 +34,7 @@ Objectifs pédagogiques du projet (à garder en tête pour les suggestions) :
 - API Gin complète : auth JWT, CRUD films, notes, watchlist (couches repository/services/handlers)
 - Front HTML server-side (`templ` + Pico.css) : liste des films (`/`) et détail (`/films/:id/view`)
 - Accueil regroupé par genre (`/?par=genre`, défaut) ou par décennie (`/?par=decennie`), sans pagination, avec une colonne de genres à gauche qui filtre (`/?genre=Action`, combinable avec `par`) : regroupement et filtre dans `internal/services/film_groups.go` (testé). `genre_principal` = premier genre renvoyé par TMDB (qui n'en désigne pas de principal), et `genres_secondaires` = les 2 suivants au maximum, remplis par la sync et préservés par `PUT /films/:id`. La colonne et le filtre comptent un film dans tous ses genres ; l'onglet Genre le classe sous le principal seulement
-- Thème "salle obscure" : surcharge des variables de Pico.css dans `web/static/css/style.css` (thème sombre forcé via `data-theme="dark"`). Séance du jour sur l'accueil et suggestions du même genre sur les fiches : `internal/services/film_selection.go` (testé), rien en base
+- Thème "salle obscure" : surcharge des variables de Pico.css dans `web/static/css/style.css` (thème sombre forcé via `data-theme="dark"`). Séance du jour sur l'accueil et suggestions "Dans le même esprit" sur les fiches : `internal/services/film_selection.go` (testé). Score = somme des poids des genres et thèmes partagés, un trait rare pesant plus (`log(nb films / nb films qui l'ont)`) ; `themesIgnores` écarte les mots-clés de ton ou d'origine
 - Docker multi-stage (build `templ generate` + binaire + assets statiques dans l'image finale)
 - Manifests Kubernetes (`deployments/kubernetes/`) testés sur Minikube : Deployment (probes, resources, securityContext non-root avec `runAsUser: 65532`), Service ClusterIP, ConfigMap, Secret (pattern `secret.example.yaml` committé / `secret.yaml` gitignoré, comme `.env`/`.env.example`)
 - Microservice `tmdb-sync` (`cmd/tmdb-sync`) : extraction du sync TMDB en second service Go/Gin autonome (`internal/services/sync_service.go`, upsert TMDB→DB), déployé indépendamment (Dockerfile dédié, ConfigMap/Deployment/Service K8s dédiés, réutilise le Secret existant), appelé depuis l'API principale (`POST /admin/films/:tmdb_id/sync`, protégé JWT) via un client HTTP interne (`internal/tmdbsync`) pointant sur `TMDB_SYNC_URL` — testé en local (binaires natifs), via docker-compose (service `tmdb-sync` dédié, DNS interne du réseau compose) et **sur Minikube** (DNS interne K8s `http://tmdb-sync`, confirmé par les logs des deux pods)
@@ -117,7 +117,7 @@ Objectifs pédagogiques du projet (à garder en tête pour les suggestions) :
 
 ## Modèle de données (v1)
 - **users** : id, email, password_hash, created_at
-- **films** : id, tmdb_id, titre, annee, poster_url, synopsis, genre_principal, genres_secondaires (jsonb, 2 max)
+- **films** : id, tmdb_id, titre, annee, poster_url, synopsis, genre_principal, genres_secondaires (jsonb, 2 max), themes (jsonb, mots-clés TMDB, jamais affichés ni exposés par l'API)
 - **notes** : user_id, film_id, note, commentaire, created_at (many-to-many enrichi)
 - **watchlists** : user_id, film_id, added_at
 

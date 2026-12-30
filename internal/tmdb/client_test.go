@@ -2,6 +2,7 @@ package tmdb
 
 import (
 	"errors"
+	"io"
 	"net/http"
 	"os"
 	"slices"
@@ -81,6 +82,25 @@ func TestMovie_Genres(t *testing.T) {
 type roundTripFunc func(*http.Request) (*http.Response, error)
 
 func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
+
+func TestClient_GetMovie_Themes(t *testing.T) {
+	client := NewClient("cle")
+	client.httpClient.Transport = roundTripFunc(func(r *http.Request) (*http.Response, error) {
+		if got := r.URL.Query().Get("append_to_response"); got != "keywords" {
+			t.Errorf("append_to_response = %q, attendu keywords", got)
+		}
+		corps := `{"id":1,"title":"Matrix","keywords":{"keywords":[{"id":1,"name":"dystopia"},{"id":2,"name":"messiah"}]}}`
+		return &http.Response{StatusCode: http.StatusOK, Body: io.NopCloser(strings.NewReader(corps))}, nil
+	})
+
+	movie, err := client.GetMovie(1)
+	if err != nil {
+		t.Fatalf("GetMovie a échoué: %v", err)
+	}
+	if got, want := movie.Themes(), []string{"dystopia", "messiah"}; !slices.Equal(got, want) {
+		t.Errorf("thèmes = %v, attendu %v", got, want)
+	}
+}
 
 func TestClient_GetMovie_ErreurReseauSansCleAPI(t *testing.T) {
 	const apiKey = "cle-secrete-de-test"

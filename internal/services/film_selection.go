@@ -1,6 +1,8 @@
 package services
 
 import (
+	"cmp"
+	"math"
 	"slices"
 	"time"
 
@@ -16,23 +18,89 @@ func SeanceDuJour(films []models.Film, jour time.Time) *models.Film {
 	return &films[jour.YearDay()%len(films)]
 }
 
-// MemeGenre renvoie jusqu'à max suggestions, sans film lui-même : d'abord les films
-// du même genre principal, puis ceux qui partagent un autre genre.
-func MemeGenre(films []models.Film, film models.Film, max int) []models.Film {
-	if film.GenrePrincipal == "" {
-		return nil
+// themesIgnores liste les mots-clés TMDB qui décrivent un ton ou une origine, pas un
+// sujet : ils rapprocheraient des films sans rapport. Filtrés ici plutôt qu'à la sync,
+// pour pouvoir changer la liste sans resynchroniser.
+var themesIgnores = map[string]bool{
+	"audacious":              true,
+	"based on novel or book": true,
+	"commanding":             true,
+	"critical":               true,
+	"excited":                true,
+	"halloween":              true,
+	"hilarious":              true,
+	"inspirational":          true,
+	"intense":                true,
+	"mysterious":             true,
+	"remake":                 true,
+	"suspenseful":            true,
+}
+
+// trait est un genre ou un thème, distingués pour ne pas confondre deux homonymes.
+type trait struct {
+	theme bool
+	nom   string
+}
+
+func traits(f models.Film) map[trait]bool {
+	res := make(map[trait]bool)
+	for _, g := range f.Genres() {
+		res[trait{nom: g}] = true
 	}
-	genres := film.Genres()
-	var memePrincipal, genreCommun []models.Film
-	for _, f := range films {
-		switch {
-		case f.ID == film.ID:
-		case f.GenrePrincipal == film.GenrePrincipal:
-			memePrincipal = append(memePrincipal, f)
-		case slices.ContainsFunc(f.Genres(), func(g string) bool { return slices.Contains(genres, g) }):
-			genreCommun = append(genreCommun, f)
+	for _, t := range f.Themes {
+		if !themesIgnores[t] {
+			res[trait{theme: true, nom: t}] = true
 		}
 	}
-	res := append(memePrincipal, genreCommun...)
-	return res[:min(max, len(res))]
+	return res
+}
+
+// MemeEsprit renvoie jusqu'à max films proches de film, du plus proche au moins proche.
+//
+// Chaque genre ou thème partagé rapporte log(nb de films / nb de films qui l'ont) :
+// un trait rare rapproche beaucoup, un trait présent partout ne compte pas. Les films
+// sans point commun utile ne sont pas proposés.
+func MemeEsprit(films []models.Film, film models.Film, max int) []models.Film {
+	frequence := make(map[trait]int)
+	traitsParFilm := make([]map[trait]bool, len(films))
+	for i, f := range films {
+		traitsParFilm[i] = traits(f)
+		for t := range traitsParFilm[i] {
+			frequence[t]++
+		}
+	}
+
+	type candidat struct {
+		film  models.Film
+		score float64
+	}
+	var candidats []candidat
+	reference := traits(film)
+	for i, f := range films {
+		if f.ID == film.ID {
+			continue
+		}
+		score := 0.0
+		for t := range traitsParFilm[i] {
+			if reference[t] {
+				score += math.Log(float64(len(films)) / float64(frequence[t]))
+			}
+		}
+		if score > 0 {
+			candidats = append(candidats, candidat{f, score})
+		}
+	}
+	// L'ID départage les égalités (et les arrondis) : même ordre à chaque affichage.
+	slices.SortFunc(candidats, func(a, b candidat) int {
+		if math.Abs(a.score-b.score) > 1e-9 {
+			return cmp.Compare(b.score, a.score)
+		}
+		return cmp.Compare(a.film.ID, b.film.ID)
+	})
+
+	var res []models.Film
+	for _, c := range candidats[:min(max, len(candidats))] {
+		res = append(res, c.film)
+	}
+	return res
 }
