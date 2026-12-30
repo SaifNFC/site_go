@@ -2,8 +2,10 @@ package main
 
 import (
 	"log"
+	"log/slog"
 	"os"
 
+	"github.com/go-logr/logr"
 	"k8s.io/apimachinery/pkg/runtime"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/healthz"
@@ -15,6 +17,9 @@ import (
 )
 
 func main() {
+	// Sans logger, controller-runtime n'affiche ni les réconciliations ni les erreurs.
+	ctrl.SetLogger(logr.FromSlogHandler(slog.NewJSONHandler(os.Stdout, nil)))
+
 	tmdbSyncURL := os.Getenv("TMDB_SYNC_URL")
 	if tmdbSyncURL == "" {
 		tmdbSyncURL = "http://localhost:8082"

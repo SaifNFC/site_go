@@ -54,7 +54,6 @@ Objectifs pédagogiques du projet (à garder en tête pour les suggestions) :
 - CI (lint/test/build automatisés)
 - Ansible : build d'image et démarrage Minikube restent hors playbook (manuel via `make k8s-image*`), pas de rôle dédié pour templater `secret.yaml` ; les manifests `filmsync-operator` (CRD/RBAC/Deployment) ne sont pas encore dans la liste `loop` de `ansible/deploy.yml`
 - Prometheus/Grafana (le manager `filmsync-operator` a ses métriques désactivées pour l'instant — `Metrics.BindAddress: "0"` dans `cmd/filmsync-operator/main.go` — à rebrancher quand Prometheus sera en place)
-- Logs de `filmsync-operator` : `log.SetLogger(...)` jamais appelé dans `cmd/filmsync-operator/main.go`, donc les logs de controller-runtime sont masqués
 - Resync en masse : l'operator ignore les `FilmSync` déjà `Synced` ; après l'ajout d'un champ venant de TMDB, il faut rappeler `POST /sync/:tmdb_id` sur `tmdb-sync` pour chaque film
 - Finalizer sur `FilmSync` : supprimer une CR ne supprime pas le film en DB (sync additif à sens unique, volontaire en v1)
 
