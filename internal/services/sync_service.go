@@ -54,7 +54,7 @@ var genresPrincipaux = map[int]string{
 	83542:  "Science-Fiction", // Cloud Atlas
 	// Genres absents de TMDB, ajoutés ici.
 	2291:   "Fantastique",        // L'Échelle de Jacob
-	630:    genreComedieMusicale, // Le Magicien d'Oz
+	630:    "Fantastique",        // Le Magicien d'Oz
 	872:    genreComedieMusicale, // Chantons sous la pluie
 	1725:   genreComedieMusicale, // West Side Story
 	433:    genreComedieMusicale, // Mary Poppins
@@ -124,6 +124,11 @@ const (
 	genreRomance         = "Romance"
 )
 
+// genresAjoutes donne un genre secondaire absent chez TMDB, par identifiant TMDB.
+var genresAjoutes = map[int]string{
+	630: genreComedieMusicale, // Le Magicien d'Oz
+}
+
 // corrigerGenre place en tête le genre de genresPrincipaux, ajouté s'il est absent chez
 // TMDB, ou à défaut Animation si le film en fait partie. Les autres genres suivent.
 func corrigerGenre(m *tmdb.Movie) {
@@ -131,6 +136,9 @@ func corrigerGenre(m *tmdb.Movie) {
 	if !ok {
 		placerEnTete(m, genreAnimation)
 		return
+	}
+	if ajoute, ok := genresAjoutes[m.ID]; ok {
+		m.Genres = slices.Insert(m.Genres, 0, tmdb.Genre{Name: ajoute})
 	}
 	if voulu == genreComedieMusicale {
 		// Sinon Romance, souvent en 3e position, sortirait des genres secondaires.

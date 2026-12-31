@@ -74,3 +74,14 @@ func TestMasquerGenres(t *testing.T) {
 		}
 	}
 }
+
+func TestCorrigerGenre_MagicienDOz(t *testing.T) {
+	m := &tmdb.Movie{ID: 630, Genres: []tmdb.Genre{{Name: "Aventure"}, {Name: "Fantastique"}}}
+	corrigerGenre(m)
+	if got := m.GenrePrincipal(); got != "Fantastique" {
+		t.Errorf("principal = %q, attendu Fantastique", got)
+	}
+	if got, want := m.GenresSecondaires(), []string{"Comédie musicale", "Aventure"}; !slices.Equal(got, want) {
+		t.Errorf("secondaires = %v, attendu %v", got, want)
+	}
+}
