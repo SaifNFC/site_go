@@ -2,6 +2,7 @@ package services
 
 import (
 	"fmt"
+	"math/rand/v2"
 	"slices"
 	"sort"
 
@@ -112,6 +113,13 @@ func GroupByDecennie(films []models.Film) []FilmGroup {
 		return a < b
 	})
 	return groupes
+}
+
+// Melanger met les films de chaque groupe dans un ordre aléatoire, différent à chaque appel.
+func Melanger(groupes []FilmGroup) {
+	for _, g := range groupes {
+		rand.Shuffle(len(g.Films), func(i, j int) { g.Films[i], g.Films[j] = g.Films[j], g.Films[i] })
+	}
 }
 
 // groupFilms conserve l'ordre des films reçus à l'intérieur de chaque groupe.

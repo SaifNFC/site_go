@@ -299,6 +299,39 @@ h2 {
 	}
 }
 
+/* Accueil : une seule ligne par genre. Garder 6 égal à maxApercu (films.templ).
+   Placé après les règles de .film-grid, qu'il remplace à toutes les largeurs. */
+.une-ligne {
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.tout-voir {
+	margin-left: 0.75rem;
+	font-size: 1rem;
+	font-weight: normal;
+	letter-spacing: normal;
+}
+
+@media (max-width: 1300px) {
+	.une-ligne {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.une-ligne article:nth-child(n + 5) {
+		display: none;
+	}
+}
+
+@media (max-width: 900px) {
+	.une-ligne {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.une-ligne article:nth-child(n + 4) {
+		display: none;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.film-grid img {
 		transition: none;

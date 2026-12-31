@@ -105,3 +105,27 @@ func TestGroupFilms_Vide(t *testing.T) {
 		t.Errorf("groupes = %v, attendu aucun", g)
 	}
 }
+
+func TestMelanger(t *testing.T) {
+	var films []models.Film
+	for id := uint(1); id <= 50; id++ {
+		films = append(films, models.Film{ID: id, GenrePrincipal: "Drame"})
+	}
+	groupes := GroupByGenre(films)
+	Melanger(groupes)
+
+	melange := ids(groupes[0].Films)
+	if reflect.DeepEqual(melange, ids(films)) {
+		t.Error("ordre inchangé après le mélange")
+	}
+	if films[0].ID != 1 || films[49].ID != 50 {
+		t.Error("la liste de départ a été modifiée")
+	}
+	vus := make(map[uint]bool)
+	for _, id := range melange {
+		vus[id] = true
+	}
+	if len(melange) != 50 || len(vus) != 50 {
+		t.Errorf("%d films dont %d différents, attendu 50", len(melange), len(vus))
+	}
+}

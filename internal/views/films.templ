@@ -31,6 +31,22 @@ type Catalogue struct {
 	Seance      *models.Film // film du jour, nil si un genre est sélectionné ou pendant une recherche
 }
 
+// maxApercu est le nombre de films d'une ligne sur grand écran. Le CSS en masque une
+// partie sur les écrans plus étroits (voir .une-ligne).
+const maxApercu = 6
+
+// apercu indique si chaque genre est réduit à une ligne : seulement sur l'accueil par genre.
+func (c Catalogue) apercu() bool {
+	return c.Genre == "" && c.Recherche == "" && !c.ParDecennie
+}
+
+func (c Catalogue) visibles(films []models.Film) []models.Film {
+	if c.apercu() {
+		return films[:min(maxApercu, len(films))]
+	}
+	return films
+}
+
 // catalogueURL construit un lien vers l'accueil en conservant filtre et regroupement.
 func catalogueURL(genre string, parDecennie bool) templ.SafeURL {
 	q := url.Values{}
@@ -100,9 +116,14 @@ templ FilmsPage(page Catalogue) {
 				}
 				for _, groupe := range page.Groupes {
 					<section>
-						<h2>{ groupe.Titre } <small class="film-count">({ strconv.Itoa(len(groupe.Films)) })</small></h2>
-						<div class="film-grid">
-							for _, film := range groupe.Films {
+						<h2>
+							{ groupe.Titre } <small class="film-count">({ strconv.Itoa(len(groupe.Films)) })</small>
+							if page.apercu() {
+								<a class="tout-voir" href={ catalogueURL(groupe.Titre, false) } aria-label={ "Tout voir : " + groupe.Titre }>Tout voir</a>
+							}
+						</h2>
+						<div class={ "film-grid", templ.KV("une-ligne", page.apercu()) }>
+							for _, film := range page.visibles(groupe.Films) {
 								@filmCard(film)
 							}
 						</div>

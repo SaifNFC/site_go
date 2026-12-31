@@ -54,6 +54,8 @@ func (h *PageHandler) Films(c *gin.Context) {
 			page.Groupes = services.GroupByDecennie(films)
 		case page.Genre == "":
 			page.Groupes = services.GroupByGenre(films)
+			// L'accueil ne montre qu'une ligne par genre : sans mélange, toujours les plus anciens.
+			services.Melanger(page.Groupes)
 		case len(films) > 0:
 			// Un seul groupe : sinon les films trouvés par genre secondaire iraient sous un autre titre.
 			page.Groupes = []services.FilmGroup{{Titre: page.Genre, Films: films}}
