@@ -136,6 +136,22 @@ func TestMemeEsprit_CompleteParPays(t *testing.T) {
 	}
 }
 
+func TestMemeSaga_HobbitEtSeigneurDesAnneaux(t *testing.T) {
+	films := []models.Film{
+		{ID: 1, TMDBID: 120, Saga: "Le Seigneur des anneaux - Saga"},
+		{ID: 2, TMDBID: 49051, Saga: "Le Hobbit - Saga"},
+		{ID: 3, TMDBID: 57158, Saga: "Le Hobbit - Saga"},
+		{ID: 4, TMDBID: 122917, Saga: "Le Hobbit - Saga"},
+		{ID: 5, TMDBID: 671, Saga: "Harry Potter - Saga"},
+	}
+	if got, want := ids(MemeSaga(films, films[0])), []uint{2, 3, 4}; !slices.Equal(got, want) {
+		t.Errorf("depuis Le Seigneur des anneaux : films = %v, attendu %v", got, want)
+	}
+	if got, want := ids(MemeSaga(films, films[1])), []uint{1, 3, 4}; !slices.Equal(got, want) {
+		t.Errorf("depuis Le Hobbit : films = %v, attendu %v", got, want)
+	}
+}
+
 func TestMemeEsprit_TraitPresentPartout(t *testing.T) {
 	films := []models.Film{
 		{ID: 1, GenrePrincipal: "Science-Fiction", Themes: []string{"dystopia"}},

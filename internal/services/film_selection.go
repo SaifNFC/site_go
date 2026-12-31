@@ -56,9 +56,13 @@ func traits(f models.Film) map[trait]bool {
 	return res
 }
 
-// sagasCorrigees complète TMDB, par identifiant TMDB : Rogue One n'y est dans aucune saga.
+// sagasCorrigees complète ou remplace la saga de TMDB, par identifiant TMDB.
 var sagasCorrigees = map[int]string{
-	330459: "Star Wars - Saga",
+	330459: "Star Wars - Saga", // Rogue One : dans aucune saga chez TMDB
+	// Le Hobbit : saga séparée chez TMDB, réunie ici avec Le Seigneur des anneaux.
+	49051:  "Le Seigneur des anneaux - Saga",
+	57158:  "Le Seigneur des anneaux - Saga",
+	122917: "Le Seigneur des anneaux - Saga",
 }
 
 func saga(f models.Film) string {
