@@ -1,0 +1,31 @@
+package services
+
+import (
+	"slices"
+	"testing"
+
+	"demo/internal/tmdb"
+)
+
+func TestCorrigerGenre(t *testing.T) {
+	cas := []struct {
+		nom          string
+		id           int
+		genres, want []string
+	}{
+		{"Joker", 475557, []string{"Crime", "Thriller", "Drame"}, []string{"Drame", "Crime", "Thriller"}},
+		{"déjà en tête", 68, []string{"Science-Fiction", "Comédie"}, []string{"Science-Fiction", "Comédie"}},
+		{"genre retiré par TMDB", 68, []string{"Comédie"}, []string{"Comédie"}},
+		{"film non corrigé", 603, []string{"Action", "Science-Fiction"}, []string{"Action", "Science-Fiction"}},
+	}
+	for _, c := range cas {
+		m := &tmdb.Movie{ID: c.id}
+		for _, g := range c.genres {
+			m.Genres = append(m.Genres, tmdb.Genre{Name: g})
+		}
+		corrigerGenre(m)
+		if got := append([]string{m.GenrePrincipal()}, m.GenresSecondaires()...); !slices.Equal(got, c.want) {
+			t.Errorf("%s : genres = %v, attendu %v", c.nom, got, c.want)
+		}
+	}
+}
