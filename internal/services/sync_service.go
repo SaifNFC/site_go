@@ -49,6 +49,9 @@ var genresPrincipaux = map[int]string{
 	17295:  "Guerre",          // La Bataille d'Alger
 	426:    "Thriller",        // Sueurs froides
 	419430: "Horreur",         // Get Out
+	242582: "Thriller",        // Night Call
+	4638:   "Comédie",         // Hot Fuzz
+	207703: "Action",          // Kingsman : Services secrets
 	// Genres absents de TMDB, ajoutés ici.
 	2291:   "Fantastique",        // L'Échelle de Jacob
 	630:    genreComedieMusicale, // Le Magicien d'Oz
@@ -75,6 +78,33 @@ var genresPrincipaux = map[int]string{
 	640:    genreBiopic,          // Arrête-moi si tu peux
 	152532: genreBiopic,          // Dallas Buyers Club
 	5915:   genreBiopic,          // Into the Wild
+	238:    genrePolar,           // Le Parrain
+	240:    genrePolar,           // Le Parrain, 2e partie
+	242:    genrePolar,           // Le Parrain, 3e partie
+	769:    genrePolar,           // Les Affranchis
+	524:    genrePolar,           // Casino
+	111:    genrePolar,           // Scarface
+	6075:   genrePolar,           // L'Impasse
+	311:    genrePolar,           // Il était une fois en Amérique
+	3131:   genrePolar,           // Gangs of New York
+	1422:   genrePolar,           // Les Infiltrés
+	598:    genrePolar,           // La Cité de Dieu
+	949:    genrePolar,           // Heat
+	500:    genrePolar,           // Reservoir Dogs
+	680:    genrePolar,           // Pulp Fiction
+	184:    genrePolar,           // Jackie Brown
+	107:    genrePolar,           // Snatch, tu braques ou tu raques
+	161:    genrePolar,           // Ocean's Eleven
+	629:    genrePolar,           // Usual Suspects
+	968:    genrePolar,           // Un après-midi de chien
+	101:    genrePolar,           // Léon
+	187:    genrePolar,           // Sin City
+	829:    genrePolar,           // Chinatown
+	2118:   genrePolar,           // L.A. Confidential
+	1949:   genrePolar,           // Zodiac
+	11423:  genrePolar,           // Memories of Murder
+	275:    genrePolar,           // Fargo
+	546554: genrePolar,           // À couteaux tirés
 	// Animation pour adultes : classée selon son sujet.
 	149:    "Science-Fiction", // Akira
 	9323:   "Science-Fiction", // Ghost in the Shell
@@ -90,6 +120,7 @@ const (
 	genreAnimation       = "Animation"
 	genreComedieMusicale = "Comédie musicale"
 	genreBiopic          = "Biopic"
+	genrePolar           = "Polar" // remplace Crime, que TMDB donne aussi à The Mask ou Batman
 	genreRomance         = "Romance"
 )
 
@@ -122,8 +153,8 @@ func placerEnTete(m *tmdb.Movie, nom string) bool {
 }
 
 // genresMasques deviennent des thèmes cachés : Familial décrit un public, Histoire un
-// cadre, Mystère une ambiance et Musique un sujet, pas un genre.
-var genresMasques = []string{"Familial", "Histoire", "Mystère", "Musique"}
+// cadre, Mystère une ambiance, Musique et Crime un sujet, pas un genre.
+var genresMasques = []string{"Familial", "Histoire", "Mystère", "Musique", "Crime"}
 
 // masquerGenres garde toujours au moins un genre au film.
 func masquerGenres(m *tmdb.Movie) {
