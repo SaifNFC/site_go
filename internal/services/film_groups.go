@@ -138,3 +138,14 @@ func groupFilms(films []models.Film, cle func(models.Film) string) []FilmGroup {
 	}
 	return groupes
 }
+
+// FilterByRealisateur garde les films réalisés ou coréalisés par nom.
+func FilterByRealisateur(films []models.Film, nom string) []models.Film {
+	var res []models.Film
+	for _, f := range films {
+		if slices.Contains(f.Realisateurs, nom) {
+			res = append(res, f)
+		}
+	}
+	return res
+}

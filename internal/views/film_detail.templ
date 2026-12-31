@@ -36,7 +36,15 @@ templ FilmDetailPage(film *models.Film, memeSaga, memeEsprit []models.Film) {
 				<h1>{ film.Titre }</h1>
 				@filmMeta(film)
 				if len(film.Realisateurs) > 0 {
-					<p>Réalisé par <strong>{ strings.Join(film.Realisateurs, ", ") }</strong></p>
+					<p>
+						Réalisé par
+						for i, nom := range film.Realisateurs {
+							if i > 0 {
+								{ ", " }
+							}
+							<a href={ realisateurURL(nom) }>{ nom }</a>
+						}
+					</p>
 				}
 				if film.NoteTMDB > 0 {
 					<p class="note-tmdb"><span aria-hidden="true">★</span> <strong>{ note(film.NoteTMDB) }</strong> / 10 sur TMDB</p>

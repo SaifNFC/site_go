@@ -35,11 +35,16 @@ func (h *PageHandler) Films(c *gin.Context) {
 	page := views.Catalogue{
 		Genres:      services.CountGenres(films), // avant le filtre : la colonne reste complète
 		Recherche:   strings.TrimSpace(c.Query("q")),
+		Realisateur: c.Query("realisateur"),
 		ParDecennie: c.Query("par") == "decennie",
 	}
 	if page.Recherche != "" {
 		if films = services.SearchByTitre(films, page.Recherche); len(films) > 0 {
 			page.Groupes = []services.FilmGroup{{Titre: "Films trouvés", Films: films}}
+		}
+	} else if page.Realisateur != "" {
+		if films = services.FilterByRealisateur(films, page.Realisateur); len(films) > 0 {
+			page.Groupes = []services.FilmGroup{{Titre: "Dans le catalogue", Films: films}}
 		}
 	} else {
 		page.Genre = c.Query("genre")

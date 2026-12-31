@@ -2,6 +2,7 @@ package services
 
 import (
 	"reflect"
+	"slices"
 	"testing"
 
 	"demo/internal/models"
@@ -127,5 +128,20 @@ func TestMelanger(t *testing.T) {
 	}
 	if len(melange) != 50 || len(vus) != 50 {
 		t.Errorf("%d films dont %d différents, attendu 50", len(melange), len(vus))
+	}
+}
+
+func TestFilterByRealisateur(t *testing.T) {
+	films := []models.Film{
+		{ID: 1, Realisateurs: []string{"Lana Wachowski", "Lilly Wachowski"}},
+		{ID: 2, Realisateurs: []string{"David Lynch"}},
+		{ID: 3},
+		{ID: 4, Realisateurs: []string{"Lana Wachowski", "Lilly Wachowski", "Tom Tykwer"}},
+	}
+	if got, want := ids(FilterByRealisateur(films, "Lilly Wachowski")), []uint{1, 4}; !slices.Equal(got, want) {
+		t.Errorf("films = %v, attendu %v", got, want)
+	}
+	if got := FilterByRealisateur(films, "Inconnu"); len(got) != 0 {
+		t.Errorf("films = %v, attendu aucun", got)
 	}
 }

@@ -26,8 +26,14 @@ type Catalogue struct {
 	Groupes     []services.FilmGroup  // films affichés, après filtre
 	Genre       string                // genre sélectionné, vide pour tous
 	Recherche   string                // titre cherché, vide hors recherche
+	Realisateur string                // réalisateur choisi, vide sinon
 	ParDecennie bool
-	Seance      *models.Film // film du jour, nil si un genre est sélectionné ou pendant une recherche
+	Seance      *models.Film // film du jour, nil dès que la page est filtrée
+}
+
+// horsGenres indique une page sans lien avec les genres : recherche ou réalisateur.
+func (c Catalogue) horsGenres() bool {
+	return c.Recherche != "" || c.Realisateur != ""
 }
 
 // maxApercu est le nombre de films d'une ligne sur grand écran. Le CSS en masque une
@@ -36,7 +42,7 @@ const maxApercu = 6
 
 // apercu indique si chaque genre est réduit à une ligne : seulement sur l'accueil par genre.
 func (c Catalogue) apercu() bool {
-	return c.Genre == "" && c.Recherche == "" && !c.ParDecennie
+	return c.Genre == "" && !c.horsGenres() && !c.ParDecennie
 }
 
 func (c Catalogue) visibles(films []models.Film) []models.Film {
@@ -61,6 +67,10 @@ func catalogueURL(genre string, parDecennie bool) templ.SafeURL {
 	return templ.URL("/?" + q.Encode())
 }
 
+func realisateurURL(nom string) templ.SafeURL {
+	return templ.URL("/?" + url.Values{"realisateur": {nom}}.Encode())
+}
+
 templ FilmsPage(page Catalogue) {
 	@Layout("Le catalogue") {
 		<div class="catalogue">
@@ -81,6 +91,8 @@ templ FilmsPage(page Catalogue) {
 				}
 				if page.Recherche != "" {
 					<h1>Résultats pour "{ page.Recherche }"</h1>
+				} else if page.Realisateur != "" {
+					<h1>Films de { page.Realisateur }</h1>
 				} else {
 					<h1>Le catalogue</h1>
 					<nav aria-label="Regroupement des films">
@@ -108,6 +120,8 @@ templ FilmsPage(page Catalogue) {
 					<p class="empty">
 						if page.Recherche != "" {
 							Aucun film ne correspond à ce titre.
+						} else if page.Realisateur != "" {
+							Aucun film de ce réalisateur.
 						} else {
 							Aucun film pour l'instant.
 						}
@@ -154,7 +168,7 @@ templ genreLink(libelle, genre string, page Catalogue) {
 	<li>
 		<a
 			href={ catalogueURL(genre, page.ParDecennie) }
-			if genre == page.Genre && page.Recherche == "" {
+			if genre == page.Genre && !page.horsGenres() {
 				aria-current="true"
 			}
 		>

@@ -17,6 +17,7 @@ func TestCatalogue_Visibles(t *testing.T) {
 		{"genre choisi", Catalogue{Genre: "Drame"}, len(films)},
 		{"recherche", Catalogue{Recherche: "blade"}, len(films)},
 		{"décennie", Catalogue{ParDecennie: true}, len(films)},
+		{"réalisateur", Catalogue{Realisateur: "David Lynch"}, len(films)},
 	}
 	for _, c := range cas {
 		if got := len(c.page.visibles(films)); got != c.want {
@@ -38,5 +39,11 @@ func TestDureeEtNote(t *testing.T) {
 		if got := note(n); got != want {
 			t.Errorf("note(%v) = %q, attendu %q", n, got, want)
 		}
+	}
+}
+
+func TestRealisateurURL(t *testing.T) {
+	if got, want := string(realisateurURL("René Laloux")), "/?realisateur=Ren%C3%A9+Laloux"; got != want {
+		t.Errorf("url = %q, attendu %q", got, want)
 	}
 }
