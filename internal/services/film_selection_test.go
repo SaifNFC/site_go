@@ -87,23 +87,33 @@ func TestMemeEsprit_NombreDePointsCommuns(t *testing.T) {
 	}
 }
 
-func TestMemeEsprit_SagaLimitee(t *testing.T) {
+func TestMemeEsprit_Saga(t *testing.T) {
 	starWars := func(id uint) models.Film {
-		return models.Film{ID: id, GenrePrincipal: "Aventure", Themes: []string{"espace", "jedi"}, Saga: "Star Wars"}
+		return models.Film{ID: id, GenrePrincipal: "Aventure", Themes: []string{"espace", "jedi"}, Saga: "Star Wars - Saga"}
 	}
+	dune := models.Film{ID: 6, GenrePrincipal: "Aventure", Themes: []string{"espace", "jedi"}}
 	films := []models.Film{
-		starWars(1), starWars(2), starWars(3), starWars(4), starWars(5),
-		{ID: 6, GenrePrincipal: "Aventure", Themes: []string{"espace"}},
-		{ID: 7, GenrePrincipal: "Comédie"},
+		starWars(1), starWars(2), starWars(3), starWars(4),
+		{ID: 5, TMDBID: 330459, GenrePrincipal: "Aventure", Themes: []string{"espace", "jedi"}}, // Rogue One, saga corrigée
+		dune,
+		{ID: 7, GenrePrincipal: "Aventure", Themes: []string{"espace"}},
+		{ID: 8, GenrePrincipal: "Comédie"},
 	}
-	cas := map[int][]uint{
-		4: {2, 3, 4, 6}, // 3 de la saga au maximum, puis un autre film
-		1: {2},
+
+	if got, want := ids(MemeSaga(films, films[0])), []uint{2, 3, 4, 5}; !slices.Equal(got, want) {
+		t.Errorf("même saga = %v, attendu %v", got, want)
 	}
-	for max, want := range cas {
-		if got := ids(MemeEsprit(films, films[0], max)); !slices.Equal(got, want) {
-			t.Errorf("max %d : films = %v, attendu %v", max, got, want)
-		}
+	if got := MemeSaga(films, dune); got != nil {
+		t.Errorf("film sans saga : %v, attendu aucun", got)
+	}
+	if got, want := ids(MemeEsprit(films, films[0], 4)), []uint{6, 7}; !slices.Equal(got, want) {
+		t.Errorf("sa propre saga est exclue : films = %v, attendu %v", got, want)
+	}
+	if got, want := ids(MemeEsprit(films, dune, 4)), []uint{1, 2, 3, 7}; !slices.Equal(got, want) {
+		t.Errorf("3 films d'une autre saga au maximum : films = %v, attendu %v", got, want)
+	}
+	if got, want := ids(MemeEsprit(films, dune, 1)), []uint{1}; !slices.Equal(got, want) {
+		t.Errorf("une seule place : films = %v, attendu %v", got, want)
 	}
 }
 

@@ -6,7 +6,7 @@ import (
 	"demo/internal/models"
 )
 
-templ FilmDetailPage(film *models.Film, memeEsprit []models.Film) {
+templ FilmDetailPage(film *models.Film, memeSaga, memeEsprit []models.Film) {
 	@Layout(film.Titre) {
 		<article class="film-detail">
 			if film.PosterURL != "" {
@@ -21,16 +21,22 @@ templ FilmDetailPage(film *models.Film, memeEsprit []models.Film) {
 				<p><a href="/">← Retour au catalogue</a></p>
 			</div>
 		</article>
-		if len(memeEsprit) > 0 {
-			<section>
-				<h2>Dans le même esprit</h2>
-				<div class="film-grid">
-					for _, f := range memeEsprit {
-						@filmCard(f)
-					}
-				</div>
-			</section>
-		}
+		@filmSection("Dans la même saga", memeSaga)
+		@filmSection("Dans le même esprit", memeEsprit)
+	}
+}
+
+// filmSection n'affiche rien si la liste est vide.
+templ filmSection(titre string, films []models.Film) {
+	if len(films) > 0 {
+		<section>
+			<h2>{ titre }</h2>
+			<div class="film-grid">
+				for _, f := range films {
+					@filmCard(f)
+				}
+			</div>
+		</section>
 	}
 }
 

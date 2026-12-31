@@ -92,5 +92,5 @@ func (h *PageHandler) FilmDetail(c *gin.Context) {
 	}
 
 	c.Header("Content-Type", "text/html; charset=utf-8")
-	_ = views.FilmDetailPage(film, services.MemeEsprit(films, *film, maxMemeEsprit)).Render(c.Request.Context(), c.Writer)
+	_ = views.FilmDetailPage(film, services.MemeSaga(films, *film), services.MemeEsprit(films, *film, maxMemeEsprit)).Render(c.Request.Context(), c.Writer)
 }

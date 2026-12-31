@@ -56,6 +56,29 @@ func traits(f models.Film) map[trait]bool {
 	return res
 }
 
+// sagasCorrigees complète TMDB, par identifiant TMDB : Rogue One n'y est dans aucune saga.
+var sagasCorrigees = map[int]string{
+	330459: "Star Wars - Saga",
+}
+
+func saga(f models.Film) string {
+	if s, ok := sagasCorrigees[f.TMDBID]; ok {
+		return s
+	}
+	return f.Saga
+}
+
+// MemeSaga renvoie les autres films de la saga de film, dans l'ordre de films.
+func MemeSaga(films []models.Film, film models.Film) []models.Film {
+	var res []models.Film
+	for _, f := range films {
+		if f.ID != film.ID && saga(film) != "" && saga(f) == saga(film) {
+			res = append(res, f)
+		}
+	}
+	return res
+}
+
 // minCommuns évite de rapprocher deux films sur un seul genre répandu, comme "Drame".
 const minCommuns = 2
 
@@ -116,12 +139,16 @@ func MemeEsprit(films []models.Film, film models.Film, max int) []models.Film {
 		if len(res) == max || dejaLa {
 			return
 		}
-		// Une saga ne prend jamais toutes les places : Star Wars ne proposerait que Star Wars.
-		if f.Saga != "" {
-			if max > 1 && parSaga[f.Saga] == max-1 {
+		s := saga(f)
+		if s != "" && s == saga(film) {
+			return // déjà affiché par MemeSaga
+		}
+		// Une autre saga ne prend jamais toutes les places : Dune ne proposerait que Star Wars.
+		if s != "" {
+			if max > 1 && parSaga[s] == max-1 {
 				return
 			}
-			parSaga[f.Saga]++
+			parSaga[s]++
 		}
 		res = append(res, f)
 	}
