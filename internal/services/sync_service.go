@@ -33,6 +33,7 @@ var genresPrincipaux = map[int]string{
 	639:    "Romance",         // Quand Harry rencontre Sally
 	313369: "Romance",         // La La Land
 	2899:   "Comédie",         // Astérix & Obélix : Mission Cléopâtre
+	553:    "Drame",           // Dogville
 	// Animation pour adultes : classée selon son sujet.
 	149:   "Science-Fiction", // Akira
 	9323:  "Science-Fiction", // Ghost in the Shell
