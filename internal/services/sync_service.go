@@ -39,6 +39,15 @@ var genresPrincipaux = map[int]string{
 	644:    "Science-Fiction", // A.I. Intelligence artificielle
 	6114:   "Horreur",         // Dracula (1992)
 	1700:   "Thriller",        // Misery
+	665:    "Aventure",        // Ben-Hur
+	967:    "Aventure",        // Spartacus
+	28:     "Guerre",          // Apocalypse Now
+	600:    "Guerre",          // Full Metal Jacket
+	792:    "Guerre",          // Platoon
+	11778:  "Guerre",          // Voyage au bout de l'enfer
+	826:    "Guerre",          // Le Pont de la rivière Kwaï
+	25237:  "Guerre",          // Requiem pour un massacre
+	17295:  "Guerre",          // La Bataille d'Alger
 	// Animation pour adultes : classée selon son sujet.
 	149:    "Science-Fiction", // Akira
 	9323:   "Science-Fiction", // Ghost in the Shell
@@ -66,15 +75,18 @@ func corrigerGenre(m *tmdb.Movie) {
 	}
 }
 
-// genreFamilial décrit un public, pas un genre : il devient un thème caché.
-const genreFamilial = "Familial"
+// genresMasques deviennent des thèmes cachés : Familial décrit un public et Histoire un
+// cadre, pas un genre.
+var genresMasques = []string{"Familial", "Histoire"}
 
-// masquerFamilial le garde comme genre si le film n'en a pas d'autre.
-func masquerFamilial(m *tmdb.Movie) {
-	i := slices.IndexFunc(m.Genres, func(g tmdb.Genre) bool { return g.Name == genreFamilial })
-	if i >= 0 && len(m.Genres) > 1 {
-		m.Genres = slices.Delete(m.Genres, i, i+1)
-		m.Keywords.Keywords = append(m.Keywords.Keywords, tmdb.Keyword{Name: genreFamilial})
+// masquerGenres garde toujours au moins un genre au film.
+func masquerGenres(m *tmdb.Movie) {
+	for _, masque := range genresMasques {
+		i := slices.IndexFunc(m.Genres, func(g tmdb.Genre) bool { return g.Name == masque })
+		if i >= 0 && len(m.Genres) > 1 {
+			m.Genres = slices.Delete(m.Genres, i, i+1)
+			m.Keywords.Keywords = append(m.Keywords.Keywords, tmdb.Keyword{Name: masque})
+		}
 	}
 }
 
@@ -104,7 +116,7 @@ func (s *SyncService) SyncFilm(tmdbID int) (*models.Film, error) {
 		return nil, err
 	}
 
-	masquerFamilial(movie)
+	masquerGenres(movie)
 	corrigerGenre(movie)
 	corrigerTitre(movie)
 
