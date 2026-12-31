@@ -50,6 +50,7 @@ var genresPrincipaux = map[int]string{
 	426:    "Thriller",        // Sueurs froides
 	419430: "Horreur",         // Get Out
 	// Genres absents de TMDB, ajoutés ici.
+	2291:   "Fantastique",        // L'Échelle de Jacob
 	630:    genreComedieMusicale, // Le Magicien d'Oz
 	872:    genreComedieMusicale, // Chantons sous la pluie
 	1725:   genreComedieMusicale, // West Side Story
