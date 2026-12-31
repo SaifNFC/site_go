@@ -24,16 +24,26 @@ var genresPrincipaux = map[int]string{
 	805:    "Horreur",         // Rosemary's Baby
 	4232:   "Horreur",         // Scream
 	272:    "Action",          // Batman Begins
-	862:    "Animation",       // Toy Story
-	354912: "Animation",       // Coco
+	// Animation pour adultes : classée selon son sujet.
+	149:   "Science-Fiction", // Akira
+	9323:  "Science-Fiction", // Ghost in the Shell
+	12477: "Drame",           // Le Tombeau des lucioles
 }
 
-// corrigerGenre place le genre voulu en tête, sans perdre les autres.
+// genreAnimation passe en tête par défaut : TMDB classe La Belle et la Bête en Romance.
+const genreAnimation = "Animation"
+
+// corrigerGenre place en tête le genre de genresPrincipaux, ou à défaut Animation si le
+// film en fait partie, sans perdre les autres genres.
 func corrigerGenre(m *tmdb.Movie) {
-	i := slices.IndexFunc(m.Genres, func(g tmdb.Genre) bool { return g.Name == genresPrincipaux[m.ID] })
+	voulu, ok := genresPrincipaux[m.ID]
+	if !ok {
+		voulu = genreAnimation
+	}
+	i := slices.IndexFunc(m.Genres, func(g tmdb.Genre) bool { return g.Name == voulu })
 	if i > 0 {
-		voulu := m.Genres[i]
-		m.Genres = slices.Insert(slices.Delete(m.Genres, i, i+1), 0, voulu)
+		genre := m.Genres[i]
+		m.Genres = slices.Insert(slices.Delete(m.Genres, i, i+1), 0, genre)
 	}
 }
 

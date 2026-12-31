@@ -16,6 +16,8 @@ func TestCorrigerGenre(t *testing.T) {
 		{"Joker", 475557, []string{"Crime", "Thriller", "Drame"}, []string{"Drame", "Crime", "Thriller"}},
 		{"déjà en tête", 68, []string{"Science-Fiction", "Comédie"}, []string{"Science-Fiction", "Comédie"}},
 		{"genre retiré par TMDB", 68, []string{"Comédie"}, []string{"Comédie"}},
+		{"animation en premier", 10020, []string{"Romance", "Familial", "Animation", "Fantastique"}, []string{"Animation", "Romance", "Familial"}},
+		{"animation pour adultes", 149, []string{"Animation", "Science-Fiction", "Action"}, []string{"Science-Fiction", "Animation", "Action"}},
 		{"film non corrigé", 603, []string{"Action", "Science-Fiction"}, []string{"Action", "Science-Fiction"}},
 	}
 	for _, c := range cas {
