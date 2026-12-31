@@ -87,6 +87,26 @@ func TestMemeEsprit_NombreDePointsCommuns(t *testing.T) {
 	}
 }
 
+func TestMemeEsprit_SagaLimitee(t *testing.T) {
+	starWars := func(id uint) models.Film {
+		return models.Film{ID: id, GenrePrincipal: "Aventure", Themes: []string{"espace", "jedi"}, Saga: "Star Wars"}
+	}
+	films := []models.Film{
+		starWars(1), starWars(2), starWars(3), starWars(4), starWars(5),
+		{ID: 6, GenrePrincipal: "Aventure", Themes: []string{"espace"}},
+		{ID: 7, GenrePrincipal: "Comédie"},
+	}
+	cas := map[int][]uint{
+		4: {2, 3, 4, 6}, // 3 de la saga au maximum, puis un autre film
+		1: {2},
+	}
+	for max, want := range cas {
+		if got := ids(MemeEsprit(films, films[0], max)); !slices.Equal(got, want) {
+			t.Errorf("max %d : films = %v, attendu %v", max, got, want)
+		}
+	}
+}
+
 func TestMemeEsprit_TraitPresentPartout(t *testing.T) {
 	films := []models.Film{
 		{ID: 1, GenrePrincipal: "Science-Fiction", Themes: []string{"dystopia"}},

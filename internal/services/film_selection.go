@@ -109,8 +109,19 @@ func MemeEsprit(films []models.Film, film models.Film, max int) []models.Film {
 		return cmp.Compare(a.film.ID, b.film.ID)
 	})
 
+	// Une saga ne prend jamais toutes les places : Star Wars ne proposerait que Star Wars.
 	var res []models.Film
-	for _, c := range candidats[:min(max, len(candidats))] {
+	parSaga := make(map[string]int)
+	for _, c := range candidats {
+		if len(res) == max {
+			break
+		}
+		if saga := c.film.Saga; saga != "" {
+			if max > 1 && parSaga[saga] == max-1 {
+				continue
+			}
+			parSaga[saga]++
+		}
 		res = append(res, c.film)
 	}
 	return res

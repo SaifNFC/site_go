@@ -35,6 +35,10 @@ type Movie struct {
 	PosterPath  string  `json:"poster_path"`
 	Overview    string  `json:"overview"`
 	Genres      []Genre `json:"genres"`
+	// Collection est la saga du film, nil s'il n'en fait pas partie.
+	Collection *struct {
+		Name string `json:"name"`
+	} `json:"belongs_to_collection"`
 	// Keywords est rempli grâce à append_to_response=keywords.
 	Keywords struct {
 		Keywords []Keyword `json:"keywords"`
@@ -75,6 +79,14 @@ func (m *Movie) Themes() []string {
 		noms = append(noms, k.Name)
 	}
 	return noms
+}
+
+// Saga renvoie le nom de la saga, vide si le film n'en fait pas partie.
+func (m *Movie) Saga() string {
+	if m.Collection == nil {
+		return ""
+	}
+	return m.Collection.Name
 }
 
 func (c *Client) GetMovie(tmdbID int) (*Movie, error) {

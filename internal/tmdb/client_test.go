@@ -102,6 +102,26 @@ func TestClient_GetMovie_Themes(t *testing.T) {
 	}
 }
 
+func TestClient_GetMovie_Saga(t *testing.T) {
+	cas := map[string]string{
+		`{"id":1,"belongs_to_collection":{"id":10,"name":"Star Wars - Saga"}}`: "Star Wars - Saga",
+		`{"id":1,"belongs_to_collection":null}`:                                "",
+	}
+	for corps, want := range cas {
+		client := NewClient("cle")
+		client.httpClient.Transport = roundTripFunc(func(*http.Request) (*http.Response, error) {
+			return &http.Response{StatusCode: http.StatusOK, Body: io.NopCloser(strings.NewReader(corps))}, nil
+		})
+		movie, err := client.GetMovie(1)
+		if err != nil {
+			t.Fatalf("GetMovie a échoué: %v", err)
+		}
+		if got := movie.Saga(); got != want {
+			t.Errorf("saga = %q, attendu %q", got, want)
+		}
+	}
+}
+
 func TestClient_GetMovie_ErreurReseauSansCleAPI(t *testing.T) {
 	const apiKey = "cle-secrete-de-test"
 	errReseau := errors.New("connexion refusée")
