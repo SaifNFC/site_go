@@ -161,3 +161,19 @@ func TestMemeEsprit_TraitPresentPartout(t *testing.T) {
 		t.Errorf("films = %v, attendu aucun : un trait partagé par tous ne rapproche rien", got)
 	}
 }
+
+func TestMemeEsprit_BiopicNeComptePas(t *testing.T) {
+	film := models.Film{ID: 1, GenrePrincipal: "Biopic", GenresSecondaires: []string{"Crime"}, Themes: []string{"fraude"}}
+	films := []models.Film{
+		film,
+		{ID: 2, GenrePrincipal: "Biopic", Themes: []string{"fraude"}}, // Biopic est leur seul genre commun
+		{ID: 3, GenrePrincipal: "Crime", Themes: []string{"fraude"}},
+		{ID: 4, GenrePrincipal: "Comédie"},
+	}
+	if got, want := ids(MemeEsprit(films, film, 4)), []uint{3}; !slices.Equal(got, want) {
+		t.Errorf("films = %v, attendu %v", got, want)
+	}
+	if film.GenrePrincipal != "Biopic" || film.GenresSecondaires[0] != "Crime" {
+		t.Errorf("film modifié : %v", film.Genres())
+	}
+}

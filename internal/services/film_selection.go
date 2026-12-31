@@ -37,6 +37,12 @@ var themesIgnores = map[string]bool{
 	"symbolism":              true,
 }
 
+// genresCompares renvoie les genres utiles aux suggestions. Biopic n'en fait pas partie :
+// deux vies réelles peuvent n'avoir rien d'autre en commun.
+func genresCompares(f models.Film) []string {
+	return slices.DeleteFunc(f.Genres(), func(g string) bool { return g == genreBiopic })
+}
+
 // trait est un genre ou un thème, distingués pour ne pas confondre deux homonymes.
 type trait struct {
 	theme bool
@@ -45,7 +51,7 @@ type trait struct {
 
 func traits(f models.Film) map[trait]bool {
 	res := make(map[trait]bool)
-	for _, g := range f.Genres() {
+	for _, g := range genresCompares(f) {
 		res[trait{nom: g}] = true
 	}
 	for _, t := range f.Themes {
@@ -112,7 +118,7 @@ func MemeEsprit(films []models.Film, film models.Film, max int) []models.Film {
 	var candidats []candidat
 	reference := traits(film)
 	for i, f := range films {
-		proximite := proximiteGenres(film.Genres(), f.Genres())
+		proximite := proximiteGenres(genresCompares(film), genresCompares(f))
 		if f.ID == film.ID || proximite == 0 {
 			continue
 		}
@@ -173,14 +179,14 @@ func MemeEsprit(films []models.Film, film models.Film, max int) []models.Film {
 func memePays(films []models.Film, film models.Film) []models.Film {
 	var res []models.Film
 	for _, f := range films {
-		if f.ID != film.ID && enCommun(film.Pays, f.Pays) && enCommun(film.Genres(), f.Genres()) {
+		if f.ID != film.ID && enCommun(film.Pays, f.Pays) && enCommun(genresCompares(film), genresCompares(f)) {
 			res = append(res, f)
 		}
 	}
 	ecart := func(f models.Film) int { return max(f.Annee-film.Annee, film.Annee-f.Annee) }
 	slices.SortStableFunc(res, func(a, b models.Film) int {
 		return cmp.Or(
-			cmp.Compare(proximiteGenres(film.Genres(), b.Genres()), proximiteGenres(film.Genres(), a.Genres())),
+			cmp.Compare(proximiteGenres(genresCompares(film), genresCompares(b)), proximiteGenres(genresCompares(film), genresCompares(a))),
 			cmp.Compare(ecart(a), ecart(b)),
 		)
 	})
