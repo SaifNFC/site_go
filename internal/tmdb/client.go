@@ -41,10 +41,20 @@ type Movie struct {
 	Collection *struct {
 		Name string `json:"name"`
 	} `json:"belongs_to_collection"`
-	// Keywords est rempli grâce à append_to_response=keywords.
+	// Duree est en minutes, 0 si inconnue.
+	Duree int `json:"runtime"`
+	// Note est la moyenne des votes sur 10, 0 sans vote.
+	Note float64 `json:"vote_average"`
+	// Keywords et Credits sont remplis grâce à append_to_response.
 	Keywords struct {
 		Keywords []Keyword `json:"keywords"`
 	} `json:"keywords"`
+	Credits struct {
+		Crew []struct {
+			Name string `json:"name"`
+			Job  string `json:"job"`
+		} `json:"crew"`
+	} `json:"credits"`
 }
 
 type Keyword struct {
@@ -91,8 +101,18 @@ func (m *Movie) Saga() string {
 	return m.Collection.Name
 }
 
+func (m *Movie) Realisateurs() []string {
+	var noms []string
+	for _, p := range m.Credits.Crew {
+		if p.Job == "Director" {
+			noms = append(noms, p.Name)
+		}
+	}
+	return noms
+}
+
 func (c *Client) GetMovie(tmdbID int) (*Movie, error) {
-	endpoint := fmt.Sprintf("%s/movie/%d?api_key=%s&language=fr-FR&append_to_response=keywords", baseURL, tmdbID, url.QueryEscape(c.apiKey))
+	endpoint := fmt.Sprintf("%s/movie/%d?api_key=%s&language=fr-FR&append_to_response=keywords,credits", baseURL, tmdbID, url.QueryEscape(c.apiKey))
 
 	resp, err := c.httpClient.Get(endpoint)
 	if err != nil {

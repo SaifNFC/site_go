@@ -27,3 +27,16 @@ func TestCatalogue_Visibles(t *testing.T) {
 		t.Errorf("genre peu fourni : %d films, attendu 2", got)
 	}
 }
+
+func TestDureeEtNote(t *testing.T) {
+	for minutes, want := range map[int]string{45: "45 min", 120: "2 h", 125: "2 h 05", 139: "2 h 19"} {
+		if got := duree(minutes); got != want {
+			t.Errorf("duree(%d) = %q, attendu %q", minutes, got, want)
+		}
+	}
+	for n, want := range map[float64]string{8.438: "8,4", 7: "7,0"} {
+		if got := note(n); got != want {
+			t.Errorf("note(%v) = %q, attendu %q", n, got, want)
+		}
+	}
+}

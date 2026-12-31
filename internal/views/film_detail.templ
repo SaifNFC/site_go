@@ -2,9 +2,29 @@ package views
 
 import (
 	"strconv"
+	"strings"
 
 	"demo/internal/models"
 )
+
+// duree formate des minutes : "45 min", "2 h", "2 h 05".
+func duree(minutes int) string {
+	h, m := minutes/60, minutes%60
+	switch {
+	case h == 0:
+		return strconv.Itoa(m) + " min"
+	case m == 0:
+		return strconv.Itoa(h) + " h"
+	case m < 10:
+		return strconv.Itoa(h) + " h 0" + strconv.Itoa(m)
+	}
+	return strconv.Itoa(h) + " h " + strconv.Itoa(m)
+}
+
+// note formate une moyenne sur 10 à la française : "8,4".
+func note(n float64) string {
+	return strings.Replace(strconv.FormatFloat(n, 'f', 1, 64), ".", ",", 1)
+}
 
 templ FilmDetailPage(film *models.Film, memeSaga, memeEsprit []models.Film) {
 	@Layout(film.Titre) {
@@ -15,6 +35,12 @@ templ FilmDetailPage(film *models.Film, memeSaga, memeEsprit []models.Film) {
 			<div>
 				<h1>{ film.Titre }</h1>
 				@filmMeta(film)
+				if len(film.Realisateurs) > 0 {
+					<p>Réalisé par <strong>{ strings.Join(film.Realisateurs, ", ") }</strong></p>
+				}
+				if film.NoteTMDB > 0 {
+					<p class="note-tmdb"><span aria-hidden="true">★</span> <strong>{ note(film.NoteTMDB) }</strong> / 10 sur TMDB</p>
+				}
 				if film.Synopsis != "" {
 					<p>{ film.Synopsis }</p>
 				}
@@ -40,11 +66,14 @@ templ filmSection(titre string, films []models.Film) {
 	}
 }
 
-// filmMeta affiche l'année et les genres, avec un lien vers les films de chaque genre.
+// filmMeta affiche l'année, la durée et les genres, avec un lien vers les films de chaque genre.
 templ filmMeta(film *models.Film) {
 	<p class="film-meta">
 		if film.Annee > 0 {
 			<span>{ strconv.Itoa(film.Annee) }</span>
+		}
+		if film.Duree > 0 {
+			<span>{ duree(film.Duree) }</span>
 		}
 		if film.GenrePrincipal != "" {
 			<a href={ catalogueURL(film.GenrePrincipal, false) }>{ film.GenrePrincipal }</a>

@@ -86,8 +86,8 @@ func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) { retu
 func TestClient_GetMovie_Themes(t *testing.T) {
 	client := NewClient("cle")
 	client.httpClient.Transport = roundTripFunc(func(r *http.Request) (*http.Response, error) {
-		if got := r.URL.Query().Get("append_to_response"); got != "keywords" {
-			t.Errorf("append_to_response = %q, attendu keywords", got)
+		if got := r.URL.Query().Get("append_to_response"); got != "keywords,credits" {
+			t.Errorf("append_to_response = %q, attendu keywords,credits", got)
 		}
 		corps := `{"id":1,"title":"Matrix","keywords":{"keywords":[{"id":1,"name":"dystopia"},{"id":2,"name":"messiah"}]}}`
 		return &http.Response{StatusCode: http.StatusOK, Body: io.NopCloser(strings.NewReader(corps))}, nil
@@ -119,6 +119,26 @@ func TestClient_GetMovie_Saga(t *testing.T) {
 		if got := movie.Saga(); got != want {
 			t.Errorf("saga = %q, attendu %q", got, want)
 		}
+	}
+}
+
+func TestClient_GetMovie_Fiche(t *testing.T) {
+	client := NewClient("cle")
+	client.httpClient.Transport = roundTripFunc(func(*http.Request) (*http.Response, error) {
+		corps := `{"id":603,"runtime":136,"vote_average":8.2,"credits":{"crew":[
+			{"name":"Lana Wachowski","job":"Director"},{"name":"Lana Wachowski","job":"Writer"},
+			{"name":"Bill Pope","job":"Director of Photography"},{"name":"Lilly Wachowski","job":"Director"}]}}`
+		return &http.Response{StatusCode: http.StatusOK, Body: io.NopCloser(strings.NewReader(corps))}, nil
+	})
+	movie, err := client.GetMovie(603)
+	if err != nil {
+		t.Fatalf("GetMovie a échoué: %v", err)
+	}
+	if got, want := movie.Realisateurs(), []string{"Lana Wachowski", "Lilly Wachowski"}; !slices.Equal(got, want) {
+		t.Errorf("réalisateurs = %v, attendu %v", got, want)
+	}
+	if movie.Duree != 136 || movie.Note != 8.2 {
+		t.Errorf("durée = %d, note = %v, attendu 136 et 8.2", movie.Duree, movie.Note)
 	}
 }
 

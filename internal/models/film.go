@@ -18,7 +18,13 @@ type Film struct {
 	// Saga est la collection TMDB du film. Comme Themes, elle sert seulement aux suggestions.
 	Saga string `json:"-"`
 	// Pays contient les pays d'origine (codes TMDB). Sert seulement aux suggestions.
-	Pays []string `gorm:"type:jsonb;serializer:json" json:"-"`
+	Pays         []string `gorm:"type:jsonb;serializer:json" json:"-"`
+	Realisateurs []string `gorm:"type:jsonb;serializer:json"`
+	// Duree est en minutes, 0 si inconnue.
+	Duree int
+	// NoteTMDB est la moyenne sur 10 à la dernière sync, 0 sans vote. À ne pas confondre
+	// avec Note, celle des utilisateurs.
+	NoteTMDB float64
 }
 
 // Genres renvoie le genre principal suivi des secondaires.

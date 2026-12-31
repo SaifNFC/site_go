@@ -120,7 +120,7 @@ Objectifs pédagogiques du projet (à garder en tête pour les suggestions) :
 
 ## Modèle de données (v1)
 - **users** : id, email, password_hash, created_at
-- **films** : id, tmdb_id, titre, annee, poster_url, synopsis, genre_principal, genres_secondaires (jsonb, 2 max), themes (jsonb, mots-clés TMDB, jamais affichés ni exposés par l'API), saga et pays (jsonb, codes TMDB) (idem)
+- **films** : id, tmdb_id, titre, annee, poster_url, synopsis, genre_principal, genres_secondaires (jsonb, 2 max), themes (jsonb, mots-clés TMDB, jamais affichés ni exposés par l'API), saga et pays (jsonb, codes TMDB) (idem), realisateurs (jsonb), duree (minutes) et note_tmdb (sur 10, à la dernière sync) affichés sur la fiche
 - **notes** : user_id, film_id, note, commentaire, created_at (many-to-many enrichi)
 - **watchlists** : user_id, film_id, added_at
 

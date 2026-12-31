@@ -223,6 +223,10 @@ h2 {
 	color: var(--pico-primary-hover);
 }
 
+.note-tmdb span {
+	color: var(--pico-primary);
+}
+
 .film-detail {
 	display: grid;
 	grid-template-columns: minmax(200px, 340px) minmax(0, 65ch);

@@ -75,10 +75,13 @@ func (s *FilmService) Update(film *models.Film) error {
 	if err != nil {
 		return err
 	}
-	// Genres, thèmes, saga et pays viennent de la sync TMDB, pas de l'API : sans ça, un PUT les effacerait.
+	// Ces champs viennent de la sync TMDB, pas de l'API : sans ça, un PUT les effacerait.
 	film.Themes = current.Themes
 	film.Saga = current.Saga
 	film.Pays = current.Pays
+	film.Realisateurs = current.Realisateurs
+	film.Duree = current.Duree
+	film.NoteTMDB = current.NoteTMDB
 	if film.GenrePrincipal == "" {
 		film.GenrePrincipal = current.GenrePrincipal
 		film.GenresSecondaires = current.GenresSecondaires
