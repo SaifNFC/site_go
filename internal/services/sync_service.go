@@ -31,7 +31,6 @@ var genresPrincipaux = map[int]string{
 	76:     "Romance",         // Before Sunrise
 	88:     "Romance",         // Dirty Dancing
 	639:    "Romance",         // Quand Harry rencontre Sally
-	313369: "Romance",         // La La Land
 	2899:   "Comédie",         // Astérix & Obélix : Mission Cléopâtre
 	553:    "Drame",           // Dogville
 	841:    "Science-Fiction", // Dune (1984)
@@ -50,6 +49,31 @@ var genresPrincipaux = map[int]string{
 	17295:  "Guerre",          // La Bataille d'Alger
 	426:    "Thriller",        // Sueurs froides
 	419430: "Horreur",         // Get Out
+	// Genres absents de TMDB, ajoutés ici.
+	630:    genreComedieMusicale, // Le Magicien d'Oz
+	872:    genreComedieMusicale, // Chantons sous la pluie
+	1725:   genreComedieMusicale, // West Side Story
+	433:    genreComedieMusicale, // Mary Poppins
+	36685:  genreComedieMusicale, // The Rocky Horror Picture Show
+	621:    genreComedieMusicale, // Grease
+	525:    genreComedieMusicale, // The Blues Brothers
+	313369: genreComedieMusicale, // La La Land
+	279:    genreBiopic,          // Amadeus
+	424694: genreBiopic,          // Bohemian Rhapsody
+	423:    genreBiopic,          // Le Pianiste
+	22954:  genreBiopic,          // Invictus
+	359724: genreBiopic,          // Le Mans 66
+	872585: genreBiopic,          // Oppenheimer
+	205596: genreBiopic,          // Imitation game
+	45269:  genreBiopic,          // Le Discours d'un roi
+	76203:  genreBiopic,          // 12 Years a Slave
+	132363: genreBiopic,          // Le Majordome
+	1955:   genreBiopic,          // Elephant Man
+	37799:  genreBiopic,          // The Social Network
+	106646: genreBiopic,          // Le Loup de Wall Street
+	640:    genreBiopic,          // Arrête-moi si tu peux
+	152532: genreBiopic,          // Dallas Buyers Club
+	5915:   genreBiopic,          // Into the Wild
 	// Animation pour adultes : classée selon son sujet.
 	149:    "Science-Fiction", // Akira
 	9323:   "Science-Fiction", // Ghost in the Shell
@@ -60,26 +84,45 @@ var genresPrincipaux = map[int]string{
 	734002: "Drame",           // La Jeune Fille et les paysans
 }
 
-// genreAnimation passe en tête par défaut : TMDB classe La Belle et la Bête en Romance.
-const genreAnimation = "Animation"
+const (
+	// genreAnimation passe en tête par défaut : TMDB classe La Belle et la Bête en Romance.
+	genreAnimation       = "Animation"
+	genreComedieMusicale = "Comédie musicale"
+	genreBiopic          = "Biopic"
+	genreRomance         = "Romance"
+)
 
-// corrigerGenre place en tête le genre de genresPrincipaux, ou à défaut Animation si le
-// film en fait partie, sans perdre les autres genres.
+// corrigerGenre place en tête le genre de genresPrincipaux, ajouté s'il est absent chez
+// TMDB, ou à défaut Animation si le film en fait partie. Les autres genres suivent.
 func corrigerGenre(m *tmdb.Movie) {
 	voulu, ok := genresPrincipaux[m.ID]
 	if !ok {
-		voulu = genreAnimation
+		placerEnTete(m, genreAnimation)
+		return
 	}
-	i := slices.IndexFunc(m.Genres, func(g tmdb.Genre) bool { return g.Name == voulu })
-	if i > 0 {
-		genre := m.Genres[i]
-		m.Genres = slices.Insert(slices.Delete(m.Genres, i, i+1), 0, genre)
+	if voulu == genreComedieMusicale {
+		// Sinon Romance, souvent en 3e position, sortirait des genres secondaires.
+		placerEnTete(m, genreRomance)
+	}
+	if !placerEnTete(m, voulu) {
+		m.Genres = slices.Insert(m.Genres, 0, tmdb.Genre{Name: voulu})
 	}
 }
 
+// placerEnTete renvoie false si le film n'a pas ce genre.
+func placerEnTete(m *tmdb.Movie, nom string) bool {
+	i := slices.IndexFunc(m.Genres, func(g tmdb.Genre) bool { return g.Name == nom })
+	if i < 0 {
+		return false
+	}
+	genre := m.Genres[i]
+	m.Genres = slices.Insert(slices.Delete(m.Genres, i, i+1), 0, genre)
+	return true
+}
+
 // genresMasques deviennent des thèmes cachés : Familial décrit un public, Histoire un
-// cadre et Mystère une ambiance, pas un genre.
-var genresMasques = []string{"Familial", "Histoire", "Mystère"}
+// cadre, Mystère une ambiance et Musique un sujet, pas un genre.
+var genresMasques = []string{"Familial", "Histoire", "Mystère", "Musique"}
 
 // masquerGenres garde toujours au moins un genre au film.
 func masquerGenres(m *tmdb.Movie) {
