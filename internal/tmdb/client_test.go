@@ -122,6 +122,21 @@ func TestClient_GetMovie_Saga(t *testing.T) {
 	}
 }
 
+func TestClient_GetMovie_Pays(t *testing.T) {
+	client := NewClient("cle")
+	client.httpClient.Transport = roundTripFunc(func(*http.Request) (*http.Response, error) {
+		corps := `{"id":1,"origin_country":["CA","FR"]}`
+		return &http.Response{StatusCode: http.StatusOK, Body: io.NopCloser(strings.NewReader(corps))}, nil
+	})
+	movie, err := client.GetMovie(1)
+	if err != nil {
+		t.Fatalf("GetMovie a échoué: %v", err)
+	}
+	if want := []string{"CA", "FR"}; !slices.Equal(movie.Pays, want) {
+		t.Errorf("pays = %v, attendu %v", movie.Pays, want)
+	}
+}
+
 func TestClient_GetMovie_ErreurReseauSansCleAPI(t *testing.T) {
 	const apiKey = "cle-secrete-de-test"
 	errReseau := errors.New("connexion refusée")

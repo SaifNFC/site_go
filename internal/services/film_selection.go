@@ -109,22 +109,55 @@ func MemeEsprit(films []models.Film, film models.Film, max int) []models.Film {
 		return cmp.Compare(a.film.ID, b.film.ID)
 	})
 
-	// Une saga ne prend jamais toutes les places : Star Wars ne proposerait que Star Wars.
 	var res []models.Film
 	parSaga := make(map[string]int)
-	for _, c := range candidats {
-		if len(res) == max {
-			break
+	ajouter := func(f models.Film) {
+		dejaLa := slices.ContainsFunc(res, func(r models.Film) bool { return r.ID == f.ID })
+		if len(res) == max || dejaLa {
+			return
 		}
-		if saga := c.film.Saga; saga != "" {
-			if max > 1 && parSaga[saga] == max-1 {
-				continue
+		// Une saga ne prend jamais toutes les places : Star Wars ne proposerait que Star Wars.
+		if f.Saga != "" {
+			if max > 1 && parSaga[f.Saga] == max-1 {
+				return
 			}
-			parSaga[saga]++
+			parSaga[f.Saga]++
 		}
-		res = append(res, c.film)
+		res = append(res, f)
+	}
+	for _, c := range candidats {
+		ajouter(c.film)
+	}
+	if len(res) < max {
+		for _, f := range memePays(films, film) {
+			ajouter(f)
+		}
 	}
 	return res
+}
+
+// memePays renvoie les films d'un même pays et d'un même genre que film : genres les plus
+// proches d'abord, puis années les plus proches. Complète les fiches qui ont trop peu de
+// thèmes, comme Brice de Nice.
+func memePays(films []models.Film, film models.Film) []models.Film {
+	var res []models.Film
+	for _, f := range films {
+		if f.ID != film.ID && enCommun(film.Pays, f.Pays) && enCommun(film.Genres(), f.Genres()) {
+			res = append(res, f)
+		}
+	}
+	ecart := func(f models.Film) int { return max(f.Annee-film.Annee, film.Annee-f.Annee) }
+	slices.SortStableFunc(res, func(a, b models.Film) int {
+		return cmp.Or(
+			cmp.Compare(proximiteGenres(film.Genres(), b.Genres()), proximiteGenres(film.Genres(), a.Genres())),
+			cmp.Compare(ecart(a), ecart(b)),
+		)
+	})
+	return res
+}
+
+func enCommun(a, b []string) bool {
+	return slices.ContainsFunc(a, func(v string) bool { return slices.Contains(b, v) })
 }
 
 // proximiteGenres va de 0 (aucun genre commun) à 1 (mêmes genres). Un film sans genre

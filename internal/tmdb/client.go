@@ -35,6 +35,8 @@ type Movie struct {
 	PosterPath  string  `json:"poster_path"`
 	Overview    string  `json:"overview"`
 	Genres      []Genre `json:"genres"`
+	// Pays contient les codes des pays d'origine, comme "FR".
+	Pays []string `json:"origin_country"`
 	// Collection est la saga du film, nil s'il n'en fait pas partie.
 	Collection *struct {
 		Name string `json:"name"`

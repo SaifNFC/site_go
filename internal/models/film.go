@@ -17,6 +17,8 @@ type Film struct {
 	Themes []string `gorm:"type:jsonb;serializer:json" json:"-"`
 	// Saga est la collection TMDB du film. Comme Themes, elle sert seulement aux suggestions.
 	Saga string `json:"-"`
+	// Pays contient les pays d'origine (codes TMDB). Sert seulement aux suggestions.
+	Pays []string `gorm:"type:jsonb;serializer:json" json:"-"`
 }
 
 // Genres renvoie le genre principal suivi des secondaires.

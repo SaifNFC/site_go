@@ -107,6 +107,25 @@ func TestMemeEsprit_SagaLimitee(t *testing.T) {
 	}
 }
 
+func TestMemeEsprit_CompleteParPays(t *testing.T) {
+	brice := models.Film{ID: 1, Annee: 2005, GenrePrincipal: "Comédie", Themes: []string{"surf"}, Pays: []string{"FR"}}
+	films := []models.Film{
+		brice,
+		{ID: 2, Annee: 2004, GenrePrincipal: "Comédie", GenresSecondaires: []string{"Action"}, Pays: []string{"FR"}},
+		{ID: 3, Annee: 1982, GenrePrincipal: "Comédie", Pays: []string{"FR"}},       // mêmes genres, mais plus ancien
+		{ID: 4, Annee: 2001, GenrePrincipal: "Comédie", Pays: []string{"CA", "FR"}}, // coproduction
+		{ID: 5, Annee: 2005, GenrePrincipal: "Comédie", Pays: []string{"US"}},
+		{ID: 6, Annee: 2005, GenrePrincipal: "Drame", Pays: []string{"FR"}},
+		{ID: 7, Annee: 1990, GenrePrincipal: "Comédie", Themes: []string{"surf"}, Pays: []string{"FR"}}, // déjà proposé par ses thèmes
+	}
+	if got, want := ids(MemeEsprit(films, brice, 10)), []uint{7, 4, 3, 2}; !slices.Equal(got, want) {
+		t.Errorf("films = %v, attendu %v", got, want)
+	}
+	if got, want := ids(MemeEsprit(films, brice, 1)), []uint{7}; !slices.Equal(got, want) {
+		t.Errorf("sans place libre : films = %v, attendu %v", got, want)
+	}
+}
+
 func TestMemeEsprit_TraitPresentPartout(t *testing.T) {
 	films := []models.Film{
 		{ID: 1, GenrePrincipal: "Science-Fiction", Themes: []string{"dystopia"}},
