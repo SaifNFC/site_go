@@ -921,6 +921,14 @@ metadata:
 spec:
   tmdbID: 792
 ---
+# Top Gun (1986)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "top-gun"
+spec:
+  tmdbID: 744
+---
 # Dirty Dancing (1987)
 apiVersion: sync.letterboxd.dev/v1alpha1
 kind: FilmSync
@@ -3616,14 +3624,6 @@ metadata:
   name: "rogue-one-a-star-wars-story"
 spec:
   tmdbID: 330459
----
-# Suicide Squad (2016)
-apiVersion: sync.letterboxd.dev/v1alpha1
-kind: FilmSync
-metadata:
-  name: "suicide-squad"
-spec:
-  tmdbID: 297761
 ---
 # Swiss Army Man (2016)
 apiVersion: sync.letterboxd.dev/v1alpha1
