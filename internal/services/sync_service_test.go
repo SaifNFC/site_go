@@ -48,3 +48,27 @@ func TestCorrigerTitre(t *testing.T) {
 		}
 	}
 }
+
+func TestMasquerFamilial(t *testing.T) {
+	cas := []struct {
+		nom                         string
+		genres, wantGenres, wantThs []string
+	}{
+		{"thème caché", []string{"Romance", "Familial", "Animation"}, []string{"Romance", "Animation"}, []string{"Familial"}},
+		{"seul genre", []string{"Familial"}, []string{"Familial"}, nil},
+		{"pas familial", []string{"Action"}, []string{"Action"}, nil},
+	}
+	for _, c := range cas {
+		m := &tmdb.Movie{}
+		for _, g := range c.genres {
+			m.Genres = append(m.Genres, tmdb.Genre{Name: g})
+		}
+		masquerFamilial(m)
+		if got := append([]string{m.GenrePrincipal()}, m.GenresSecondaires()...); !slices.Equal(got, c.wantGenres) {
+			t.Errorf("%s : genres = %v, attendu %v", c.nom, got, c.wantGenres)
+		}
+		if got := m.Themes(); !slices.Equal(got, c.wantThs) {
+			t.Errorf("%s : thèmes = %v, attendu %v", c.nom, got, c.wantThs)
+		}
+	}
+}

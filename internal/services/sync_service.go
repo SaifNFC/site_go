@@ -32,6 +32,7 @@ var genresPrincipaux = map[int]string{
 	88:     "Romance",         // Dirty Dancing
 	639:    "Romance",         // Quand Harry rencontre Sally
 	313369: "Romance",         // La La Land
+	2899:   "Comédie",         // Astérix & Obélix : Mission Cléopâtre
 	// Animation pour adultes : classée selon son sujet.
 	149:   "Science-Fiction", // Akira
 	9323:  "Science-Fiction", // Ghost in the Shell
@@ -52,6 +53,18 @@ func corrigerGenre(m *tmdb.Movie) {
 	if i > 0 {
 		genre := m.Genres[i]
 		m.Genres = slices.Insert(slices.Delete(m.Genres, i, i+1), 0, genre)
+	}
+}
+
+// genreFamilial décrit un public, pas un genre : il devient un thème caché.
+const genreFamilial = "Familial"
+
+// masquerFamilial le garde comme genre si le film n'en a pas d'autre.
+func masquerFamilial(m *tmdb.Movie) {
+	i := slices.IndexFunc(m.Genres, func(g tmdb.Genre) bool { return g.Name == genreFamilial })
+	if i >= 0 && len(m.Genres) > 1 {
+		m.Genres = slices.Delete(m.Genres, i, i+1)
+		m.Keywords.Keywords = append(m.Keywords.Keywords, tmdb.Keyword{Name: genreFamilial})
 	}
 }
 
@@ -81,6 +94,7 @@ func (s *SyncService) SyncFilm(tmdbID int) (*models.Film, error) {
 		return nil, err
 	}
 
+	masquerFamilial(movie)
 	corrigerGenre(movie)
 	corrigerTitre(movie)
 
