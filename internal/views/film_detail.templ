@@ -26,7 +26,7 @@ func note(n float64) string {
 	return strings.Replace(strconv.FormatFloat(n, 'f', 1, 64), ".", ",", 1)
 }
 
-templ FilmDetailPage(film *models.Film, memeSaga, memeEsprit []models.Film) {
+templ FilmDetailPage(film *models.Film, memeSaga, memeEsprit, memeRealisateur []models.Film) {
 	@Layout(film.Titre) {
 		<article class="film-detail">
 			if film.PosterURL != "" {
@@ -57,6 +57,7 @@ templ FilmDetailPage(film *models.Film, memeSaga, memeEsprit []models.Film) {
 		</article>
 		@filmSection("Dans la même saga", memeSaga)
 		@filmSection("Dans le même esprit", memeEsprit)
+		@filmSection("Du même réalisateur", memeRealisateur)
 	}
 }
 

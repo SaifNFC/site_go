@@ -210,3 +210,31 @@ func TestMemeEsprit_Epoque(t *testing.T) {
 		t.Errorf("films = %v, attendu %v", got, want)
 	}
 }
+
+func TestMemeRealisateur(t *testing.T) {
+	lana, lilly := "Lana Wachowski", "Lilly Wachowski"
+	films := []models.Film{
+		{ID: 1, GenrePrincipal: "Action", Themes: []string{"dystopie"}, Saga: "Matrix", Realisateurs: []string{lana, lilly}, NoteTMDB: 8.2},
+		{ID: 2, GenrePrincipal: "Action", Themes: []string{"dystopie"}, Saga: "Matrix", Realisateurs: []string{lana, lilly}, NoteTMDB: 7},
+		{ID: 3, GenrePrincipal: "Action", Themes: []string{"dystopie"}, Realisateurs: []string{lana}, NoteTMDB: 6.9},
+		{ID: 4, GenrePrincipal: "Action", Themes: []string{"dystopie"}, Realisateurs: []string{lilly, "Tom Tykwer"}, NoteTMDB: 7.5},
+		{ID: 5, GenrePrincipal: "Action", Themes: []string{"dystopie"}, Realisateurs: []string{"Ridley Scott"}, NoteTMDB: 9},
+		{ID: 6, GenrePrincipal: "Drame"},
+		{ID: 7, GenrePrincipal: "Drame"},
+	}
+	// Les mieux notés d'abord, sans la saga.
+	if got, want := ids(MemeRealisateur(films, films[0], 10)), []uint{4, 3}; !slices.Equal(got, want) {
+		t.Errorf("même réalisateur = %v, attendu %v", got, want)
+	}
+	if got, want := ids(MemeRealisateur(films, films[0], 1)), []uint{4}; !slices.Equal(got, want) {
+		t.Errorf("même réalisateur, max 1 = %v, attendu %v", got, want)
+	}
+	// Deux films sans réalisateur connu ne sont pas du même.
+	if got := MemeRealisateur(films, films[5], 10); len(got) != 0 {
+		t.Errorf("réalisateur inconnu = %v, attendu aucun", ids(got))
+	}
+	// Le film 4, déjà affiché, n'est pas suggéré ; le 3, du même réalisateur, peut l'être.
+	if got, want := ids(MemeEsprit(films, films[0], 10, films[3])), []uint{3, 5}; !slices.Equal(got, want) {
+		t.Errorf("même esprit = %v, attendu %v", got, want)
+	}
+}

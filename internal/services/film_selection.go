@@ -89,6 +89,22 @@ func MemeSaga(films []models.Film, film models.Film) []models.Film {
 	return res
 }
 
+// MemeRealisateur renvoie jusqu'à max autres films des réalisateurs de film, les mieux
+// notés d'abord, sans ceux de sa saga, déjà affichés par MemeSaga.
+func MemeRealisateur(films []models.Film, film models.Film, max int) []models.Film {
+	var res []models.Film
+	for _, f := range films {
+		memeSaga := saga(film) != "" && saga(f) == saga(film)
+		if f.ID != film.ID && !memeSaga && enCommun(film.Realisateurs, f.Realisateurs) {
+			res = append(res, f)
+		}
+	}
+	slices.SortStableFunc(res, func(a, b models.Film) int {
+		return cmp.Compare(b.NoteTMDB, a.NoteTMDB)
+	})
+	return res[:min(max, len(res))]
+}
+
 // minCommuns évite de rapprocher deux films sur un seul genre répandu, comme "Drame".
 const minCommuns = 2
 
@@ -102,7 +118,9 @@ const minCommuns = 2
 // par proximiteGenres : un thème rare suffirait sinon à rapprocher Le Parrain
 // d'Edward aux mains d'argent. S'ajoutent le pays (poidsPays) et l'époque
 // (proximiteEpoque).
-func MemeEsprit(films []models.Film, film models.Film, max int) []models.Film {
+//
+// Les films de dejaAffiches, montrés ailleurs sur la fiche, ne sont pas proposés.
+func MemeEsprit(films []models.Film, film models.Film, max int, dejaAffiches ...models.Film) []models.Film {
 	frequence := make(map[trait]int)
 	traitsParFilm := make([]map[trait]bool, len(films))
 	for i, f := range films {
@@ -154,8 +172,8 @@ func MemeEsprit(films []models.Film, film models.Film, max int) []models.Film {
 	var res []models.Film
 	parSaga := make(map[string]int)
 	ajouter := func(f models.Film) {
-		dejaLa := slices.ContainsFunc(res, func(r models.Film) bool { return r.ID == f.ID })
-		if len(res) == max || dejaLa {
+		memeID := func(r models.Film) bool { return r.ID == f.ID }
+		if len(res) == max || slices.ContainsFunc(res, memeID) || slices.ContainsFunc(dejaAffiches, memeID) {
 			return
 		}
 		s := saga(f)
