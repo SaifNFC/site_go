@@ -161,11 +161,6 @@ h2 {
 	text-decoration: underline;
 }
 
-.film-count {
-	color: var(--pico-muted-color);
-	font-weight: normal;
-}
-
 .film-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));

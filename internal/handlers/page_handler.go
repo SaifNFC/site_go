@@ -34,7 +34,6 @@ func (h *PageHandler) Films(c *gin.Context) {
 
 	page := views.Catalogue{
 		Genres:      services.CountGenres(films), // avant le filtre : la colonne reste complète
-		Total:       len(films),
 		Recherche:   strings.TrimSpace(c.Query("q")),
 		ParDecennie: c.Query("par") == "decennie",
 	}

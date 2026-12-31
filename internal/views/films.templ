@@ -23,10 +23,9 @@ func posterURL(path string) string {
 // Catalogue contient les données de la page d'accueil.
 type Catalogue struct {
 	Genres      []services.GenreCount // tous les genres en base, pour la colonne de gauche
-	Total       int
-	Groupes     []services.FilmGroup // films affichés, après filtre
-	Genre       string               // genre sélectionné, vide pour tous
-	Recherche   string               // titre cherché, vide hors recherche
+	Groupes     []services.FilmGroup  // films affichés, après filtre
+	Genre       string                // genre sélectionné, vide pour tous
+	Recherche   string                // titre cherché, vide hors recherche
 	ParDecennie bool
 	Seance      *models.Film // film du jour, nil si un genre est sélectionné ou pendant une recherche
 }
@@ -69,9 +68,9 @@ templ FilmsPage(page Catalogue) {
 				<nav aria-label="Genres">
 					<h2>Genres</h2>
 					<ul>
-						@genreLink("Tous", "", page.Total, page)
+						@genreLink("Tous", "", page)
 						for _, g := range page.Genres {
-							@genreLink(g.Nom, g.Nom, g.Total, page)
+							@genreLink(g.Nom, g.Nom, page)
 						}
 					</ul>
 				</nav>
@@ -117,7 +116,7 @@ templ FilmsPage(page Catalogue) {
 				for _, groupe := range page.Groupes {
 					<section>
 						<h2>
-							{ groupe.Titre } <small class="film-count">({ strconv.Itoa(len(groupe.Films)) })</small>
+							{ groupe.Titre }
 							if page.apercu() {
 								<a class="tout-voir" href={ catalogueURL(groupe.Titre, false) } aria-label={ "Tout voir : " + groupe.Titre }>Tout voir</a>
 							}
@@ -151,7 +150,7 @@ templ seanceDuJour(film *models.Film) {
 	</section>
 }
 
-templ genreLink(libelle, genre string, nb int, page Catalogue) {
+templ genreLink(libelle, genre string, page Catalogue) {
 	<li>
 		<a
 			href={ catalogueURL(genre, page.ParDecennie) }
@@ -159,7 +158,7 @@ templ genreLink(libelle, genre string, nb int, page Catalogue) {
 				aria-current="true"
 			}
 		>
-			{ libelle } <small class="film-count">({ strconv.Itoa(nb) })</small>
+			{ libelle }
 		</a>
 	</li>
 }
