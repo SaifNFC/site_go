@@ -48,6 +48,8 @@ var genresPrincipaux = map[int]string{
 	826:    "Guerre",          // Le Pont de la rivière Kwaï
 	25237:  "Guerre",          // Requiem pour un massacre
 	17295:  "Guerre",          // La Bataille d'Alger
+	426:    "Thriller",        // Sueurs froides
+	419430: "Horreur",         // Get Out
 	// Animation pour adultes : classée selon son sujet.
 	149:    "Science-Fiction", // Akira
 	9323:   "Science-Fiction", // Ghost in the Shell
@@ -75,9 +77,9 @@ func corrigerGenre(m *tmdb.Movie) {
 	}
 }
 
-// genresMasques deviennent des thèmes cachés : Familial décrit un public et Histoire un
-// cadre, pas un genre.
-var genresMasques = []string{"Familial", "Histoire"}
+// genresMasques deviennent des thèmes cachés : Familial décrit un public, Histoire un
+// cadre et Mystère une ambiance, pas un genre.
+var genresMasques = []string{"Familial", "Histoire", "Mystère"}
 
 // masquerGenres garde toujours au moins un genre au film.
 func masquerGenres(m *tmdb.Movie) {
