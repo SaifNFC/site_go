@@ -52,6 +52,7 @@ var genresPrincipaux = map[int]string{
 	242582: "Thriller",        // Night Call
 	4638:   "Comédie",         // Hot Fuzz
 	207703: "Action",          // Kingsman : Services secrets
+	83542:  "Science-Fiction", // Cloud Atlas
 	// Genres absents de TMDB, ajoutés ici.
 	2291:   "Fantastique",        // L'Échelle de Jacob
 	630:    genreComedieMusicale, // Le Magicien d'Oz
