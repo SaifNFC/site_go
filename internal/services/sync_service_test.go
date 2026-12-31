@@ -31,3 +31,20 @@ func TestCorrigerGenre(t *testing.T) {
 		}
 	}
 }
+
+func TestCorrigerTitre(t *testing.T) {
+	cas := []struct {
+		id            int
+		titre, attend string
+	}{
+		{81, "Le Vaisseau fantôme", "Nausicaä de la vallée du vent"},
+		{603, "Matrix", "Matrix"},
+	}
+	for _, c := range cas {
+		m := &tmdb.Movie{ID: c.id, Title: c.titre}
+		corrigerTitre(m)
+		if m.Title != c.attend {
+			t.Errorf("film %d : titre = %q, attendu %q", c.id, m.Title, c.attend)
+		}
+	}
+}

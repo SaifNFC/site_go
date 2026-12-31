@@ -55,6 +55,17 @@ func corrigerGenre(m *tmdb.Movie) {
 	}
 }
 
+// titresCorriges remplace un titre français de TMDB, par identifiant TMDB.
+var titresCorriges = map[int]string{
+	81: "Nausicaä de la vallée du vent", // "Le Vaisseau fantôme" chez TMDB
+}
+
+func corrigerTitre(m *tmdb.Movie) {
+	if titre, ok := titresCorriges[m.ID]; ok {
+		m.Title = titre
+	}
+}
+
 type SyncService struct {
 	tmdbClient *tmdb.Client
 	filmRepo   *repository.FilmRepository
@@ -71,6 +82,7 @@ func (s *SyncService) SyncFilm(tmdbID int) (*models.Film, error) {
 	}
 
 	corrigerGenre(movie)
+	corrigerTitre(movie)
 
 	annee := 0
 	if len(movie.ReleaseDate) >= 4 {
