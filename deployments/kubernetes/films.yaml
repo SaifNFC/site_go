@@ -1,0 +1,4002 @@
+# Sauvegarde du catalogue : un FilmSync par film.
+# Tout recréer : kubectl apply -f deployments/kubernetes/films.yaml
+---
+# Blanche-Neige et les Sept Nains (1938)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "blanche-neige-et-les-sept-nains"
+spec:
+  tmdbID: 408
+---
+# Autant en emporte le vent (1939)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "autant-en-emporte-le-vent"
+spec:
+  tmdbID: 770
+---
+# Le Magicien d'Oz (1939)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-magicien-d-oz"
+spec:
+  tmdbID: 630
+---
+# Fantasia (1940)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "fantasia"
+spec:
+  tmdbID: 756
+---
+# Le Dictateur (1940)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-dictateur"
+spec:
+  tmdbID: 914
+---
+# Pinocchio (1940)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "pinocchio"
+spec:
+  tmdbID: 10895
+---
+# Citizen Kane (1941)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "citizen-kane"
+spec:
+  tmdbID: 15
+---
+# Dumbo (1941)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "dumbo"
+spec:
+  tmdbID: 11360
+---
+# Bambi (1942)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "bambi"
+spec:
+  tmdbID: 3170
+---
+# Casablanca (1943)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "casablanca"
+spec:
+  tmdbID: 289
+---
+# La vie est belle (1946)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-vie-est-belle-1946"
+spec:
+  tmdbID: 1585
+---
+# Cendrillon (1950)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "cendrillon"
+spec:
+  tmdbID: 11224
+---
+# Alice au pays des merveilles (1951)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "alice-au-pays-des-merveilles-1951"
+spec:
+  tmdbID: 12092
+---
+# Chantons sous la pluie (1952)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "chantons-sous-la-pluie"
+spec:
+  tmdbID: 872
+---
+# Le train sifflera trois fois (1952)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-train-sifflera-trois-fois"
+spec:
+  tmdbID: 288
+---
+# Peter Pan (1953)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "peter-pan"
+spec:
+  tmdbID: 10693
+---
+# Fenêtre sur cour (1954)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "fenetre-sur-cour"
+spec:
+  tmdbID: 567
+---
+# Les Sept Samouraïs (1954)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-sept-samourais"
+spec:
+  tmdbID: 346
+---
+# La Belle et le Clochard (1955)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-belle-et-le-clochard"
+spec:
+  tmdbID: 10340
+---
+# La Prisonnière du désert (1956)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-prisonniere-du-desert"
+spec:
+  tmdbID: 3114
+---
+# Les Dix Commandements (1956)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-dix-commandements"
+spec:
+  tmdbID: 6844
+---
+# Douze hommes en colère (1957)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "douze-hommes-en-colere"
+spec:
+  tmdbID: 389
+---
+# Le Pont de la rivière Kwaï (1957)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-pont-de-la-riviere-kwai"
+spec:
+  tmdbID: 826
+---
+# Les Sentiers de la gloire (1957)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-sentiers-de-la-gloire"
+spec:
+  tmdbID: 975
+---
+# Sueurs froides (1958)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "sueurs-froides"
+spec:
+  tmdbID: 426
+---
+# Ben-Hur (1959)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "ben-hur"
+spec:
+  tmdbID: 665
+---
+# La Belle au bois dormant (1959)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-belle-au-bois-dormant"
+spec:
+  tmdbID: 10882
+---
+# La Mort aux trousses (1959)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-mort-aux-trousses"
+spec:
+  tmdbID: 213
+---
+# Rio Bravo (1959)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "rio-bravo"
+spec:
+  tmdbID: 301
+---
+# Les Sept Mercenaires (1960)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-sept-mercenaires"
+spec:
+  tmdbID: 966
+---
+# Psychose (1960)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "psychose"
+spec:
+  tmdbID: 539
+---
+# Spartacus (1960)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "spartacus"
+spec:
+  tmdbID: 967
+---
+# Les 101 Dalmatiens (1961)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-101-dalmatiens"
+spec:
+  tmdbID: 12230
+---
+# West Side Story (1961)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "west-side-story"
+spec:
+  tmdbID: 1725
+---
+# Lawrence d'Arabie (1962)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "lawrence-d-arabie"
+spec:
+  tmdbID: 947
+---
+# La Grande Évasion (1963)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-grande-evasion"
+spec:
+  tmdbID: 5925
+---
+# Merlin l'enchanteur (1963)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "merlin-l-enchanteur"
+spec:
+  tmdbID: 9078
+---
+# Docteur Folamour (1964)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "docteur-folamour"
+spec:
+  tmdbID: 935
+---
+# Mary Poppins (1964)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "mary-poppins"
+spec:
+  tmdbID: 433
+---
+# Pour une poignée de dollars (1964)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "pour-une-poignee-de-dollars"
+spec:
+  tmdbID: 391
+---
+# …Et pour quelques dollars de plus (1965)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "et-pour-quelques-dollars-de-plus"
+spec:
+  tmdbID: 938
+---
+# La Bataille d'Alger (1966)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-bataille-d-alger"
+spec:
+  tmdbID: 17295
+---
+# Le Bon, la Brute et le Truand (1966)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-bon-la-brute-et-le-truand"
+spec:
+  tmdbID: 429
+---
+# Le Livre de la jungle (1967)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-livre-de-la-jungle"
+spec:
+  tmdbID: 9325
+---
+# 2001 : L'Odyssée de l'espace (1968)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "2001-odyssee-de-l-espace"
+spec:
+  tmdbID: 62
+---
+# Il était une fois dans l'Ouest (1968)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "il-etait-une-fois-dans-l-ouest"
+spec:
+  tmdbID: 335
+---
+# La Nuit des morts-vivants (1968)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-nuit-des-morts-vivants"
+spec:
+  tmdbID: 10331
+---
+# La Planète des singes (1968)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "planete-des-singes"
+spec:
+  tmdbID: 871
+---
+# Rosemary's Baby (1968)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "rosemary-s-baby"
+spec:
+  tmdbID: 805
+---
+# La Horde sauvage (1969)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-horde-sauvage"
+spec:
+  tmdbID: 576
+---
+# Les Aristochats (1970)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-aristochats"
+spec:
+  tmdbID: 10112
+---
+# Charlie et la Chocolaterie (1971)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "charlie-et-la-chocolaterie-1971"
+spec:
+  tmdbID: 252
+---
+# Orange mécanique (1971)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "orange-mecanique"
+spec:
+  tmdbID: 185
+---
+# Le Parrain (1972)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-parrain"
+spec:
+  tmdbID: 238
+---
+# L'Exorciste (1973)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "l-exorciste"
+spec:
+  tmdbID: 9552
+---
+# La Planète sauvage (1973)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-planete-sauvage"
+spec:
+  tmdbID: 16306
+---
+# Robin des Bois (1973)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "robin-des-bois"
+spec:
+  tmdbID: 11886
+---
+# Soleil vert (1973)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "soleil-vert"
+spec:
+  tmdbID: 12101
+---
+# Chinatown (1974)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "chinatown"
+spec:
+  tmdbID: 829
+---
+# Le Parrain, 2e partie (1974)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-parrain-2e-partie"
+spec:
+  tmdbID: 240
+---
+# Massacre à la tronçonneuse (1974)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "massacre-a-la-tronconneuse"
+spec:
+  tmdbID: 30497
+---
+# Barry Lyndon (1975)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "barry-lyndon"
+spec:
+  tmdbID: 3175
+---
+# Les Dents de la Mer (1975)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-dents-de-la-mer"
+spec:
+  tmdbID: 578
+---
+# Monty Python : Sacré Graal ! (1975)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "monty-python-sacre-graal"
+spec:
+  tmdbID: 762
+---
+# The Rocky Horror Picture Show (1975)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "the-rocky-horror-picture-show"
+spec:
+  tmdbID: 36685
+---
+# Un après-midi de chien (1975)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "un-apres-midi-de-chien"
+spec:
+  tmdbID: 968
+---
+# Vol au-dessus d'un nid de coucou (1975)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "vol-au-dessus-d-un-nid-de-coucou"
+spec:
+  tmdbID: 510
+---
+# Le Message (1976)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-message"
+spec:
+  tmdbID: 26842
+---
+# Rocky (1976)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "rocky"
+spec:
+  tmdbID: 1366
+---
+# Taxi Driver (1976)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "taxi-driver"
+spec:
+  tmdbID: 103
+---
+# La Guerre des étoiles (1977)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "star-wars-4-un-nouvel-espoir"
+spec:
+  tmdbID: 11
+---
+# Les Aventures de Bernard et Bianca (1977)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-aventures-de-bernard-et-bianca"
+spec:
+  tmdbID: 11319
+---
+# Rencontres du troisième type (1977)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "rencontres-du-troisieme-type"
+spec:
+  tmdbID: 840
+---
+# Suspiria (1977)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "suspiria"
+spec:
+  tmdbID: 11906
+---
+# Grease (1978)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "grease"
+spec:
+  tmdbID: 621
+---
+# La Nuit des masques (1978)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-nuit-des-masques"
+spec:
+  tmdbID: 948
+---
+# Voyage au bout de l’enfer (1978)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "voyage-au-bout-de-l-enfer"
+spec:
+  tmdbID: 11778
+---
+# Alien, le huitième passager (1979)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "alien"
+spec:
+  tmdbID: 348
+---
+# Apocalypse Now (1979)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "apocalypse-now"
+spec:
+  tmdbID: 28
+---
+# Les Guerriers de la nuit (1979)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-guerriers-de-la-nuit"
+spec:
+  tmdbID: 11474
+---
+# Elephant Man (1980)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "elephant-man"
+spec:
+  tmdbID: 1955
+---
+# L'Empire contre-attaque (1980)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "star-wars-5-l-empire-contre-attaque"
+spec:
+  tmdbID: 1891
+---
+# Le Roi et l'Oiseau (1980)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-roi-et-l-oiseau"
+spec:
+  tmdbID: 22504
+---
+# Shining (1980)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "shining"
+spec:
+  tmdbID: 694
+---
+# The Blues Brothers (1980)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "the-blues-brothers"
+spec:
+  tmdbID: 525
+---
+# Les Aventuriers de l'arche perdue (1981)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-aventuriers-de-l-arche-perdue"
+spec:
+  tmdbID: 85
+---
+# New-York 1997 (1981)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "new-york-1997"
+spec:
+  tmdbID: 1103
+---
+# Rox et Rouky (1981)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "rox-et-rouky"
+spec:
+  tmdbID: 10948
+---
+# Blade Runner (1982)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "blade-runner"
+spec:
+  tmdbID: 78
+---
+# Dark Crystal (1982)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "dark-crystal"
+spec:
+  tmdbID: 11639
+---
+# E.T. l'extra-terrestre (1982)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "et-l-extra-terrestre"
+spec:
+  tmdbID: 601
+---
+# Le père Noël est une ordure (1982)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-pere-noel-est-une-ordure"
+spec:
+  tmdbID: 14645
+---
+# The Thing (1982)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "the-thing"
+spec:
+  tmdbID: 1091
+---
+# Evil Dead (1983)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "evil-dead"
+spec:
+  tmdbID: 764
+---
+# Le Retour du Jedi (1983)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-retour-du-jedi"
+spec:
+  tmdbID: 1892
+---
+# Scarface (1983)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "scarface"
+spec:
+  tmdbID: 111
+---
+# Amadeus (1984)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "amadeus"
+spec:
+  tmdbID: 279
+---
+# Dune (1984)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "dune-1984"
+spec:
+  tmdbID: 841
+---
+# Gremlins (1984)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "gremlins"
+spec:
+  tmdbID: 927
+---
+# Il était une fois en Amérique (1984)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "il-etait-une-fois-en-amerique"
+spec:
+  tmdbID: 311
+---
+# Karate Kid (1984)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "karate-kid"
+spec:
+  tmdbID: 1885
+---
+# L'Histoire sans fin (1984)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "l-histoire-sans-fin"
+spec:
+  tmdbID: 34584
+---
+# Les Griffes de la nuit (1984)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-griffes-de-la-nuit"
+spec:
+  tmdbID: 377
+---
+# Nausicaä de la vallée du vent (1984)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "nausicaa"
+spec:
+  tmdbID: 81
+---
+# S.O.S. Fantômes (1984)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "s-o-s-fantomes"
+spec:
+  tmdbID: 620
+---
+# Terminator (1984)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "terminator"
+spec:
+  tmdbID: 218
+---
+# Brazil (1985)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "brazil"
+spec:
+  tmdbID: 68
+---
+# Les Goonies (1985)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-goonies"
+spec:
+  tmdbID: 9340
+---
+# Requiem pour un massacre (1985)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "requiem-pour-un-massacre"
+spec:
+  tmdbID: 25237
+---
+# Retour vers le futur (1985)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "retour-vers-le-futur"
+spec:
+  tmdbID: 105
+---
+# Aliens, le retour (1986)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "aliens-le-retour"
+spec:
+  tmdbID: 679
+---
+# Blue Velvet (1986)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "blue-velvet"
+spec:
+  tmdbID: 793
+---
+# La Mouche (1986)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-mouche"
+spec:
+  tmdbID: 9426
+---
+# Le Château dans le ciel (1986)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-chateau-dans-le-ciel"
+spec:
+  tmdbID: 10515
+---
+# Platoon (1986)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "platoon"
+spec:
+  tmdbID: 792
+---
+# Dirty Dancing (1987)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "dirty-dancing"
+spec:
+  tmdbID: 88
+---
+# Full Metal Jacket (1987)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "full-metal-jacket"
+spec:
+  tmdbID: 600
+---
+# Princess Bride (1987)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "princess-bride"
+spec:
+  tmdbID: 2493
+---
+# Akira (1988)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "akira"
+spec:
+  tmdbID: 149
+---
+# Beetlejuice (1988)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "beetlejuice"
+spec:
+  tmdbID: 4011
+---
+# Le Tombeau des Lucioles (1988)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-tombeau-des-lucioles"
+spec:
+  tmdbID: 12477
+---
+# Mon voisin Totoro (1988)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "mon-voisin-totoro"
+spec:
+  tmdbID: 8392
+---
+# Piège de cristal (1988)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "piege-de-cristal"
+spec:
+  tmdbID: 562
+---
+# Qui veut la peau de Roger Rabbit ? (1988)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "qui-veut-la-peau-de-roger-rabbit"
+spec:
+  tmdbID: 856
+---
+# Rain Man (1988)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "rain-man"
+spec:
+  tmdbID: 380
+---
+# Batman (1989)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "batman"
+spec:
+  tmdbID: 268
+---
+# Indiana Jones et la dernière croisade (1989)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "indiana-jones-et-la-derniere-croisade"
+spec:
+  tmdbID: 89
+---
+# Kiki la petite sorcière (1989)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "kiki-la-petite-sorciere"
+spec:
+  tmdbID: 16859
+---
+# La Petite Sirène (1989)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-petite-sirene"
+spec:
+  tmdbID: 10144
+---
+# Le Cercle des poètes disparus (1989)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-cercle-des-poetes-disparus"
+spec:
+  tmdbID: 207
+---
+# Quand Harry rencontre Sally… (1989)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "quand-harry-rencontre-sally"
+spec:
+  tmdbID: 639
+---
+# Retour vers le futur II (1989)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "retour-vers-le-futur-2"
+spec:
+  tmdbID: 165
+---
+# Danse avec les loups (1990)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "danse-avec-les-loups"
+spec:
+  tmdbID: 581
+---
+# Edward aux mains d'argent (1990)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "edward-aux-mains-d-argent"
+spec:
+  tmdbID: 162
+---
+# L'Échelle de Jacob (1990)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "l-echelle-de-jacob"
+spec:
+  tmdbID: 2291
+---
+# Le Parrain, 3e partie (1990)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-parrain-3"
+spec:
+  tmdbID: 242
+---
+# Les Affranchis (1990)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-affranchis"
+spec:
+  tmdbID: 769
+---
+# Maman, j'ai raté l'avion ! (1990)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "maman-j-ai-rate-l-avion"
+spec:
+  tmdbID: 771
+---
+# Misery (1990)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "misery"
+spec:
+  tmdbID: 1700
+---
+# Retour vers le futur III (1990)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "retour-vers-le-futur-iii"
+spec:
+  tmdbID: 196
+---
+# Total Recall (1990)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "total-recall"
+spec:
+  tmdbID: 861
+---
+# Hook ou la Revanche du capitaine Crochet (1991)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "hook-ou-la-revanche-du-capitaine-crochet"
+spec:
+  tmdbID: 879
+---
+# La Belle et la Bête (1991)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-belle-et-la-bete"
+spec:
+  tmdbID: 10020
+---
+# Le Silence des agneaux (1991)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-silence-des-agneaux"
+spec:
+  tmdbID: 274
+---
+# Terminator 2 : Le Jugement dernier (1991)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "terminator-2-le-jugement-dernier"
+spec:
+  tmdbID: 280
+---
+# Thelma & Louise (1991)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "thelma-louise"
+spec:
+  tmdbID: 1541
+---
+# Aladdin (1992)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "aladdin"
+spec:
+  tmdbID: 812
+---
+# Dracula (1992)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "dracula"
+spec:
+  tmdbID: 6114
+---
+# Impitoyable (1992)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "impitoyable"
+spec:
+  tmdbID: 33
+---
+# Porco Rosso (1992)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "porco-rosso"
+spec:
+  tmdbID: 11621
+---
+# Reservoir Dogs (1992)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "reservoir-dogs"
+spec:
+  tmdbID: 500
+---
+# Jurassic Park (1993)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "jurassic-park"
+spec:
+  tmdbID: 329
+---
+# L'Impasse (1993)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "l-impasse"
+spec:
+  tmdbID: 6075
+---
+# L'Étrange Noël de monsieur Jack (1993)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "l-etrange-noel-de-monsieur-jack"
+spec:
+  tmdbID: 9479
+---
+# La Liste de Schindler (1993)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-liste-de-schindler"
+spec:
+  tmdbID: 424
+---
+# Les Visiteurs (1993)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-visiteurs"
+spec:
+  tmdbID: 11687
+---
+# Madame Doubtfire (1993)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "madame-doubtfire"
+spec:
+  tmdbID: 788
+---
+# Un jour sans fin (1993)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "un-jour-sans-fin"
+spec:
+  tmdbID: 137
+---
+# Entretien avec un vampire (1994)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "entretien-avec-un-vampire"
+spec:
+  tmdbID: 628
+---
+# Forrest Gump (1994)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "forrest-gump"
+spec:
+  tmdbID: 13
+---
+# Le Roi lion (1994)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-roi-lion"
+spec:
+  tmdbID: 8587
+---
+# Les Évadés (1994)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-evades"
+spec:
+  tmdbID: 278
+---
+# Léon (1994)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "leon"
+spec:
+  tmdbID: 101
+---
+# Pulp Fiction (1994)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "pulp-fiction"
+spec:
+  tmdbID: 680
+---
+# The Crow (1994)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "the-crow"
+spec:
+  tmdbID: 9495
+---
+# The Mask (1994)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "the-mask"
+spec:
+  tmdbID: 854
+---
+# Apollo 13 (1995)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "apollo-13"
+spec:
+  tmdbID: 568
+---
+# Before Sunrise (1995)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "before-sunrise"
+spec:
+  tmdbID: 76
+---
+# Braveheart (1995)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "braveheart"
+spec:
+  tmdbID: 197
+---
+# Casino (1995)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "casino"
+spec:
+  tmdbID: 524
+---
+# Ghost in the Shell (1995)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "ghost-in-the-shell"
+spec:
+  tmdbID: 9323
+---
+# Heat (1995)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "heat"
+spec:
+  tmdbID: 949
+---
+# Jumanji (1995)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "jumanji"
+spec:
+  tmdbID: 8844
+---
+# L'Armée des 12 singes (1995)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "l-armee-des-12-singes"
+spec:
+  tmdbID: 63
+---
+# La Cité des enfants perdus (1995)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-cite-des-enfants-perdus"
+spec:
+  tmdbID: 902
+---
+# La Haine (1995)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-haine"
+spec:
+  tmdbID: 406
+---
+# Pocahontas, une légende indienne (1995)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "pocahontas-une-legende-indienne"
+spec:
+  tmdbID: 10530
+---
+# Seven (1995)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "seven"
+spec:
+  tmdbID: 807
+---
+# Toy Story (1995)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "toy-story"
+spec:
+  tmdbID: 862
+---
+# Usual Suspects (1995)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "usual-suspects"
+spec:
+  tmdbID: 629
+---
+# Fargo (1996)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "fargo"
+spec:
+  tmdbID: 275
+---
+# Le Bossu de Notre-Dame (1996)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-bossu-de-notre-dame"
+spec:
+  tmdbID: 10545
+---
+# Mars Attacks! (1996)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "mars-attacks"
+spec:
+  tmdbID: 75
+---
+# Matilda (1996)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "matilda"
+spec:
+  tmdbID: 10830
+---
+# Scream (1996)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "scream"
+spec:
+  tmdbID: 4232
+---
+# Trainspotting (1996)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "trainspotting"
+spec:
+  tmdbID: 627
+---
+# Bienvenue à Gattaca (1997)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "bienvenue-a-gattaca"
+spec:
+  tmdbID: 782
+---
+# Hercule (1997)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "hercule"
+spec:
+  tmdbID: 11970
+---
+# Jackie Brown (1997)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "jackie-brown"
+spec:
+  tmdbID: 184
+---
+# L.A. Confidential (1997)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "l-a-confidential"
+spec:
+  tmdbID: 2118
+---
+# La vie est belle (1997)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-vie-est-belle"
+spec:
+  tmdbID: 637
+---
+# Le Cinquième Élément (1997)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-cinquieme-element"
+spec:
+  tmdbID: 18
+---
+# Men in Black (1997)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "men-in-black"
+spec:
+  tmdbID: 607
+---
+# Ouvre les yeux (1997)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "ouvre-les-yeux"
+spec:
+  tmdbID: 1902
+---
+# Princesse Mononoké (1997)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "princesse-mononoke"
+spec:
+  tmdbID: 128
+---
+# Starship Troopers (1997)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "starship-troopers"
+spec:
+  tmdbID: 563
+---
+# The Game (1997)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "the-game"
+spec:
+  tmdbID: 2649
+---
+# Titanic (1997)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "titanic"
+spec:
+  tmdbID: 597
+---
+# Will Hunting (1997)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "will-hunting"
+spec:
+  tmdbID: 489
+---
+# American History X (1998)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "american-history-x"
+spec:
+  tmdbID: 73
+---
+# Dark City (1998)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "dark-city"
+spec:
+  tmdbID: 2666
+---
+# Il faut sauver le soldat Ryan (1998)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "il-faut-sauver-le-soldat-ryan"
+spec:
+  tmdbID: 857
+---
+# Kirikou et la Sorcière (1998)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "kirikou-et-la-sorciere"
+spec:
+  tmdbID: 21348
+---
+# Le Prince d'Égypte (1998)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-prince-d-egypte"
+spec:
+  tmdbID: 9837
+---
+# Mulan (1998)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "mulan"
+spec:
+  tmdbID: 10674
+---
+# Perfect Blue (1998)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "perfect-blue"
+spec:
+  tmdbID: 10494
+---
+# Pleasantville (1998)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "pleasantville"
+spec:
+  tmdbID: 2657
+---
+# Pokémon, le film : Mewtwo Contre-attaque (1998)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "pokemon-le-film-mewtwo-contre-attaque"
+spec:
+  tmdbID: 10228
+---
+# Taxi (1998)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "taxi"
+spec:
+  tmdbID: 2330
+---
+# The Big Lebowski (1998)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "the-big-lebowski"
+spec:
+  tmdbID: 115
+---
+# The Truman Show (1998)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "the-truman-show"
+spec:
+  tmdbID: 37165
+---
+# American Beauty (1999)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "american-beauty"
+spec:
+  tmdbID: 14
+---
+# Eyes Wide Shut (1999)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "eyes-wide-shut"
+spec:
+  tmdbID: 345
+---
+# Fight Club (1999)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "fight-club"
+spec:
+  tmdbID: 550
+---
+# La Ligne verte (1999)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-ligne-verte"
+spec:
+  tmdbID: 497
+---
+# Le Géant de fer (1999)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-geant-de-fer"
+spec:
+  tmdbID: 10386
+---
+# Le Talentueux M. Ripley (1999)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-talentueux-m-ripley"
+spec:
+  tmdbID: 1213
+---
+# Matrix (1999)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "matrix"
+spec:
+  tmdbID: 603
+---
+# Sixième Sens (1999)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "sixieme-sens"
+spec:
+  tmdbID: 745
+---
+# Sleepy Hollow, la légende du cavalier sans tête (1999)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "sleepy-hollow-la-legende-du-cavalier-sans-tete"
+spec:
+  tmdbID: 2668
+---
+# Star Wars, épisode I - La Menace fantôme (1999)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "star-wars-episode-1"
+spec:
+  tmdbID: 1893
+---
+# Tarzan (1999)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "tarzan"
+spec:
+  tmdbID: 37135
+---
+# Toy Story 2 (1999)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "toy-story-2"
+spec:
+  tmdbID: 863
+---
+# eXistenZ (1999)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "existenz"
+spec:
+  tmdbID: 1946
+---
+# American Psycho (2000)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "american-psycho"
+spec:
+  tmdbID: 1359
+---
+# Battle Royale (2000)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "battle-royale"
+spec:
+  tmdbID: 3176
+---
+# Billy Elliot (2000)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "billy-elliot"
+spec:
+  tmdbID: 71
+---
+# Chicken Run (2000)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "chicken-run"
+spec:
+  tmdbID: 7443
+---
+# Gladiator (2000)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "gladiator"
+spec:
+  tmdbID: 98
+---
+# In the Mood for Love (2000)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "in-the-mood-for-love"
+spec:
+  tmdbID: 843
+---
+# Incassable (2000)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "incassable"
+spec:
+  tmdbID: 9741
+---
+# Kuzco, l'empereur mégalo (2000)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "kuzco-l-empereur-megalo"
+spec:
+  tmdbID: 11688
+---
+# Memento (2000)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "memento"
+spec:
+  tmdbID: 77
+---
+# Requiem for a Dream (2000)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "requiem-for-a-dream"
+spec:
+  tmdbID: 641
+---
+# Seul au monde (2000)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "seul-au-monde"
+spec:
+  tmdbID: 8358
+---
+# Snatch, tu braques ou tu raques (2000)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "snatch"
+spec:
+  tmdbID: 107
+---
+# Virgin Suicides (2000)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "virgin-suicides"
+spec:
+  tmdbID: 1443
+---
+# X-Men (2000)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "x-men"
+spec:
+  tmdbID: 36657
+---
+# A.I. Intelligence artificielle (2001)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "a-i-intelligence-artificielle"
+spec:
+  tmdbID: 644
+---
+# Donnie Darko (2001)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "donnie-darko"
+spec:
+  tmdbID: 141
+---
+# Harry Potter à l'école des sorciers (2001)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "harry-potter-1"
+spec:
+  tmdbID: 671
+---
+# Le Fabuleux Destin d'Amélie Poulain (2001)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "amelie-poulain"
+spec:
+  tmdbID: 194
+---
+# Le Seigneur des anneaux : La Communauté de l'anneau (2001)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "seigneur-des-anneaux-1-communaute-de-l-anneau"
+spec:
+  tmdbID: 120
+---
+# Le Voyage de Chihiro (2001)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "voyage-de-chihiro"
+spec:
+  tmdbID: 129
+---
+# Les Autres (2001)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-autres"
+spec:
+  tmdbID: 1933
+---
+# Monstres & Cie (2001)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "monstres-et-cie"
+spec:
+  tmdbID: 585
+---
+# Mulholland Drive (2001)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "mulholland-drive"
+spec:
+  tmdbID: 1018
+---
+# Ocean's Eleven (2001)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "ocean-s-eleven"
+spec:
+  tmdbID: 161
+---
+# Shrek (2001)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "shrek"
+spec:
+  tmdbID: 808
+---
+# 28 Jours plus tard (2002)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "28-jours-plus-tard"
+spec:
+  tmdbID: 170
+---
+# 8 Mile (2002)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "8-mile"
+spec:
+  tmdbID: 65
+---
+# Arrête-moi si tu peux (2002)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "arrete-moi-si-tu-peux"
+spec:
+  tmdbID: 640
+---
+# Astérix & Obélix : Mission Cléopâtre (2002)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "asterix-mission-cleopatre"
+spec:
+  tmdbID: 2899
+---
+# Gangs of New York (2002)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "gangs-of-new-york"
+spec:
+  tmdbID: 3131
+---
+# Harry Potter et la Chambre des secrets (2002)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "harry-potter-2"
+spec:
+  tmdbID: 672
+---
+# L'Âge de glace (2002)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "l-age-de-glace"
+spec:
+  tmdbID: 425
+---
+# La Cité de Dieu (2002)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-cite-de-dieu"
+spec:
+  tmdbID: 598
+---
+# Le Pianiste (2002)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-pianiste"
+spec:
+  tmdbID: 423
+---
+# Le Seigneur des anneaux : Les Deux Tours (2002)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "seigneur-des-anneaux-2-deux-tours"
+spec:
+  tmdbID: 121
+---
+# Lilo et Stitch (2002)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "lilo-et-stitch"
+spec:
+  tmdbID: 11544
+---
+# Minority Report (2002)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "minority-report"
+spec:
+  tmdbID: 180
+---
+# Spider (2002)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "spider"
+spec:
+  tmdbID: 9613
+---
+# Spider-Man (2002)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "spider-man"
+spec:
+  tmdbID: 557
+---
+# Star Wars, épisode II - L'Attaque des clones (2002)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "star-wars-episode-2"
+spec:
+  tmdbID: 1894
+---
+# Big Fish (2003)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "big-fish"
+spec:
+  tmdbID: 587
+---
+# Bruce tout-puissant (2003)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "bruce-tout-puissant"
+spec:
+  tmdbID: 310
+---
+# Dogville (2003)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "dogville"
+spec:
+  tmdbID: 553
+---
+# Good Bye Lenin ! (2003)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "good-bye-lenin"
+spec:
+  tmdbID: 338
+---
+# Kill Bill : Volume 1 (2003)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "kill-bill-1"
+spec:
+  tmdbID: 24
+---
+# Le Monde de Nemo (2003)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-monde-de-nemo"
+spec:
+  tmdbID: 12
+---
+# Le Seigneur des anneaux : Le Retour du roi (2003)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "seigneur-des-anneaux-3-retour-du-roi"
+spec:
+  tmdbID: 122
+---
+# Lost in Translation (2003)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "lost-in-translation"
+spec:
+  tmdbID: 153
+---
+# Matrix Reloaded (2003)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "matrix-reloaded"
+spec:
+  tmdbID: 604
+---
+# Matrix Revolutions (2003)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "matrix-revolutions"
+spec:
+  tmdbID: 605
+---
+# Memories of Murder (2003)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "memories-of-murder"
+spec:
+  tmdbID: 11423
+---
+# Old Boy (2003)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "old-boy"
+spec:
+  tmdbID: 670
+---
+# Pirates des Caraïbes : La Malédiction du Black Pearl (2003)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "pirates-des-caraibes-1"
+spec:
+  tmdbID: 22
+---
+# X-Men 2 (2003)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "x-men-2"
+spec:
+  tmdbID: 36658
+---
+# Eternal Sunshine of the Spotless Mind (2004)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "eternal-sunshine"
+spec:
+  tmdbID: 38
+---
+# Harry Potter et le Prisonnier d'Azkaban (2004)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "harry-potter-3"
+spec:
+  tmdbID: 673
+---
+# I, Robot (2004)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "i-robot"
+spec:
+  tmdbID: 2048
+---
+# Kill Bill : Volume 2 (2004)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "kill-bill-2"
+spec:
+  tmdbID: 393
+---
+# L'Effet papillon (2004)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "l-effet-papillon"
+spec:
+  tmdbID: 1954
+---
+# Le Château ambulant (2004)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-chateau-ambulant"
+spec:
+  tmdbID: 4935
+---
+# Les Indestructibles (2004)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-indestructibles"
+spec:
+  tmdbID: 9806
+---
+# Million Dollar Baby (2004)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "million-dollar-baby"
+spec:
+  tmdbID: 70
+---
+# Saw (2004)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "saw"
+spec:
+  tmdbID: 176
+---
+# Shaun of the Dead (2004)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "shaun-of-the-dead"
+spec:
+  tmdbID: 747
+---
+# Shrek 2 (2004)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "shrek-2"
+spec:
+  tmdbID: 809
+---
+# Spider-Man 2 (2004)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "spider-man-2"
+spec:
+  tmdbID: 558
+---
+# The Machinist (2004)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "the-machinist"
+spec:
+  tmdbID: 4553
+---
+# Troie (2004)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "troie"
+spec:
+  tmdbID: 652
+---
+# Batman Begins (2005)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "batman-begins"
+spec:
+  tmdbID: 272
+---
+# Brice de Nice (2005)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "brice-de-nice"
+spec:
+  tmdbID: 17350
+---
+# Charlie et la Chocolaterie (2005)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "charlie-et-la-chocolaterie"
+spec:
+  tmdbID: 118
+---
+# Harry Potter et la Coupe de feu (2005)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "harry-potter-4"
+spec:
+  tmdbID: 674
+---
+# King Kong (2005)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "king-kong"
+spec:
+  tmdbID: 254
+---
+# La Guerre des mondes (2005)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-guerre-des-mondes"
+spec:
+  tmdbID: 74
+---
+# Le Monde de Narnia : Le Lion, la sorcière blanche et l'armoire magique (2005)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-monde-de-narnia-le-lion-la-sorciere-blanche-et-l-armoire"
+spec:
+  tmdbID: 411
+---
+# Les Noces funèbres (2005)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-noces-funebres"
+spec:
+  tmdbID: 3933
+---
+# Lord of War (2005)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "lord-of-war"
+spec:
+  tmdbID: 1830
+---
+# Match Point (2005)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "match-point"
+spec:
+  tmdbID: 116
+---
+# Mr. & Mrs. Smith (2005)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "mr-mrs-smith"
+spec:
+  tmdbID: 787
+---
+# Sin City (2005)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "sin-city"
+spec:
+  tmdbID: 187
+---
+# Star Wars, épisode III - La Revanche des Sith (2005)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "star-wars-episode-3"
+spec:
+  tmdbID: 1895
+---
+# Casino Royale (2006)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "casino-royale"
+spec:
+  tmdbID: 36557
+---
+# Da Vinci Code (2006)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "da-vinci-code"
+spec:
+  tmdbID: 591
+---
+# La Vie des autres (2006)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-vie-des-autres"
+spec:
+  tmdbID: 582
+---
+# Le Diable s'habille en Prada (2006)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-diable-s-habille-en-prada"
+spec:
+  tmdbID: 350
+---
+# Le Labyrinthe de Pan (2006)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-labyrinthe-de-pan"
+spec:
+  tmdbID: 1417
+---
+# Le Prestige (2006)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-prestige"
+spec:
+  tmdbID: 1124
+---
+# Les Fils de l'homme (2006)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-fils-de-l-homme"
+spec:
+  tmdbID: 9693
+---
+# Les Infiltrés (2006)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-infiltres"
+spec:
+  tmdbID: 1422
+---
+# Little Miss Sunshine (2006)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "little-miss-sunshine"
+spec:
+  tmdbID: 773
+---
+# Paprika (2006)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "paprika"
+spec:
+  tmdbID: 4977
+---
+# Pirates des Caraïbes : Le Secret du coffre maudit (2006)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "pirates-des-caraibes-le-secret-du-coffre-maudit"
+spec:
+  tmdbID: 58
+---
+# The Fountain (2006)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "the-fountain"
+spec:
+  tmdbID: 1381
+---
+# V pour Vendetta (2006)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "v-pour-vendetta"
+spec:
+  tmdbID: 752
+---
+# Boulevard de la mort (2007)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "boulevard-de-la-mort"
+spec:
+  tmdbID: 1991
+---
+# Harry Potter et l'Ordre du Phénix (2007)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "harry-potter-5"
+spec:
+  tmdbID: 675
+---
+# Hot Fuzz (2007)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "hot-fuzz"
+spec:
+  tmdbID: 4638
+---
+# Into the Wild (2007)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "into-the-wild"
+spec:
+  tmdbID: 5915
+---
+# Je suis une légende (2007)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "je-suis-une-legende"
+spec:
+  tmdbID: 6479
+---
+# Les Simpson, le film (2007)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-simpson-le-film"
+spec:
+  tmdbID: 35
+---
+# No Country for Old Men (2007)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "no-country-for-old-men"
+spec:
+  tmdbID: 6977
+---
+# Pirates des Caraïbes : Jusqu'au bout du monde (2007)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "pirates-des-caraibes-jusqu-au-bout-du-monde"
+spec:
+  tmdbID: 285
+---
+# Ratatouille (2007)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "ratatouille"
+spec:
+  tmdbID: 2062
+---
+# There Will Be Blood (2007)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "there-will-be-blood"
+spec:
+  tmdbID: 7345
+---
+# Zodiac (2007)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "zodiac"
+spec:
+  tmdbID: 1949
+---
+# Bienvenue chez les Ch'tis (2008)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "bienvenue-chez-les-chtis"
+spec:
+  tmdbID: 8265
+---
+# Burn After Reading (2008)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "burn-after-reading"
+spec:
+  tmdbID: 4944
+---
+# Gran Torino (2008)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "gran-torino"
+spec:
+  tmdbID: 13223
+---
+# Iron Man (2008)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "iron-man"
+spec:
+  tmdbID: 1726
+---
+# Kung Fu Panda (2008)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "kung-fu-panda"
+spec:
+  tmdbID: 9502
+---
+# L'Étrange Histoire de Benjamin Button (2008)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "benjamin-button"
+spec:
+  tmdbID: 4922
+---
+# La Vague (2008)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-vague"
+spec:
+  tmdbID: 7735
+---
+# Ponyo sur la falaise (2008)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "ponyo-sur-la-falaise"
+spec:
+  tmdbID: 12429
+---
+# Slumdog Millionaire (2008)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "slumdog-millionaire"
+spec:
+  tmdbID: 12405
+---
+# Taken (2008)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "taken"
+spec:
+  tmdbID: 8681
+---
+# The Dark Knight : Le Chevalier noir (2008)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "the-dark-knight"
+spec:
+  tmdbID: 155
+---
+# The Fall (2008)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "the-fall"
+spec:
+  tmdbID: 14784
+---
+# WALL·E (2008)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "wall-e"
+spec:
+  tmdbID: 10681
+---
+# (500) jours ensemble (2009)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "500-jours-ensemble"
+spec:
+  tmdbID: 19913
+---
+# Avatar (2009)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "avatar"
+spec:
+  tmdbID: 19995
+---
+# Bienvenue à Zombieland (2009)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "bienvenue-a-zombieland"
+spec:
+  tmdbID: 19908
+---
+# District 9 (2009)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "district-9"
+spec:
+  tmdbID: 17654
+---
+# Fantastic Mr. Fox (2009)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "fantastic-mr-fox"
+spec:
+  tmdbID: 10315
+---
+# Good Morning England (2009)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "good-morning-england"
+spec:
+  tmdbID: 18947
+---
+# Harry Potter et le Prince de sang-mêlé (2009)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "harry-potter-6"
+spec:
+  tmdbID: 767
+---
+# Inglourious Basterds (2009)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "inglourious-basterds"
+spec:
+  tmdbID: 16869
+---
+# Invictus (2009)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "invictus"
+spec:
+  tmdbID: 22954
+---
+# Là-haut (2009)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-haut"
+spec:
+  tmdbID: 14160
+---
+# Mr. Nobody (2009)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "mr-nobody"
+spec:
+  tmdbID: 31011
+---
+# Sherlock Holmes (2009)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "sherlock-holmes"
+spec:
+  tmdbID: 10528
+---
+# Very Bad Trip (2009)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "very-bad-trip"
+spec:
+  tmdbID: 18785
+---
+# Watchmen : Les Gardiens (2009)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "watchmen-les-gardiens"
+spec:
+  tmdbID: 13183
+---
+# Alice au Pays des Merveilles (2010)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "alice-au-pays-des-merveilles"
+spec:
+  tmdbID: 12155
+---
+# Black Swan (2010)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "black-swan"
+spec:
+  tmdbID: 44214
+---
+# Dragons (2010)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "dragons"
+spec:
+  tmdbID: 10191
+---
+# Harry Potter et les Reliques de la Mort - 1ère partie (2010)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "harry-potter-7-partie-1"
+spec:
+  tmdbID: 12444
+---
+# Inception (2010)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "inception"
+spec:
+  tmdbID: 27205
+---
+# Kick-Ass (2010)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "kick-ass"
+spec:
+  tmdbID: 23483
+---
+# Le Discours d'un roi (2010)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-discours-d-un-roi"
+spec:
+  tmdbID: 45269
+---
+# Moi, moche et méchant (2010)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "moi-moche-et-mechant"
+spec:
+  tmdbID: 20352
+---
+# Raiponce (2010)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "raiponce"
+spec:
+  tmdbID: 38757
+---
+# Scott Pilgrim (2010)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "scott-pilgrim"
+spec:
+  tmdbID: 22538
+---
+# Shutter Island (2010)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "shutter-island"
+spec:
+  tmdbID: 11324
+---
+# The Social Network (2010)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "the-social-network"
+spec:
+  tmdbID: 37799
+---
+# Toy Story 3 (2010)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "toy-story-3"
+spec:
+  tmdbID: 10193
+---
+# Captain America : First Avenger (2011)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "captain-america-first-avenger"
+spec:
+  tmdbID: 1771
+---
+# Drive (2011)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "drive"
+spec:
+  tmdbID: 64690
+---
+# Harry Potter et les Reliques de la Mort - 2ème partie (2011)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "harry-potter-7-partie-2"
+spec:
+  tmdbID: 12445
+---
+# Intouchables (2011)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "intouchables"
+spec:
+  tmdbID: 77338
+---
+# Melancholia (2011)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "melancholia"
+spec:
+  tmdbID: 62215
+---
+# Polisse (2011)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "polisse"
+spec:
+  tmdbID: 71157
+---
+# Sucker Punch (2011)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "sucker-punch"
+spec:
+  tmdbID: 23629
+---
+# Super 8 (2011)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "super-8"
+spec:
+  tmdbID: 37686
+---
+# The Artist (2011)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "the-artist"
+spec:
+  tmdbID: 74643
+---
+# The Tree of Life (2011)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "the-tree-of-life"
+spec:
+  tmdbID: 8967
+---
+# Thor (2011)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "thor"
+spec:
+  tmdbID: 10195
+---
+# Avengers (2012)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "avengers"
+spec:
+  tmdbID: 24428
+---
+# Cloud Atlas (2012)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "cloud-atlas"
+spec:
+  tmdbID: 83542
+---
+# Django Unchained (2012)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "django-unchained"
+spec:
+  tmdbID: 68718
+---
+# Happiness Therapy (2012)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "happiness-therapy"
+spec:
+  tmdbID: 82693
+---
+# Hunger Games (2012)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "hunger-games"
+spec:
+  tmdbID: 70160
+---
+# La Chasse (2012)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-chasse"
+spec:
+  tmdbID: 103663
+---
+# Le Hobbit : Un voyage inattendu (2012)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-hobbit-1"
+spec:
+  tmdbID: 49051
+---
+# Moonrise Kingdom (2012)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "moonrise-kingdom"
+spec:
+  tmdbID: 83666
+---
+# Prometheus (2012)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "prometheus"
+spec:
+  tmdbID: 70981
+---
+# Skyfall (2012)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "skyfall"
+spec:
+  tmdbID: 37724
+---
+# The Amazing Spider-Man (2012)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "the-amazing-spider-man"
+spec:
+  tmdbID: 1930
+---
+# The Dark Knight Rises (2012)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "the-dark-knight-rises"
+spec:
+  tmdbID: 49026
+---
+# 12 Years a Slave (2013)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "12-years-a-slave"
+spec:
+  tmdbID: 76203
+---
+# Dallas Buyers Club (2013)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "dallas-buyers-club"
+spec:
+  tmdbID: 152532
+---
+# Gatsby le Magnifique (2013)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "gatsby-le-magnifique"
+spec:
+  tmdbID: 64682
+---
+# Gravity (2013)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "gravity"
+spec:
+  tmdbID: 49047
+---
+# Her (2013)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "her"
+spec:
+  tmdbID: 152601
+---
+# Hunger Games : L'Embrasement (2013)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "hunger-games-l-embrasement"
+spec:
+  tmdbID: 101299
+---
+# La Reine des neiges (2013)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-reine-des-neiges"
+spec:
+  tmdbID: 109445
+---
+# La Vie d'Adèle - Chapitres 1 et 2 (2013)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-vie-d-adele"
+spec:
+  tmdbID: 152584
+---
+# La Vie rêvée de Walter Mitty (2013)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-vie-revee-de-walter-mitty"
+spec:
+  tmdbID: 116745
+---
+# Le Hobbit : La Désolation de Smaug (2013)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-hobbit-2"
+spec:
+  tmdbID: 57158
+---
+# Le Loup de Wall Street (2013)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-loup-de-wall-street"
+spec:
+  tmdbID: 106646
+---
+# Le Majordome (2013)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-majordome"
+spec:
+  tmdbID: 132363
+---
+# Le Vent se lève (2013)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-vent-se-leve"
+spec:
+  tmdbID: 149870
+---
+# Man of Steel (2013)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "man-of-steel"
+spec:
+  tmdbID: 49521
+---
+# Mud - Sur les rives du Mississippi (2013)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "mud-sur-les-rives-du-mississippi"
+spec:
+  tmdbID: 103731
+---
+# Pacific Rim (2013)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "pacific-rim"
+spec:
+  tmdbID: 68726
+---
+# Prisoners (2013)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "prisoners"
+spec:
+  tmdbID: 146233
+---
+# Snowpiercer : Le Transperceneige (2013)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "snowpiercer"
+spec:
+  tmdbID: 110415
+---
+# World War Z (2013)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "world-war-z"
+spec:
+  tmdbID: 72190
+---
+# Birdman (2014)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "birdman"
+spec:
+  tmdbID: 194662
+---
+# Captain America : Le Soldat de l'hiver (2014)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "captain-america-le-soldat-de-l-hiver"
+spec:
+  tmdbID: 100402
+---
+# Edge of Tomorrow (2014)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "edge-of-tomorrow"
+spec:
+  tmdbID: 137113
+---
+# Enemy (2014)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "enemy"
+spec:
+  tmdbID: 181886
+---
+# Gone Girl (2014)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "gone-girl"
+spec:
+  tmdbID: 210577
+---
+# Hunger Games : La Révolte, partie 1 (2014)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "hunger-games-la-revolte-partie-1"
+spec:
+  tmdbID: 131631
+---
+# Imitation game (2014)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "imitation-game"
+spec:
+  tmdbID: 205596
+---
+# Interstellar (2014)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "interstellar"
+spec:
+  tmdbID: 157336
+---
+# Le Hobbit : La Bataille des cinq armées (2014)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-hobbit-la-bataille-des-cinq-armees"
+spec:
+  tmdbID: 122917
+---
+# Le Labyrinthe (2014)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-labyrinthe"
+spec:
+  tmdbID: 198663
+---
+# Les Gardiens de la Galaxie (2014)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-gardiens-de-la-galaxie"
+spec:
+  tmdbID: 118340
+---
+# Lucy (2014)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "lucy"
+spec:
+  tmdbID: 240832
+---
+# Mommy (2014)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "mommy"
+spec:
+  tmdbID: 265177
+---
+# Night Call (2014)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "night-call"
+spec:
+  tmdbID: 242582
+---
+# Paddington (2014)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "paddington"
+spec:
+  tmdbID: 116149
+---
+# The Grand Budapest Hotel (2014)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "the-grand-budapest-hotel"
+spec:
+  tmdbID: 120467
+---
+# The Voices (2014)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "the-voices"
+spec:
+  tmdbID: 244458
+---
+# Whiplash (2014)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "whiplash"
+spec:
+  tmdbID: 244786
+---
+# X-Men : Days of Future Past (2014)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "x-men-days-of-future-past"
+spec:
+  tmdbID: 127585
+---
+# Ant-Man (2015)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "ant-man"
+spec:
+  tmdbID: 102899
+---
+# Ex Machina (2015)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "ex-machina"
+spec:
+  tmdbID: 264660
+---
+# Kingsman : Services secrets (2015)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "kingsman"
+spec:
+  tmdbID: 207703
+---
+# Les Huit Salopards (2015)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-huit-salopards"
+spec:
+  tmdbID: 273248
+---
+# Mad Max : Fury Road (2015)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "mad-max-fury-road"
+spec:
+  tmdbID: 76341
+---
+# Room (2015)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "room"
+spec:
+  tmdbID: 264644
+---
+# Seul sur Mars (2015)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "seul-sur-mars"
+spec:
+  tmdbID: 286217
+---
+# The Revenant (2015)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "the-revenant"
+spec:
+  tmdbID: 281957
+---
+# Vice-versa (2015)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "vice-versa"
+spec:
+  tmdbID: 150540
+---
+# Brimstone (2016)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "brimstone"
+spec:
+  tmdbID: 324560
+---
+# Captain Fantastic (2016)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "captain-fantastic"
+spec:
+  tmdbID: 334533
+---
+# Deadpool (2016)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "deadpool"
+spec:
+  tmdbID: 293660
+---
+# Demolition (2016)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "demolition"
+spec:
+  tmdbID: 303991
+---
+# Dernier train pour Busan (2016)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "dernier-train-pour-busan"
+spec:
+  tmdbID: 396535
+---
+# Doctor Strange (2016)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "doctor-strange"
+spec:
+  tmdbID: 284052
+---
+# La La Land (2016)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-la-land"
+spec:
+  tmdbID: 313369
+---
+# Les Animaux Fantastiques (2016)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-animaux-fantastiques"
+spec:
+  tmdbID: 259316
+---
+# Mademoiselle (2016)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "mademoiselle"
+spec:
+  tmdbID: 290098
+---
+# Moonlight (2016)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "moonlight"
+spec:
+  tmdbID: 376867
+---
+# Nocturnal Animals (2016)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "nocturnal-animals"
+spec:
+  tmdbID: 340666
+---
+# Premier Contact (2016)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "premier-contact"
+spec:
+  tmdbID: 329865
+---
+# Rogue One : A Star Wars Story (2016)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "rogue-one-a-star-wars-story"
+spec:
+  tmdbID: 330459
+---
+# Suicide Squad (2016)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "suicide-squad"
+spec:
+  tmdbID: 297761
+---
+# Swiss Army Man (2016)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "swiss-army-man"
+spec:
+  tmdbID: 347031
+---
+# Your Name. (2016)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "your-name"
+spec:
+  tmdbID: 372058
+---
+# Zootopie (2016)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "zootopie"
+spec:
+  tmdbID: 269149
+---
+# 3 Billboards : Les Panneaux de la vengeance (2017)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "3-billboards-les-panneaux-de-la-vengeance"
+spec:
+  tmdbID: 359940
+---
+# Baby Driver (2017)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "baby-driver"
+spec:
+  tmdbID: 339403
+---
+# Blade Runner 2049 (2017)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "blade-runner-2049"
+spec:
+  tmdbID: 335984
+---
+# Coco (2017)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "coco"
+spec:
+  tmdbID: 354912
+---
+# Dunkerque (2017)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "dunkerque"
+spec:
+  tmdbID: 374720
+---
+# Get Out (2017)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "get-out"
+spec:
+  tmdbID: 419430
+---
+# Grave (2017)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "grave"
+spec:
+  tmdbID: 393519
+---
+# La Forme de l'eau (2017)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-forme-de-l-eau"
+spec:
+  tmdbID: 399055
+---
+# Les Gardiens de la Galaxie Vol. 2 (2017)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-gardiens-de-la-galaxie-vol-2"
+spec:
+  tmdbID: 283995
+---
+# Logan (2017)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "logan"
+spec:
+  tmdbID: 263115
+---
+# Okja (2017)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "okja"
+spec:
+  tmdbID: 387426
+---
+# Split (2017)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "split"
+spec:
+  tmdbID: 381288
+---
+# mother ! (2017)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "mother"
+spec:
+  tmdbID: 381283
+---
+# Avengers : Infinity War (2018)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "avengers-infinity-war"
+spec:
+  tmdbID: 299536
+---
+# Black Panther (2018)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "black-panther"
+spec:
+  tmdbID: 284054
+---
+# Bohemian Rhapsody (2018)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "bohemian-rhapsody"
+spec:
+  tmdbID: 424694
+---
+# Green Book : Sur les routes du Sud (2018)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "green-book-sur-les-routes-du-sud"
+spec:
+  tmdbID: 490132
+---
+# Les Indestructibles 2 (2018)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "les-indestructibles-2"
+spec:
+  tmdbID: 260513
+---
+# Ready Player One (2018)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "ready-player-one"
+spec:
+  tmdbID: 333339
+---
+# Spider-Man : New Generation (2018)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "spider-man-new-generation"
+spec:
+  tmdbID: 324857
+---
+# 1917 (2019)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "film-1917"
+spec:
+  tmdbID: 530915
+---
+# 7. Koğuştaki Mucize (2019)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "miracle-in-cell-no-7"
+spec:
+  tmdbID: 637920
+---
+# Avengers : Endgame (2019)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "avengers-endgame"
+spec:
+  tmdbID: 299534
+---
+# Joker (2019)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "joker"
+spec:
+  tmdbID: 475557
+---
+# Le Mans 66 (2019)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-mans-66"
+spec:
+  tmdbID: 359724
+---
+# Midsommar (2019)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "midsommar"
+spec:
+  tmdbID: 530385
+---
+# Once Upon a Time in... Hollywood (2019)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "once-upon-a-time-in-hollywood"
+spec:
+  tmdbID: 466272
+---
+# Parasite (2019)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "parasite"
+spec:
+  tmdbID: 496243
+---
+# À couteaux tirés (2019)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "a-couteaux-tires"
+spec:
+  tmdbID: 546554
+---
+# Tenet (2020)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "tenet"
+spec:
+  tmdbID: 577922
+---
+# The Father (2020)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "the-father"
+spec:
+  tmdbID: 600354
+---
+# Dune (2021)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "dune"
+spec:
+  tmdbID: 438631
+---
+# Everything Everywhere All at Once (2022)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "everything-everywhere-all-at-once"
+spec:
+  tmdbID: 545611
+---
+# La Jeune fille et les paysans (2023)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "la-jeune-fille-et-les-paysans"
+spec:
+  tmdbID: 734002
+---
+# Oppenheimer (2023)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "oppenheimer"
+spec:
+  tmdbID: 872585
+---
+# Spider-Man : Across the Spider-Verse (2023)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "spider-man-across-the-spider-verse"
+spec:
+  tmdbID: 569094
+---
+# Dune : Deuxième partie (2024)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "dune-deuxieme-partie"
+spec:
+  tmdbID: 693134
+---
+# Furiosa — Une saga Mad Max (2024)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "furiosa-une-saga-mad-max"
+spec:
+  tmdbID: 786892
+---
+# Le Robot sauvage (2024)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "le-robot-sauvage"
+spec:
+  tmdbID: 1184918
+---
+# Sinners (2025)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "sinners"
+spec:
+  tmdbID: 1233413
+---
+# Une Bataille après l'autre (2025)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "une-bataille-apres-l-autre"
+spec:
+  tmdbID: 1054867
+---
+# Dune : Troisième partie (2026)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "dune-troisieme-partie"
+spec:
+  tmdbID: 1170608
+---
+# L'Odyssée (2026)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "l-odyssee"
+spec:
+  tmdbID: 1368337
+---
+# Projet Dernière Chance (2026)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "projet-derniere-chance"
+spec:
+  tmdbID: 687163

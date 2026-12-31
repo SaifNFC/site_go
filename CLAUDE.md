@@ -103,6 +103,7 @@ Objectifs pédagogiques du projet (à garder en tête pour les suggestions) :
 │   │   ├── filmsync-crd.yaml            # CustomResourceDefinition FilmSync
 │   │   ├── operator-rbac.yaml           # ServiceAccount + ClusterRole + ClusterRoleBinding
 │   │   ├── filmsync-operator-deployment.yaml
+│   │   ├── films.yaml                   # sauvegarde du catalogue, un FilmSync par film (pas appliquée par make k8s-apply, à compléter à la main)
 │   │   └── filmsync-sample.yaml         # CR d'exemple pour tester (pas appliquée par make k8s-apply)
 │   └── docker-compose.yml   # services api + tmdb-sync
 ├── ansible/
