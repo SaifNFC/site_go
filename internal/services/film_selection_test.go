@@ -238,3 +238,14 @@ func TestMemeRealisateur(t *testing.T) {
 		t.Errorf("même esprit = %v, attendu %v", got, want)
 	}
 }
+
+func TestMemeSaga_PrometheusEtAlien(t *testing.T) {
+	films := []models.Film{
+		{ID: 1, TMDBID: 348, Saga: "Alien"},
+		{ID: 2, TMDBID: 679, Saga: "Alien"},
+		{ID: 3, TMDBID: 70981, Saga: "Prometheus"},
+	}
+	if got, want := ids(MemeSaga(films, films[2])), []uint{1, 2}; !slices.Equal(got, want) {
+		t.Errorf("films = %v, attendu %v", got, want)
+	}
+}

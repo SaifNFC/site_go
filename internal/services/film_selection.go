@@ -69,6 +69,10 @@ var sagasCorrigees = map[int]string{
 	49051:  "Le Seigneur des anneaux - Saga",
 	57158:  "Le Seigneur des anneaux - Saga",
 	122917: "Le Seigneur des anneaux - Saga",
+	// Prometheus : préquelle hors de la saga Alien chez TMDB.
+	348:   "Alien - Saga",
+	679:   "Alien - Saga",
+	70981: "Alien - Saga",
 }
 
 func saga(f models.Film) string {
