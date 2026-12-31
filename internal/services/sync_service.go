@@ -24,6 +24,14 @@ var genresPrincipaux = map[int]string{
 	805:    "Horreur",         // Rosemary's Baby
 	4232:   "Horreur",         // Scream
 	272:    "Action",          // Batman Begins
+	597:    "Romance",         // Titanic
+	289:    "Romance",         // Casablanca
+	770:    "Romance",         // Autant en emporte le vent
+	843:    "Romance",         // In the Mood for Love
+	76:     "Romance",         // Before Sunrise
+	88:     "Romance",         // Dirty Dancing
+	639:    "Romance",         // Quand Harry rencontre Sally
+	313369: "Romance",         // La La Land
 	// Animation pour adultes : classée selon son sujet.
 	149:   "Science-Fiction", // Akira
 	9323:  "Science-Fiction", // Ghost in the Shell
