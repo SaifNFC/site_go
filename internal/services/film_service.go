@@ -2,6 +2,7 @@ package services
 
 import (
 	"errors"
+	"slices"
 	"time"
 
 	"demo/internal/models"
@@ -21,7 +22,7 @@ type FilmService struct {
 }
 
 func NewFilmService(filmRepo *repository.FilmRepository) *FilmService {
-	return &FilmService{filmRepo: filmRepo, cache: &cacheFilms{charger: filmRepo.FindAllSorted}}
+	return &FilmService{filmRepo: filmRepo, cache: &cacheFilms{version: filmRepo.Version, charger: filmRepo.FindAllSorted}}
 }
 
 func (s *FilmService) Create(film *models.Film) error {
@@ -51,9 +52,22 @@ func (s *FilmService) List(page, limit int) ([]models.Film, int64, error) {
 }
 
 // Catalogue renvoie tous les films, triés par année puis par titre, avec jusqu'à
-// dureeCache de retard sur la base.
+// delaiVerif de retard sur la base.
 func (s *FilmService) Catalogue() ([]models.Film, error) {
 	return s.cache.lire(time.Now())
+}
+
+// GetDuCatalogue cherche le film dans le catalogue en mémoire, puis en base s'il a été
+// ajouté depuis : une fiche s'affiche même si la base ne répond plus.
+func (s *FilmService) GetDuCatalogue(id uint) (*models.Film, error) {
+	films, err := s.Catalogue()
+	if err != nil {
+		return nil, err
+	}
+	if i := slices.IndexFunc(films, func(f models.Film) bool { return f.ID == id }); i >= 0 {
+		return &films[i], nil
+	}
+	return s.Get(id)
 }
 
 func (s *FilmService) Update(film *models.Film) error {

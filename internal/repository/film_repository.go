@@ -72,6 +72,18 @@ func (r *FilmRepository) FindAllSorted() ([]models.Film, error) {
 	return films, nil
 }
 
+// Version renvoie une empreinte de la table, quelques octets au lieu de tout le catalogue.
+// PostgreSQL change xmin (la transaction qui a écrit la ligne) à chaque ajout ou
+// modification ; le nombre de lignes et la somme suivent aussi les suppressions.
+func (r *FilmRepository) Version() (string, error) {
+	var version string
+	err := r.db.Raw("SELECT count(*) || '-' || coalesce(sum(xmin::text::bigint), 0) FROM films").Scan(&version).Error
+	if err != nil {
+		return "", fmt.Errorf("version du catalogue: %w", err)
+	}
+	return version, nil
+}
+
 func (r *FilmRepository) Update(film *models.Film) error {
 	if err := r.db.Save(film).Error; err != nil {
 		return fmt.Errorf("mise à jour film: %w", err)

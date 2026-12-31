@@ -72,7 +72,7 @@ func (h *PageHandler) FilmDetail(c *gin.Context) {
 		return
 	}
 
-	film, err := h.filmService.Get(uint(id))
+	film, err := h.filmService.GetDuCatalogue(uint(id))
 	if err != nil {
 		if errors.Is(err, repository.ErrFilmNotFound) {
 			c.Header("Content-Type", "text/html; charset=utf-8")
