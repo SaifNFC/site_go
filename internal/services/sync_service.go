@@ -38,11 +38,13 @@ var genresPrincipaux = map[int]string{
 	1946:   "Science-Fiction", // eXistenZ
 	644:    "Science-Fiction", // A.I. Intelligence artificielle
 	6114:   "Horreur",         // Dracula (1992)
+	1700:   "Thriller",        // Misery
 	// Animation pour adultes : classée selon son sujet.
 	149:    "Science-Fiction", // Akira
 	9323:   "Science-Fiction", // Ghost in the Shell
 	12477:  "Drame",           // Le Tombeau des lucioles
 	4977:   "Science-Fiction", // Paprika
+	10494:  "Thriller",        // Perfect Blue
 	16306:  "Science-Fiction", // La Planète sauvage
 	734002: "Drame",           // La Jeune Fille et les paysans
 }
