@@ -100,7 +100,8 @@ const minCommuns = 2
 //
 // Le total est multiplié par le nombre de points communs (minCommuns au moins), puis
 // par proximiteGenres : un thème rare suffirait sinon à rapprocher Le Parrain
-// d'Edward aux mains d'argent.
+// d'Edward aux mains d'argent. S'ajoutent le pays (poidsPays) et l'époque
+// (proximiteEpoque).
 func MemeEsprit(films []models.Film, film models.Film, max int) []models.Film {
 	frequence := make(map[trait]int)
 	traitsParFilm := make([]map[trait]bool, len(films))
@@ -108,6 +109,13 @@ func MemeEsprit(films []models.Film, film models.Film, max int) []models.Film {
 		traitsParFilm[i] = traits(f)
 		for t := range traitsParFilm[i] {
 			frequence[t]++
+		}
+	}
+
+	frequencePays := make(map[string]int)
+	for _, f := range films {
+		for _, p := range f.Pays {
+			frequencePays[p]++
 		}
 	}
 
@@ -129,7 +137,8 @@ func MemeEsprit(films []models.Film, film models.Film, max int) []models.Film {
 				communs++
 			}
 		}
-		score *= proximite * float64(communs)
+		score += poidsPays(frequencePays, len(films), film, f)
+		score *= proximite * float64(communs) * proximiteEpoque(film, f)
 		if communs >= minCommuns && score > 0 {
 			candidats = append(candidats, candidat{f, score})
 		}
@@ -171,6 +180,38 @@ func MemeEsprit(films []models.Film, film models.Film, max int) []models.Film {
 		}
 	}
 	return res
+}
+
+// genresPays liste les genres où le pays compte : l'humour, le polar et l'animation ont
+// un style propre à chaque pays.
+var genresPays = []string{genreAnimation, "Comédie", genrePolar}
+
+// poidsPays rapporte autant qu'un thème de même rareté si les deux films ont en commun un
+// pays et un genre de genresPays : partager la France rapproche beaucoup, partager les
+// États-Unis presque pas.
+func poidsPays(frequence map[string]int, total int, film, autre models.Film) float64 {
+	if !slices.ContainsFunc(genresPays, func(g string) bool {
+		return slices.Contains(film.Genres(), g) && slices.Contains(autre.Genres(), g)
+	}) {
+		return 0
+	}
+	poids := 0.0
+	for _, p := range film.Pays {
+		if slices.Contains(autre.Pays, p) {
+			poids = max(poids, math.Log(float64(total)/float64(frequence[p])))
+		}
+	}
+	return poids
+}
+
+// proximiteEpoque va de 1 (même année) à 0,6 (30 ans d'écart ou plus) : un vieux film très
+// proche peut encore être proposé.
+func proximiteEpoque(film, autre models.Film) float64 {
+	if film.Annee == 0 || autre.Annee == 0 {
+		return 1
+	}
+	ecart := min(max(film.Annee-autre.Annee, autre.Annee-film.Annee), 30)
+	return 1 - 0.4*float64(ecart)/30
 }
 
 // memePays renvoie les films d'un même pays et d'un même genre que film : genres les plus

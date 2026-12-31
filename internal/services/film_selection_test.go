@@ -177,3 +177,36 @@ func TestMemeEsprit_BiopicNeComptePas(t *testing.T) {
 		t.Errorf("film modifié : %v", film.Genres())
 	}
 }
+
+func TestMemeEsprit_Pays(t *testing.T) {
+	film := models.Film{ID: 1, GenrePrincipal: "Comédie", Themes: []string{"noël"}, Pays: []string{"FR"}}
+	films := []models.Film{
+		film,
+		{ID: 2, GenrePrincipal: "Comédie", Themes: []string{"noël"}, Pays: []string{"US"}},
+		{ID: 3, GenrePrincipal: "Comédie", Themes: []string{"noël"}, Pays: []string{"FR"}},
+		{ID: 4, GenrePrincipal: "Drame", Pays: []string{"US"}},
+	}
+	if got, want := ids(MemeEsprit(films, film, 2)), []uint{3, 2}; !slices.Equal(got, want) {
+		t.Errorf("comédie : films = %v, attendu %v", got, want)
+	}
+	// Le pays ne compte pas pour un western : l'ID départage.
+	for i := range films[:3] {
+		films[i].GenrePrincipal = "Western"
+	}
+	if got, want := ids(MemeEsprit(films, films[0], 2)), []uint{2, 3}; !slices.Equal(got, want) {
+		t.Errorf("western : films = %v, attendu %v", got, want)
+	}
+}
+
+func TestMemeEsprit_Epoque(t *testing.T) {
+	film := models.Film{ID: 1, GenrePrincipal: "Guerre", Themes: []string{"tranchée"}, Annee: 1995}
+	films := []models.Film{
+		film,
+		{ID: 2, GenrePrincipal: "Guerre", Themes: []string{"tranchée"}, Annee: 1957},
+		{ID: 3, GenrePrincipal: "Guerre", Themes: []string{"tranchée"}, Annee: 1998},
+		{ID: 4, GenrePrincipal: "Drame", Annee: 1995},
+	}
+	if got, want := ids(MemeEsprit(films, film, 2)), []uint{3, 2}; !slices.Equal(got, want) {
+		t.Errorf("films = %v, attendu %v", got, want)
+	}
+}
