@@ -34,10 +34,17 @@ var genresPrincipaux = map[int]string{
 	313369: "Romance",         // La La Land
 	2899:   "Comédie",         // Astérix & Obélix : Mission Cléopâtre
 	553:    "Drame",           // Dogville
+	841:    "Science-Fiction", // Dune (1984)
+	1946:   "Science-Fiction", // eXistenZ
+	644:    "Science-Fiction", // A.I. Intelligence artificielle
+	6114:   "Horreur",         // Dracula (1992)
 	// Animation pour adultes : classée selon son sujet.
-	149:   "Science-Fiction", // Akira
-	9323:  "Science-Fiction", // Ghost in the Shell
-	12477: "Drame",           // Le Tombeau des lucioles
+	149:    "Science-Fiction", // Akira
+	9323:   "Science-Fiction", // Ghost in the Shell
+	12477:  "Drame",           // Le Tombeau des lucioles
+	4977:   "Science-Fiction", // Paprika
+	16306:  "Science-Fiction", // La Planète sauvage
+	734002: "Drame",           // La Jeune Fille et les paysans
 }
 
 // genreAnimation passe en tête par défaut : TMDB classe La Belle et la Bête en Romance.
