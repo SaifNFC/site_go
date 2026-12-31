@@ -19,7 +19,7 @@ func TestCorrigerGenre(t *testing.T) {
 		{"comédie musicale garde Romance", 313369, []string{"Comédie", "Drame", "Romance"}, []string{"Comédie musicale", "Romance", "Comédie"}},
 		{"animation en premier", 10020, []string{"Romance", "Familial", "Animation", "Fantastique"}, []string{"Animation", "Romance", "Familial"}},
 		{"animation pour adultes", 149, []string{"Animation", "Science-Fiction", "Action"}, []string{"Science-Fiction", "Animation", "Action"}},
-		{"film non corrigé", 603, []string{"Action", "Science-Fiction"}, []string{"Action", "Science-Fiction"}},
+		{"film non corrigé", 1, []string{"Action", "Science-Fiction"}, []string{"Action", "Science-Fiction"}},
 	}
 	for _, c := range cas {
 		m := &tmdb.Movie{ID: c.id}
@@ -83,5 +83,13 @@ func TestCorrigerGenre_MagicienDOz(t *testing.T) {
 	}
 	if got, want := m.GenresSecondaires(), []string{"Comédie musicale", "Aventure"}; !slices.Equal(got, want) {
 		t.Errorf("secondaires = %v, attendu %v", got, want)
+	}
+}
+
+func TestCorrigerGenre_TopGunSansRomance(t *testing.T) {
+	m := &tmdb.Movie{ID: 744, Genres: []tmdb.Genre{{Name: "Action"}, {Name: "Drame"}, {Name: "Romance"}}}
+	corrigerGenre(m)
+	if got, want := m.GenresSecondaires(), []string{"Drame"}; m.GenrePrincipal() != "Action" || !slices.Equal(got, want) {
+		t.Errorf("genres = %v, attendu Action et Drame", m.Genres)
 	}
 }

@@ -52,6 +52,10 @@ var genresPrincipaux = map[int]string{
 	4638:   "Comédie",         // Hot Fuzz
 	207703: "Action",          // Kingsman : Services secrets
 	83542:  "Science-Fiction", // Cloud Atlas
+	603:    "Science-Fiction", // Matrix
+	604:    "Science-Fiction", // Matrix Reloaded
+	605:    "Science-Fiction", // Matrix Revolutions
+	152601: "Science-Fiction", // Her
 	// Genres absents de TMDB, ajoutés ici.
 	2291:   "Fantastique",        // L'Échelle de Jacob
 	630:    "Fantastique",        // Le Magicien d'Oz
@@ -129,9 +133,17 @@ var genresAjoutes = map[int]string{
 	630: genreComedieMusicale, // Le Magicien d'Oz
 }
 
+// genresRetires écarte un genre de TMDB trompeur pour les suggestions, par identifiant TMDB.
+var genresRetires = map[int]string{
+	744: genreRomance, // Top Gun : rapproché d'In the Mood for Love
+}
+
 // corrigerGenre place en tête le genre de genresPrincipaux, ajouté s'il est absent chez
 // TMDB, ou à défaut Animation si le film en fait partie. Les autres genres suivent.
 func corrigerGenre(m *tmdb.Movie) {
+	if retire, ok := genresRetires[m.ID]; ok {
+		m.Genres = slices.DeleteFunc(m.Genres, func(g tmdb.Genre) bool { return g.Name == retire })
+	}
 	voulu, ok := genresPrincipaux[m.ID]
 	if !ok {
 		placerEnTete(m, genreAnimation)
