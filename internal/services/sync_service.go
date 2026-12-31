@@ -33,7 +33,6 @@ var genresPrincipaux = map[int]string{
 	639:    "Romance",         // Quand Harry rencontre Sally
 	2899:   "Comédie",         // Astérix & Obélix : Mission Cléopâtre
 	553:    "Drame",           // Dogville
-	841:    "Science-Fiction", // Dune (1984)
 	1946:   "Science-Fiction", // eXistenZ
 	644:    "Science-Fiction", // A.I. Intelligence artificielle
 	6114:   "Horreur",         // Dracula (1992)

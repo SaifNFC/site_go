@@ -689,6 +689,14 @@ metadata:
 spec:
   tmdbID: 85
 ---
+# Mad Max 2 : Le Défi (1981)
+apiVersion: sync.letterboxd.dev/v1alpha1
+kind: FilmSync
+metadata:
+  name: "mad-max-2"
+spec:
+  tmdbID: 8810
+---
 # New-York 1997 (1981)
 apiVersion: sync.letterboxd.dev/v1alpha1
 kind: FilmSync
@@ -776,14 +784,6 @@ metadata:
   name: "amadeus"
 spec:
   tmdbID: 279
----
-# Dune (1984)
-apiVersion: sync.letterboxd.dev/v1alpha1
-kind: FilmSync
-metadata:
-  name: "dune-1984"
-spec:
-  tmdbID: 841
 ---
 # Gremlins (1984)
 apiVersion: sync.letterboxd.dev/v1alpha1
