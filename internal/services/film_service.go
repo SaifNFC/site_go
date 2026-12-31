@@ -2,6 +2,7 @@ package services
 
 import (
 	"errors"
+	"time"
 
 	"demo/internal/models"
 	"demo/internal/repository"
@@ -16,10 +17,11 @@ const (
 
 type FilmService struct {
 	filmRepo *repository.FilmRepository
+	cache    *cacheFilms
 }
 
 func NewFilmService(filmRepo *repository.FilmRepository) *FilmService {
-	return &FilmService{filmRepo: filmRepo}
+	return &FilmService{filmRepo: filmRepo, cache: &cacheFilms{charger: filmRepo.FindAllSorted}}
 }
 
 func (s *FilmService) Create(film *models.Film) error {
@@ -48,9 +50,10 @@ func (s *FilmService) List(page, limit int) ([]models.Film, int64, error) {
 	return s.filmRepo.FindAll(limit, offset)
 }
 
-// Catalogue renvoie tous les films, triés par année puis par titre.
+// Catalogue renvoie tous les films, triés par année puis par titre, avec jusqu'à
+// dureeCache de retard sur la base.
 func (s *FilmService) Catalogue() ([]models.Film, error) {
-	return s.filmRepo.FindAllSorted()
+	return s.cache.lire(time.Now())
 }
 
 func (s *FilmService) Update(film *models.Film) error {
